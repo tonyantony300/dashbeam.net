@@ -10,5 +10,9 @@ export const routing = defineRouting({
   locales: ['en', 'ru', 'th', 'de', 'fr', 'ja', 'zh', 'ko', 'it'],
   defaultLocale: 'en',
   localePrefix: 'always',
-  localeDetection: true
+  localeDetection: true,
+  // hreflang is emitted in <head> by pageAlternates() (src/lib/seo.js). The
+  // middleware's Link header duplicated it and pointed x-default at the
+  // unprefixed URL, which 307s to /en — Ahrefs flagged all 90 pages for it.
+  alternateLinks: false
 });

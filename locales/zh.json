@@ -176,7 +176,7 @@
     "subtitle": "免费、开源，面向所有人开放"
   },
   "underTheHoodPage": {
-    "metaTitle": "底层原理",
+    "metaTitle": "点对点文件传输的工作原理",
     "metaDescription": "了解 DashBeam 如何通过票据、iroh、QUIC 加密、NAT 穿透、设备配对和开源中继实现直接点对点文件传输, 无需账户或 IP 地址。",
     "title": "底层原理",
     "intro": "就像 scp，但无需知道 IP 地址。将文件添加到 DashBeam，它会给你一个可粘贴的票据，交给任何需要这些文件的人。DashBeam 会直接连接你的设备并传输数据，无需账户或配置。",
@@ -243,7 +243,7 @@
     "githubCta": "在 GitHub 上查看"
   },
   "downloadsPage": {
-    "metaTitle": "下载 DashBeam",
+    "metaTitle": "下载 Windows、macOS、Linux 和 Android 版",
     "metaDescription": "下载适用于 Windows、macOS、Linux 和 Android 的 DashBeam，或在 app.dashbeam.net 使用网页版。免费开源的点对点文件传输，无大小限制。",
     "titleLine1": "下载",
     "titleLine2": "DashBeam",
@@ -354,7 +354,7 @@
     "success": "谢谢！您的消息已成功发送。",
     "error": "出错了。请稍后再试。",
     "imageAlt": "创世纪·亚当的创造, 伸手连接",
-    "metaTitle": "Contact",
+    "metaTitle": "联系与支持",
     "metaDescription": "Get in touch with the DashBeam team for support, partnership, or collaboration. Open-source peer-to-peer file transfer built on Iroh."
   },
   "faq": {
@@ -406,7 +406,7 @@
   },
   "comparePage": {
     "hub": {
-      "metaTitle": "DashBeam 与 Blip、LocalSend、Wormhole 对比",
+      "metaTitle": "DashBeam 与 LocalSend、Blip、Magic Wormhole、PairDrop 对比",
       "metaDescription": "DashBeam 与 Blip、LocalSend、Magic Wormhole、PairDrop 对比：开源、可通过互联网传输、不限文件大小，提供命令行工具与原生应用。",
       "title": "How DashBeam compares",
       "lead": "DashBeam is an open-source alternative to Blip (blip.net) and a LocalSend alternative for the internet, powered by Iroh. Native apps, CLI, no file size limits, and gigabit-class transfer speeds, without proprietary lock-in.",
@@ -638,7 +638,7 @@
     }
   },
   "meta": {
-    "title": "DashBeam | 开源点对点文件传输，无限制",
+    "title": "DashBeam | 免费 P2P 大文件传输，无大小限制",
     "description": "DashBeam（原 AltSendme）：无需账号、不限大小，在设备之间直接传输文件。端到端加密，免费开源。"
   },
   "privacyPage": {

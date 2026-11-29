@@ -51,12 +51,20 @@ export async function HomeFaqStructuredData({ locale }) {
   );
 }
 
+const ORGANIZATION_ID = `${SITE_URL}/#organization`;
+const WEBSITE_ID = `${SITE_URL}/#website`;
+
 export default async function StructuredData({ locale }) {
   const tMeta = await getTranslations({ locale, namespace: "meta" });
 
+  // Only properties schema.org defines for SoftwareApplication: Ahrefs flagged
+  // `codeRepository` (SoftwareSourceCode-only) and `browserRequirements`
+  // (WebApplication-only) on every page. The repo stays reachable via sameAs.
   const structuredData = {
     "@context": "https://schema.org",
     "@type": "SoftwareApplication",
+    "@id": `${SITE_URL}/#software`,
+    publisher: { "@id": ORGANIZATION_ID },
     name: BRAND_NAME,
     alternateName: BRAND_FORMER_NAMES,
     disambiguatingDescription:
@@ -94,7 +102,6 @@ export default async function StructuredData({ locale }) {
     url: SITE_URL,
     downloadUrl: absoluteUrl("en", "downloads"),
     installUrl: PLAY_STORE_URL,
-    codeRepository: GITHUB_REPO_URL,
     isAccessibleForFree: true,
     softwareHelp: "https://www.iroh.computer/docs/faq",
     applicationSubCategory: "File Sharing",
@@ -116,8 +123,6 @@ export default async function StructuredData({ locale }) {
     keywords:
       "peer-to-peer file transfer, P2P file sharing, Blip alternative, LocalSend alternative, end-to-end encrypted, open source, iroh, sendme",
     inLanguage: ["en", "fr", "th", "de", "zh", "ja", "ru", "ko", "it"],
-    browserRequirements:
-      "Native app recommended; web app available at app.dashbeam.net",
     softwareRequirements:
       "Windows 10+, macOS 10.13+, Linux, Android 8+, or modern browser",
     permissions: "File system access for sending and receiving files",
@@ -126,6 +131,7 @@ export default async function StructuredData({ locale }) {
   const webSiteStructuredData = {
     "@context": "https://schema.org",
     "@type": "WebSite",
+    "@id": WEBSITE_ID,
     name: BRAND_NAME,
     alternateName: [
       ...BRAND_FORMER_NAMES,
@@ -135,21 +141,31 @@ export default async function StructuredData({ locale }) {
       "Official website for DashBeam, formerly AltSendme. Peer-to-peer file transfer.",
     url: SITE_URL,
     inLanguage: locale,
-    publisher: {
+    publisher: { "@id": ORGANIZATION_ID },
+  };
+
+  // Replaces the old Brand node (whose `slogan` held the rename notice) with
+  // the Organization + logo Google uses for knowledge panels and site names.
+  const organizationStructuredData = {
+    "@context": "https://schema.org",
+    "@type": "Organization",
+    "@id": ORGANIZATION_ID,
+    name: BRAND_NAME,
+    alternateName: BRAND_FORMER_NAMES,
+    url: SITE_URL,
+    logo: {
+      "@type": "ImageObject",
+      url: `${SITE_URL}/web-app-manifest-512x512.png`,
+      width: 512,
+      height: 512,
+    },
+    slogan: "Send files of any size, device to device.",
+    founder: {
       "@type": "Person",
       name: "tonyantony300",
       url: "https://github.com/tonyantony300",
     },
-  };
-
-  const brandStructuredData = {
-    "@context": "https://schema.org",
-    "@type": "Brand",
-    name: BRAND_NAME,
-    alternateName: BRAND_FORMER_NAMES,
-    url: SITE_URL,
-    slogan:
-      "Announcement: AltSendme is now DashBeam. Same app, easier to pronounce, remember and find",
+    sameAs: [GITHUB_REPO_URL, PLAY_STORE_URL, GITHUB_REPO_URL_LEGACY],
   };
 
   return (
@@ -167,7 +183,7 @@ export default async function StructuredData({ locale }) {
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{
-          __html: JSON.stringify(brandStructuredData),
+          __html: JSON.stringify(organizationStructuredData),
         }}
       />
     </>

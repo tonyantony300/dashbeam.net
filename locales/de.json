@@ -170,7 +170,7 @@
     "subtitle": "Kostenlos, Open Source und für alle verfügbar"
   },
   "underTheHoodPage": {
-    "metaTitle": "Unter der Haube",
+    "metaTitle": "So funktioniert P2P-Dateiübertragung",
     "metaDescription": "Wie DashBeam Dateien per Fingerprint identifiziert, Peers über Public Keys findet, NATs durchstößt und unterbrochene Übertragungen fortsetzt.",
     "title": "Unter der Haube",
     "intro": "Es ist wie scp, ohne die IP-Adresse kennen zu müssen. Fügen Sie Dateien zu DashBeam hinzu, und es gibt Ihnen ein einfügbares Ticket, das Sie an jeden weitergeben können, der Ihre Dateien benötigt. DashBeam verbindet Ihre Geräte direkt und überträgt die Daten ohne Konten oder Konfiguration.",
@@ -237,7 +237,7 @@
     "githubCta": "Auf GitHub ansehen"
   },
   "downloadsPage": {
-    "metaTitle": "DashBeam herunterladen",
+    "metaTitle": "Download für Windows, macOS, Linux und Android",
     "metaDescription": "DashBeam für Windows, macOS, Linux und Android herunterladen oder die Web-App unter app.dashbeam.net nutzen. Kostenlos, quelloffen, ohne Größenlimit.",
     "titleLine1": "Herunterladen",
     "titleLine2": "DashBeam",
@@ -348,7 +348,7 @@
     "success": "Vielen Dank! Ihre Nachricht wurde erfolgreich gesendet.",
     "error": "Etwas ist schiefgelaufen. Bitte versuchen Sie es später erneut.",
     "imageAlt": "Die Erschaffung Adams, die Hand ausstrecken, um Verbindung herzustellen",
-    "metaTitle": "Contact",
+    "metaTitle": "Kontakt & Support",
     "metaDescription": "Get in touch with the DashBeam team for support, partnership, or collaboration. Open-source peer-to-peer file transfer built on Iroh."
   },
   "faq": {
@@ -400,7 +400,7 @@
   },
   "comparePage": {
     "hub": {
-      "metaTitle": "DashBeam im Vergleich zu Blip, LocalSend und Wormhole",
+      "metaTitle": "DashBeam vs. LocalSend, Blip, Magic Wormhole und PairDrop",
       "metaDescription": "DashBeam im Vergleich zu Blip, LocalSend, Magic Wormhole und PairDrop: quelloffen, funktioniert über das Internet, unbegrenzte Größe, CLI und native Apps.",
       "title": "How DashBeam compares",
       "lead": "DashBeam is an open-source alternative to Blip (blip.net) and a LocalSend alternative for the internet, powered by Iroh. Native apps, CLI, no file size limits, and gigabit-class transfer speeds, without proprietary lock-in.",
@@ -632,7 +632,7 @@
     }
   },
   "meta": {
-    "title": "DashBeam | Open-Source-P2P-Dateiübertragung ohne Limits",
+    "title": "DashBeam | Große Dateien kostenlos per P2P senden, ohne Limits",
     "description": "DashBeam (früher AltSendme): Dateien jeder Größe direkt von Gerät zu Gerät senden. Kein Konto, keine Limits, Ende-zu-Ende-verschlüsselt. Open Source."
   },
   "privacyPage": {

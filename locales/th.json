@@ -170,7 +170,7 @@
     "subtitle": "ฟรี โอเพนซอร์ส และพร้อมใช้งานสำหรับทุกคน"
   },
   "underTheHoodPage": {
-    "metaTitle": "เบื้องหลังการทำงาน",
+    "metaTitle": "การถ่ายโอนไฟล์แบบ P2P ทำงานอย่างไร",
     "metaDescription": "DashBeam ถ่ายโอนไฟล์ P2P โดยตรงได้อย่างไร ด้วย iroh การเข้ารหัส QUIC, NAT traversal และ relay โอเพนซอร์ส ไม่ต้องมีบัญชีหรือ IP address",
     "title": "เบื้องหลังการทำงาน",
     "intro": "เหมือน scp โดยไม่ต้องรู้ IP address เพิ่มไฟล์ใน DashBeam แล้วจะได้ตั๋วที่วางได้ให้ใครก็ตามที่ต้องการไฟล์ของคุณ DashBeam จะเชื่อมอุปกรณ์โดยตรงและถ่ายโอนข้อมูลโดยไม่ต้องมีบัญชีหรือการตั้งค่า",
@@ -237,7 +237,7 @@
     "githubCta": "ดูบน GitHub"
   },
   "downloadsPage": {
-    "metaTitle": "ดาวน์โหลด DashBeam",
+    "metaTitle": "ดาวน์โหลดสำหรับ Windows, macOS, Linux และ Android",
     "metaDescription": "ดาวน์โหลด DashBeam สำหรับ Windows, macOS, Linux และ Android, หรือใช้เว็บแอปที่ app.dashbeam.net การถ่ายโอนไฟล์แบบ peer-to-peer ฟรีและโอเพนซอร์ส ไม่จำกัดขนาด",
     "titleLine1": "ดาวน์โหลด",
     "titleLine2": "DashBeam",
@@ -348,7 +348,7 @@
     "success": "ขอบคุณ! ข้อความของคุณถูกส่งเรียบร้อยแล้ว",
     "error": "เกิดข้อผิดพลาด กรุณาลองใหม่อีกครั้งในภายหลัง",
     "imageAlt": "ภาพ The Creation of Adam, เอื้อมมือเพื่อเชื่อมต่อ",
-    "metaTitle": "Contact",
+    "metaTitle": "ติดต่อและการสนับสนุน",
     "metaDescription": "Get in touch with the DashBeam team for support, partnership, or collaboration. Open-source peer-to-peer file transfer built on Iroh."
   },
   "faq": {
@@ -400,7 +400,7 @@
   },
   "comparePage": {
     "hub": {
-      "metaTitle": "เปรียบเทียบ DashBeam กับ Blip, LocalSend, Wormhole",
+      "metaTitle": "เปรียบเทียบ DashBeam กับ LocalSend, Blip, Magic Wormhole และ PairDrop",
       "metaDescription": "เปรียบเทียบ DashBeam กับ Blip, LocalSend, Magic Wormhole และ PairDrop: โอเพนซอร์ส ทำงานผ่านอินเทอร์เน็ต ไม่จำกัดขนาดไฟล์ มี CLI และแอปเนทีฟ",
       "title": "How DashBeam compares",
       "lead": "DashBeam is an open-source alternative to Blip (blip.net) and a LocalSend alternative for the internet, powered by Iroh. Native apps, CLI, no file size limits, and gigabit-class transfer speeds, without proprietary lock-in.",
@@ -632,7 +632,7 @@
     }
   },
   "meta": {
-    "title": "DashBeam | ถ่ายโอนไฟล์ P2P โอเพนซอร์ส",
+    "title": "DashBeam | ส่งไฟล์ขนาดใหญ่แบบ P2P ฟรี ไม่จำกัดขนาด",
     "description": "DashBeam (เดิมชื่อ AltSendme): ส่งไฟล์ขนาดใดก็ได้ระหว่างอุปกรณ์โดยตรง ไม่ต้องมีบัญชี ไม่จำกัดขนาด เข้ารหัสแบบ end-to-end ฟรีและโอเพนซอร์ส"
   },
   "privacyPage": {

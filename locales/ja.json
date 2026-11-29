@@ -176,7 +176,7 @@
     "subtitle": "無料、オープンソース、誰でも利用可能"
   },
   "underTheHoodPage": {
-    "metaTitle": "内部の仕組み",
+    "metaTitle": "P2Pファイル転送の仕組み",
     "metaDescription": "DashBeamがiroh、QUIC暗号化、NATトラバーサル、オープンソースリレーで直接P2P転送を実現する仕組み。アカウントもIPアドレスも不要です。",
     "title": "内部の仕組み",
     "intro": "IPアドレスを知らなくてもscpのように使えます。DashBeamにファイルを追加すると、貼り付け可能なチケットが生成され、必要な人に渡せます。DashBeamはデバイスを直接接続し、アカウントや設定なしでデータを転送します。",
@@ -243,7 +243,7 @@
     "githubCta": "GitHubで見る"
   },
   "downloadsPage": {
-    "metaTitle": "DashBeamをダウンロード",
+    "metaTitle": "Windows・macOS・Linux・Android 版をダウンロード",
     "metaDescription": "Windows、macOS、Linux、Android版のDashBeamをダウンロード、またはapp.dashbeam.netでウェブアプリを利用。無料・オープンソース、サイズ制限なし。",
     "titleLine1": "ダウンロード",
     "titleLine2": "DashBeam",
@@ -354,7 +354,7 @@
     "success": "ありがとうございます！メッセージが正常に送信されました。",
     "error": "エラーが発生しました。後でもう一度お試しください。",
     "imageAlt": "アダムの創造, つながりを求めて手を伸ばす",
-    "metaTitle": "Contact",
+    "metaTitle": "お問い合わせ・サポート",
     "metaDescription": "Get in touch with the DashBeam team for support, partnership, or collaboration. Open-source peer-to-peer file transfer built on Iroh."
   },
   "faq": {
@@ -406,7 +406,7 @@
   },
   "comparePage": {
     "hub": {
-      "metaTitle": "DashBeam と Blip・LocalSend・Wormhole の比較",
+      "metaTitle": "DashBeam と LocalSend・Blip・Magic Wormhole・PairDrop の比較",
       "metaDescription": "DashBeam と Blip、LocalSend、Magic Wormhole、PairDrop の比較。オープンソース、インターネット経由、サイズ無制限、CLI とネイティブアプリ。",
       "title": "How DashBeam compares",
       "lead": "DashBeam is an open-source alternative to Blip (blip.net) and a LocalSend alternative for the internet, powered by Iroh. Native apps, CLI, no file size limits, and gigabit-class transfer speeds, without proprietary lock-in.",
@@ -638,7 +638,7 @@
     }
   },
   "meta": {
-    "title": "DashBeam | オープンソースのP2Pファイル転送",
+    "title": "DashBeam | 大容量ファイルを無料でP2P送信、容量無制限",
     "description": "DashBeam（旧AltSendme）。アカウント不要、サイズ無制限で端末間を直接転送。エンドツーエンド暗号化のオープンソースアプリ。"
   },
   "privacyPage": {
