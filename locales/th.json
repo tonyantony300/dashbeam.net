@@ -400,7 +400,7 @@
   },
   "comparePage": {
     "hub": {
-      "metaTitle": "เปรียบเทียบ DashBeam กับ LocalSend, Blip, Magic Wormhole และ PairDrop",
+      "metaTitle": "DashBeam vs LocalSend, Blip, Wormhole และ PairDrop",
       "metaDescription": "เปรียบเทียบ DashBeam กับ Blip, LocalSend, Magic Wormhole และ PairDrop: โอเพนซอร์ส ทำงานผ่านอินเทอร์เน็ต ไม่จำกัดขนาดไฟล์ มี CLI และแอปเนทีฟ",
       "title": "How DashBeam compares",
       "lead": "DashBeam is an open-source alternative to Blip (blip.net) and a LocalSend alternative for the internet, powered by Iroh. Native apps, CLI, no file size limits, and gigabit-class transfer speeds, without proprietary lock-in.",
