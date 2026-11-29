@@ -7,6 +7,15 @@
     "contactUs": "联系我们",
     "license": "© GNU Affero General Public License v3.0"
   },
+  "proSurvey": {
+    "badge": "DashBeam Pro 即将推出 — 帮我们决定做什么",
+    "badgeShort": "DashBeam Pro 即将推出 — 参与调查",
+    "badgeLabel": "DashBeam Pro 即将推出 — 帮我们决定做什么。参与调查（在新标签页中打开）",
+    "calloutTitle": "一起打造 DashBeam Pro",
+    "calloutBody": "DashBeam 将始终免费且开源。我们正在探索一些需要服务器支持的可选付费功能：通过邮箱或 6 位数字码分享、离线投递、可过期的分享链接、专属中继以及团队功能。",
+    "calloutCta": "参与 1 分钟调查",
+    "calloutCtaLabel": "参与关于 DashBeam Pro 的 1 分钟调查（在新标签页中打开）"
+  },
   "donationNudge": {
     "title": "感谢下载 DashBeam",
     "body": "DashBeam 免费、开源，由使用它的人们资助。如果它为您节省了时间，一点小小的支持就能帮助开发继续下去。",

@@ -5,6 +5,7 @@ import { useEffect, useState } from "react";
 import { useTranslations } from "next-intl";
 import { ChevronsUpDown } from "lucide-react";
 import DonateCard from "@/components/DonateCard";
+import ProSurveyCallout from "@/components/ProSurveyCallout";
 import { PAGE_OPENER_MIN_H } from "@/components/Section";
 import {
   desktopPlatformGroups,
@@ -304,6 +305,8 @@ export default function DownloadsPageContent() {
               <DownloadIcon className="size-5 shrink-0" />
             </Button>
           </div>
+
+          <ProSurveyCallout className="mt-8 max-w-[760px]" />
         </div>
       </section>
 

@@ -7,6 +7,15 @@
     "contactUs": "문의하기",
     "license": "© GNU Affero General Public License v3.0"
   },
+  "proSurvey": {
+    "badge": "DashBeam Pro 출시 예정 — 무엇을 만들지 함께 정해 주세요",
+    "badgeShort": "DashBeam Pro 출시 예정 — 설문 참여하기",
+    "badgeLabel": "DashBeam Pro 출시 예정 — 무엇을 만들지 함께 정해 주세요. 설문 참여하기 (새 탭에서 열림)",
+    "calloutTitle": "DashBeam Pro를 함께 만들어 주세요",
+    "calloutBody": "DashBeam은 앞으로도 무료 오픈 소스입니다. 서버가 필요한 선택형 유료 기능을 검토하고 있습니다. 이메일 또는 6자리 코드로 공유, 오프라인 전달, 만료되는 공유 링크, 전용 릴레이, 팀 기능 등입니다.",
+    "calloutCta": "1분 설문 참여하기",
+    "calloutCtaLabel": "DashBeam Pro에 관한 1분 설문 참여하기 (새 탭에서 열림)"
+  },
   "donationNudge": {
     "title": "DashBeam을 다운로드해 주셔서 감사합니다",
     "body": "DashBeam은 무료 오픈 소스이며, 사용하는 분들의 후원으로 운영됩니다. 시간을 아껴 드렸다면, 작은 후원이 개발을 이어가는 데 큰 힘이 됩니다.",
