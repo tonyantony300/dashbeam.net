@@ -18,7 +18,7 @@ export async function generateMetadata({ params }) {
       description: t("metaDescription"),
       images: [
         {
-          url: "/og-image.png",
+          url: "/og-image.jpg",
           width: 1200,
           height: 630,
           alt: "DashBeam Downloads",
@@ -29,7 +29,7 @@ export async function generateMetadata({ params }) {
       card: "summary_large_image",
       title: t("metaTitle"),
       description: t("metaDescription"),
-      images: ["/og-image.png"],
+      images: ["/og-image.jpg"],
       creator: "@tonyantony300",
     },
     alternates: pageAlternates(locale, "downloads"),

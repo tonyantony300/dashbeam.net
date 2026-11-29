@@ -34,9 +34,9 @@
   "categories": ["utilities", "productivity"],
   "screenshots": [
     {
-      "src": "/og-image.png",
+      "src": "/og-image.jpg",
       "sizes": "1200x630",
-      "type": "image/png"
+      "type": "image/jpeg"
     }
   ]
 }

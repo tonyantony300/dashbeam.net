@@ -30,7 +30,7 @@ export async function generateMetadata({ params }) {
       description,
       images: [
         {
-          url: "/og-image.png",
+          url: "/og-image.jpg",
           width: 1200,
           height: 630,
           alt: `${BRAND_NAME} Privacy Policy`,
@@ -41,7 +41,7 @@ export async function generateMetadata({ params }) {
       card: "summary_large_image",
       title,
       description,
-      images: ["/og-image.png"],
+      images: ["/og-image.jpg"],
       creator: "@tonyantony300",
     },
     robots: {

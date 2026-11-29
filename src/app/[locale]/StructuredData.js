@@ -112,7 +112,7 @@ export default async function StructuredData({ locale }) {
       PRESS_LINKS.hnSendme,
       PRESS_LINKS.hnWormhole,
     ],
-    screenshot: `${SITE_URL}/og-image.png`,
+    screenshot: `${SITE_URL}/og-image.jpg`,
     keywords:
       "peer-to-peer file transfer, P2P file sharing, Blip alternative, LocalSend alternative, end-to-end encrypted, open source, iroh, sendme",
     inLanguage: ["en", "fr", "th", "de", "zh", "ja", "ru", "ko", "it"],
