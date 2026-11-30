@@ -1,6 +1,6 @@
 "use client";
 
-import { useTranslations } from "next-intl";
+import { useLocale, useTranslations } from "next-intl";
 import { ArrowRight } from "@phosphor-icons/react";
 import { Link } from "@/i18n/navigation";
 import Header from "@/components/Header";
@@ -19,8 +19,9 @@ import {
   buildPairdropFaqs,
 } from "@/constants/compareFaqs";
 import { tx } from "@/lib/tx";
+import { rivalsForLocale } from "@/content/rivals";
 
-function PageShell({ children }) {
+export function PageShell({ children }) {
   return (
     <div className="flex min-h-screen flex-col bg-background">
       <Header />
@@ -30,7 +31,7 @@ function PageShell({ children }) {
   );
 }
 
-function WhenList({ title, items, highlighted }) {
+export function WhenList({ title, items, highlighted }) {
   return (
     <div
       className={`rounded-card border p-6 shadow-card md:p-8 ${
@@ -66,7 +67,7 @@ function WhenList({ title, items, highlighted }) {
   );
 }
 
-function FaqList({ items }) {
+export function FaqList({ items }) {
   return (
     <div className="overflow-hidden rounded-card border border-border bg-card shadow-card">
       {items.map((item, index) => (
@@ -97,7 +98,7 @@ function FaqList({ items }) {
  * headline is the rival's name alone: "DashBeam vs" four times over was
  * repetition doing no work, and the band already says what the comparison is.
  */
-function DeepDiveIndex({ items }) {
+export function DeepDiveIndex({ items }) {
   return (
     <ul className="border-t border-border">
       {items.map((item) => (
@@ -134,7 +135,16 @@ function DeepDiveIndex({ items }) {
 export function CompareHubContent() {
   const t = useTranslations("comparePage.hub");
   const s = useTranslations("comparePage.shared");
+  const r = useTranslations("rivals");
+  const locale = useLocale();
   const { columns, sections } = buildCompareHubTable(t, s);
+
+  const alternatives = rivalsForLocale(locale).map((rival) => ({
+    href: `/compare/${rival.slug}`,
+    name: r(`${rival.slug}.name`),
+    title: r(`${rival.slug}.title`),
+    desc: r(`${rival.slug}.cardDesc`),
+  }));
 
   const deepDives = [
     {
@@ -192,6 +202,17 @@ export function CompareHubContent() {
         />
         <DeepDiveIndex items={deepDives} />
       </Section>
+
+      {alternatives.length > 0 ? (
+        <Section>
+          <SectionOpener
+            deck={r("shared.hubDeck")}
+            eyebrow={r("shared.hubEyebrow")}
+            title={r("shared.hubTitle")}
+          />
+          <DeepDiveIndex items={alternatives} />
+        </Section>
+      ) : null}
     </PageShell>
   );
 }

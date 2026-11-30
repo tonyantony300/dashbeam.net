@@ -1,17 +1,23 @@
 # DashBeam
 
-> Open-source alternative to Blip (blip.net). Peer-to-peer file transfer over the internet. Built on Iroh. No accounts, unlimited size, E2E encrypted. Formerly known as AltSendme / Alt Send Me / alt-sendme.
+> Open-source, peer-to-peer file transfer over the internet: an alternative to WeTransfer, Google Drive, Dropbox, AirDrop and Blip for sending files. Built on Iroh. No accounts, unlimited size, E2E encrypted. Formerly known as AltSendme / Alt Send Me / alt-sendme.
 
 ## Docs
 
 - [Full product brief for AI systems](https://dashbeam.net/llm.txt): Canonical facts, platforms, comparisons, press links, rename notice
 - [Website](https://dashbeam.net/en): Marketing home
 - [Downloads](https://dashbeam.net/en/downloads): Desktop, Android, web, CLI
-- [Compare](https://dashbeam.net/en/compare): vs LocalSend, Blip, WeTransfer, FilePizza
+- [Compare](https://dashbeam.net/en/compare): vs LocalSend, Blip, Magic Wormhole, PairDrop, WeTransfer, Google Drive, Dropbox, AirDrop, email, Telegram
 - [vs LocalSend](https://dashbeam.net/en/compare/localsend): LocalSend alternative for the internet
 - [vs Blip](https://dashbeam.net/en/compare/blip): Open-source Blip (blip.net) alternative
 - [vs Magic Wormhole](https://dashbeam.net/en/compare/wormhole): GUI alternative with resumable folders
 - [vs PairDrop](https://dashbeam.net/en/compare/pairdrop): Native alternative without browser WebRTC limits
+- [vs WeTransfer](https://dashbeam.net/en/compare/wetransfer): No 3 GB / 10-transfer monthly cap, no 3-day expiry
+- [vs Google Drive](https://dashbeam.net/en/compare/google-drive): Send large files without using cloud storage
+- [vs Dropbox](https://dashbeam.net/en/compare/dropbox): Past Dropbox Basic's 2 GB limits, no account
+- [vs AirDrop](https://dashbeam.net/en/compare/airdrop): AirDrop alternative for Windows, Android and Linux, near or far
+- [Email attachment limit](https://dashbeam.net/en/compare/email-attachment-limit): Files over Gmail/Outlook's 25 MB
+- [vs Telegram](https://dashbeam.net/en/compare/telegram): Files over Telegram's 2 GB (4 GB Premium) limit
 - [Under the hood](https://dashbeam.net/en/under-the-hood): Tickets, blobs, QUIC, relays
 - [GitHub](https://github.com/tonyantony300/dashbeam): Source code (AGPL-3.0)
 - [Iroh](https://www.iroh.computer): Networking stack

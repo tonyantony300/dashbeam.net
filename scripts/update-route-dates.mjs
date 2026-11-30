@@ -33,6 +33,15 @@ const block = seo.match(/export const SITE_ROUTES = \[([\s\S]*?)\];/);
 if (!block) throw new Error("SITE_ROUTES not found in src/lib/seo.js");
 const routes = [...block[1].matchAll(/"([^"]*)"/g)].map((m) => m[1]);
 
+// Data-driven rival pages (/compare/<slug>): one dynamic route, so there is no
+// per-route page.js to date. Their copy is the `rivals.<slug>` slice plus the
+// shared rows, and their structure is the entry in src/content/rivals.js.
+const RIVALS_FILE = "src/content/rivals.js";
+const rivalSlugs = [
+  ...readFileSync(join(ROOT, RIVALS_FILE), "utf8").matchAll(/^\s*slug: "([^"]+)",$/gm),
+].map((m) => m[1]);
+for (const slug of rivalSlugs) routes.push(`compare/${slug}`);
+
 /** Which slice of the locale catalogue each route renders. */
 const NAMESPACES = {
   "": ["common", "header", "hero", "waysToSend", "features", "comparison",
@@ -79,6 +88,9 @@ const catalogueDate = (paths) => {
 };
 
 const routeFileDate = (route) => {
+  if (rivalSlugs.some((slug) => route === `compare/${slug}`)) {
+    return git("log", "-1", "--format=%cI", "--", RIVALS_FILE) || null;
+  }
   const dir = route ? join(APP, route) : APP;
   const files = ["page.js", "layout.js"].map((f) => join(dir, f)).filter(existsSync);
   if (route === "") {
@@ -94,7 +106,10 @@ const routeFileDate = (route) => {
 
 const dates = {};
 for (const route of routes) {
-  const ns = NAMESPACES[route];
+  const slug = route.startsWith("compare/") ? route.slice("compare/".length) : null;
+  const ns = rivalSlugs.includes(slug)
+    ? [`rivals.${slug}`, "rivals.shared"]
+    : NAMESPACES[route];
   if (!ns) throw new Error(`route "${route}" has no NAMESPACES entry — add one`);
   const candidates = [routeFileDate(route), catalogueDate(ns)].filter(Boolean).sort();
   const latest = candidates.at(-1);

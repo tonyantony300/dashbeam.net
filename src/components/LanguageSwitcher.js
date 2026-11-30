@@ -10,6 +10,7 @@ import {
   SelectValue,
 } from "@/components/ui/select";
 import { LANGUAGES } from "@/constants/languages";
+import { pathForLocale } from "@/content/rivals";
 
 export default function LanguageSwitcher() {
   const locale = useLocale();
@@ -20,7 +21,7 @@ export default function LanguageSwitcher() {
     <Select
       onValueChange={(value) => {
         if (value && value !== locale) {
-          router.replace(pathname, { locale: value });
+          router.replace(pathForLocale(pathname, value), { locale: value });
         }
       }}
       value={locale}

@@ -21,6 +21,7 @@ import {
   MenuTrigger,
 } from "@/components/ui/menu";
 import { LANGUAGES } from "@/constants/languages";
+import { pathForLocale } from "@/content/rivals";
 import { DONATE_OPTIONS } from "@/components/donateOptions";
 import { GITHUB_REPO_URL, GITHUB_STAR_COUNT } from "@/lib/seo";
 
@@ -212,7 +213,7 @@ export default function Header() {
                   <MenuRadioGroup
                     onValueChange={(value) => {
                       if (value && value !== locale) {
-                        router.replace(pathname, { locale: value });
+                        router.replace(pathForLocale(pathname, value), { locale: value });
                       }
                     }}
                     value={locale}

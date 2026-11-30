@@ -1,4 +1,5 @@
 import { routing } from "@/i18n/routing";
+import { RIVALS } from "@/content/rivals";
 
 export const SITE_URL = "https://dashbeam.net";
 
@@ -37,20 +38,26 @@ export function absoluteUrl(locale, path = "") {
   return `${SITE_URL}${localePath(locale, path)}`;
 }
 
-/** hreflang map including x-default → English */
-export function languageAlternates(path = "") {
+/**
+ * hreflang map for the locales a page is published in, plus x-default →
+ * English (or the first published locale for a page that has no English).
+ */
+export function languageAlternates(path = "", locales = routing.locales) {
   const languages = {};
-  for (const locale of routing.locales) {
+  for (const locale of locales) {
     languages[locale] = absoluteUrl(locale, path);
   }
-  languages["x-default"] = absoluteUrl("en", path);
+  languages["x-default"] = absoluteUrl(
+    locales.includes("en") ? "en" : locales[0],
+    path,
+  );
   return languages;
 }
 
-export function pageAlternates(locale, path = "") {
+export function pageAlternates(locale, path = "", locales = routing.locales) {
   return {
     canonical: absoluteUrl(locale, path),
-    languages: languageAlternates(path),
+    languages: languageAlternates(path, locales),
   };
 }
 
@@ -66,6 +73,21 @@ export const SITE_ROUTES = [
   "compare/wormhole",
   "compare/pairdrop",
 ];
+
+/**
+ * Every published route with the locales it exists in: the SITE_ROUTES pages
+ * in all locales, plus each data-driven rival page in the locales listed for it
+ * in src/content/rivals.js.
+ */
+export function siteRoutes() {
+  return [
+    ...SITE_ROUTES.map((path) => ({ path, locales: routing.locales })),
+    ...RIVALS.map((rival) => ({
+      path: `compare/${rival.slug}`,
+      locales: rival.locales,
+    })),
+  ];
+}
 
 export const PRESS_LINKS = {
   softpediaMac:

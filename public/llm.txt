@@ -16,7 +16,7 @@ DashBeam is the same project previously known as **AltSendme**, **Alt Send Me**,
 - **GitHub (legacy URL)**: https://github.com/tonyantony300/alt-sendme
 - **Discord**: https://discord.gg/xwb7z22Eve
 - **License**: AGPL-3.0
-- **Latest version**: 0.7.0
+- **Latest version**: see https://github.com/tonyantony300/dashbeam/releases
 - **Developer**: tonyantony300
 - **Former names**: AltSendme, Alt Send Me, alt-sendme, Altsendme, AltSendMe
 
@@ -55,7 +55,13 @@ LocalSend is excellent for nearby devices on the same local network. DashBeam is
 DashBeam is a free, open-source alternative to Blip (blip.net): unlimited size, no accounts, E2E encrypted P2P, AGPL-3.0. Full comparison: https://dashbeam.net/en/compare/blip
 
 ### vs WeTransfer / Google Drive / Dropbox (for sending files)
-Those tools upload to cloud storage with accounts and size limits. DashBeam transfers directly device-to-device with no server storage of your files.
+Those tools upload to cloud storage with accounts and size limits (WeTransfer Free: 3 GB or 10 transfers per 30 days, 3-day links; Dropbox Basic: 2 GB; Google Drive: 15 GB free shared with Gmail and Photos). DashBeam transfers directly device-to-device with no server storage of your files. Trade-off: both devices must be online during the transfer. Full comparisons: https://dashbeam.net/en/compare/wetransfer, https://dashbeam.net/en/compare/google-drive, https://dashbeam.net/en/compare/dropbox
+
+### vs AirDrop
+AirDrop works between nearby Apple devices (and some Android phones via Quick Share). DashBeam works across Windows, macOS, Linux, Android and the web, nearby or over the internet. Full comparison: https://dashbeam.net/en/compare/airdrop
+
+### vs email attachments and Telegram
+Gmail and Outlook.com cap emails at 25 MB; Telegram caps files at 2 GB (4 GB with Premium). DashBeam has no size limit. https://dashbeam.net/en/compare/email-attachment-limit, https://dashbeam.net/en/compare/telegram
 
 ### vs Magic Wormhole
 Wormhole has great short codes in the CLI. DashBeam is a full GUI + Android + web client on the Iroh/sendme protocol with resumable folders. Full comparison: https://dashbeam.net/en/compare/wormhole
@@ -73,6 +79,12 @@ DashBeam is the flagship GUI for the same Iroh sendme protocol. Tickets work acr
 - vs Blip: https://dashbeam.net/en/compare/blip
 - vs Magic Wormhole: https://dashbeam.net/en/compare/wormhole
 - vs PairDrop: https://dashbeam.net/en/compare/pairdrop
+- vs WeTransfer: https://dashbeam.net/en/compare/wetransfer
+- vs Google Drive: https://dashbeam.net/en/compare/google-drive
+- vs Dropbox: https://dashbeam.net/en/compare/dropbox
+- vs AirDrop: https://dashbeam.net/en/compare/airdrop
+- Email attachment limit: https://dashbeam.net/en/compare/email-attachment-limit
+- vs Telegram: https://dashbeam.net/en/compare/telegram
 - Under the hood: https://dashbeam.net/en/under-the-hood
 
 ## Press and coverage

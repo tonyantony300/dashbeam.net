@@ -1,5 +1,4 @@
-import { routing } from "@/i18n/routing";
-import { absoluteUrl, languageAlternates, SITE_ROUTES } from "@/lib/seo";
+import { absoluteUrl, languageAlternates, siteRoutes } from "@/lib/seo";
 import routeDates from "@/lib/routeDates.json";
 
 /**
@@ -10,11 +9,11 @@ import routeDates from "@/lib/routeDates.json";
  * `changeFrequency` and `priority` are deliberately absent — Google ignores both.
  */
 export default function sitemap() {
-  return SITE_ROUTES.flatMap((route) => {
-    const languages = languageAlternates(route);
+  return siteRoutes().flatMap(({ path: route, locales }) => {
+    const languages = languageAlternates(route, locales);
     const lastModified = routeDates[route];
 
-    return routing.locales.map((locale) => ({
+    return locales.map((locale) => ({
       url: absoluteUrl(locale, route),
       ...(lastModified ? { lastModified } : {}),
       alternates: { languages },

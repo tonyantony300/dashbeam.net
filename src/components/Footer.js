@@ -1,10 +1,14 @@
 "use client";
 
 import Image from "next/image";
-import { useTranslations } from "next-intl";
+import { useLocale, useTranslations } from "next-intl";
 import { Link } from "@/i18n/navigation";
 import { DONATE_OPTIONS } from "@/components/donateOptions";
 import { BRAND_NAME, GITHUB_REPO_URL, PRESS_LINKS } from "@/lib/seo";
+import { rivalsForLocale } from "@/content/rivals";
+
+/** How many data-driven rival pages join the hand-written ones in the footer. */
+const FOOTER_RIVAL_COUNT = 3;
 
 const PRESS_ITEMS = [
   { name: "Softpedia", url: PRESS_LINKS.softpediaMac },
@@ -64,6 +68,23 @@ function FooterRule({ className = "" }) {
 
 export default function Footer() {
   const t = useTranslations("footer");
+  const r = useTranslations("rivals");
+  const locale = useLocale();
+
+  // The first few rival pages published in this locale, labelled "vs <name>"
+  // like the hand-written compare links above them.
+  const rivalLinks = rivalsForLocale(locale)
+    .slice(0, FOOTER_RIVAL_COUNT)
+    .map((rival) => ({
+      key: `rival-${rival.slug}`,
+      label: r("shared.eyebrow", { name: r(`${rival.slug}.name`) }),
+      href: `/compare/${rival.slug}`,
+    }));
+  const navGroups = FOOTER_NAV_GROUPS.map((group) =>
+    group.heading === "groupCompare"
+      ? { ...group, links: [...group.links, ...rivalLinks] }
+      : group,
+  );
 
   return (
     <footer className="relative w-full overflow-hidden bg-black text-white">
@@ -89,7 +110,7 @@ export default function Footer() {
           </div>
 
           <nav className="grid w-full grid-cols-2 gap-x-6 gap-y-8 font-sans text-sm sm:gap-x-8 md:grid-cols-4 lg:ml-12 lg:flex-1">
-            {FOOTER_NAV_GROUPS.map((group) => (
+            {navGroups.map((group) => (
               <div key={group.heading}>
                 <h3 className="text-[11px] font-medium uppercase tracking-[0.12em] text-white/40">
                   {t(group.heading)}
@@ -108,7 +129,7 @@ export default function Footer() {
                         </a>
                       ) : (
                         <Link href={href} className={NAV_LINK_CLASS}>
-                          {t(key)}
+                          {label ?? t(key)}
                         </Link>
                       )}
                     </li>
