@@ -120,7 +120,7 @@ export default function HeroSection() {
             {t("common.openSourceAgpl")}
           </a>
 
-          <h1 className="mt-4 max-w-[18ch] text-balance font-heading text-[34px] font-medium leading-[1.06] tracking-[-0.04em] md:text-[48px] lg:text-[60px]">
+          <h1 className="mt-4 max-w-[18ch] text-balance font-heading text-[clamp(36px,10.6vw,52px)] font-medium leading-[1.04] tracking-[-0.04em] md:text-[52px] lg:text-[60px]">
             {t("hero.title")}
           </h1>
 
