@@ -12,8 +12,8 @@ export function isReleaseDownload(href) {
   return typeof href === "string" && href.startsWith(RELEASE_BASE);
 }
 
-export const DESKTOP_VERSION = "0.7.2";
-export const ANDROID_VERSION = "v0.7.2";
+export const DESKTOP_VERSION = "0.7.3";
+export const ANDROID_VERSION = "v0.7.3";
 export const WEB_APP_URL = "https://app.dashbeam.net";
 export const PLAY_STORE_URL =
   "https://play.google.com/store/apps/details?id=com.dashbeam.android";
@@ -60,7 +60,7 @@ export const primaryDownloadsByOs = {
     tag: DESKTOP_TAG,
     translationKey: "getAppForMac",
     heroTranslationKey: "hero.downloadForMac",
-    size: "32 MB",
+    size: "33 MB",
   },
   web: {
     id: "web",
@@ -100,7 +100,7 @@ export const primaryDownloadsByOs = {
     tag: DESKTOP_TAG,
     translationKey: "getAppForLinux",
     heroTranslationKey: "hero.downloadForLinux",
-    size: "91 MB",
+    size: "93 MB",
     pageHref: LINUX_DOWNLOADS_HREF,
     formats: LINUX_FORMATS,
   },
@@ -111,7 +111,7 @@ export const primaryDownloadsByOs = {
     tag: DESKTOP_TAG,
     translationKey: "getAppForLinux",
     heroTranslationKey: "hero.downloadForLinux",
-    size: "89 MB",
+    size: "91 MB",
     pageHref: LINUX_DOWNLOADS_HREF,
     formats: LINUX_FORMATS,
   },
@@ -135,7 +135,7 @@ export const desktopPlatformGroups = [
         key: "universalDmg",
         file: `DashBeam_${DESKTOP_VERSION}_universal.dmg`,
         tag: DESKTOP_TAG,
-        size: "32 MB",
+        size: "33 MB",
       },
       {
         key: "x64Dmg",
@@ -147,7 +147,7 @@ export const desktopPlatformGroups = [
         key: "aarch64Dmg",
         file: `DashBeam_${DESKTOP_VERSION}_aarch64.dmg`,
         tag: DESKTOP_TAG,
-        size: "15 MB",
+        size: "16 MB",
       },
     ],
   },
@@ -164,7 +164,7 @@ export const desktopPlatformGroups = [
         key: "portableZip",
         file: `DashBeam_${DESKTOP_VERSION}_x64-portable.zip`,
         tag: DESKTOP_TAG,
-        size: "14 MB",
+        size: "15 MB",
       },
       {
         key: "msi",
@@ -182,7 +182,7 @@ export const desktopPlatformGroups = [
         key: "arm64PortableZip",
         file: `DashBeam_${DESKTOP_VERSION}_arm64-portable.zip`,
         tag: DESKTOP_TAG,
-        size: "13 MB",
+        size: "14 MB",
       },
     ],
   },
@@ -193,37 +193,37 @@ export const desktopPlatformGroups = [
         key: "appImage",
         file: `DashBeam_${DESKTOP_VERSION}_amd64.AppImage`,
         tag: DESKTOP_TAG,
-        size: "91 MB",
+        size: "93 MB",
       },
       {
         key: "debian",
         file: `DashBeam_${DESKTOP_VERSION}_amd64.deb`,
         tag: DESKTOP_TAG,
-        size: "13 MB",
+        size: "14 MB",
       },
       {
         key: "rpm",
         file: `DashBeam-${DESKTOP_VERSION}-1.x86_64.rpm`,
         tag: DESKTOP_TAG,
-        size: "19 MB",
+        size: "20 MB",
       },
       {
         key: "aarch64AppImage",
         file: `DashBeam_${DESKTOP_VERSION}_aarch64.AppImage`,
         tag: DESKTOP_TAG,
-        size: "89 MB",
+        size: "91 MB",
       },
       {
         key: "arm64Debian",
         file: `DashBeam_${DESKTOP_VERSION}_arm64.deb`,
         tag: DESKTOP_TAG,
-        size: "13 MB",
+        size: "14 MB",
       },
       {
         key: "aarch64Rpm",
         file: `DashBeam-${DESKTOP_VERSION}-1.aarch64.rpm`,
         tag: DESKTOP_TAG,
-        size: "19 MB",
+        size: "20 MB",
       },
     ],
   },
@@ -238,19 +238,19 @@ export const mobilePlatformGroups = [
         key: "arm64Apk",
         file: `DashBeam-${ANDROID_VERSION}-arm64.apk`,
         tag: ANDROID_VERSION,
-        size: "51 MB",
+        size: "53 MB",
       },
       {
         key: "armv7Apk",
         file: `DashBeam-${ANDROID_VERSION}-armv7.apk`,
         tag: ANDROID_VERSION,
-        size: "36 MB",
+        size: "37 MB",
       },
       {
         key: "universalApk",
         file: `DashBeam-${ANDROID_VERSION}-universal.apk`,
         tag: ANDROID_VERSION,
-        size: "183 MB",
+        size: "189 MB",
       },
     ],
   },
