@@ -1,7 +1,6 @@
 import { NextIntlClientProvider } from "next-intl";
 import { getMessages, getTranslations, setRequestLocale } from "next-intl/server";
 import { notFound } from "next/navigation";
-import { Geist_Mono, Hanken_Grotesk } from "next/font/google";
 import { Analytics } from "@vercel/analytics/next";
 import { routing } from "@/i18n/routing";
 import {
@@ -17,22 +16,8 @@ import StructuredData from "./StructuredData";
 import ThemeProvider from "@/components/ThemeProvider";
 import DonationNudge from "@/components/DonationNudge";
 import MarginTexture from "@/components/MarginTexture";
+import { mono, sans } from "../fonts";
 import "../globals.css";
-
-// Stand-in for General Sans (Fontshare), which needs self-hosted files: same
-// family of geometric grotesks, set at 500 with tight tracking.
-const sans = Hanken_Grotesk({
-  variable: "--ff-sans",
-  subsets: ["latin", "latin-ext"],
-  weight: ["400", "500", "600"],
-});
-
-// Only for real data: tickets, commands, timestamps, and the margin texture.
-const mono = Geist_Mono({
-  variable: "--ff-mono",
-  subsets: ["latin"],
-  weight: ["400", "500"],
-});
 
 export function generateStaticParams() {
   return routing.locales.map((locale) => ({ locale }));

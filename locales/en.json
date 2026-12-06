@@ -15,7 +15,7 @@
     "popupCta": "Share your feedback · 1 minute",
     "popupCtaLabel": "Share your feedback, a 1-minute survey (opens in a new tab)",
     "calloutTitle": "Help shape DashBeam Pro",
-    "calloutBody": "DashBeam stays free and open source. We're exploring optional paid features that need servers to run — sharing by email or a 6-digit code, offline delivery, expiring share links, dedicated relays and teams.",
+    "calloutBody": "DashBeam stays free and open source. We're exploring optional paid features that need servers to run: sharing by email or a 6-digit code, offline delivery, expiring share links, dedicated relays and teams.",
     "calloutCta": "Take the 1-minute survey",
     "calloutCtaLabel": "Take the 1-minute survey about DashBeam Pro (opens in a new tab)"
   },
@@ -174,31 +174,6 @@
     "title": "Built for everyday file sharing.",
     "deck": "No accounts, no quotas, no ceiling. These are the guarantees behind every transfer."
   },
-  "comparison": {
-    "title": "Why DashBeam Is Better",
-    "altSendme": "DashBeam",
-    "cloudSharing": "Cloud Sharing (Drive, WeTransfer, etc.)",
-    "accountRequired": "Account Required",
-    "fileSizeLimit": "File Size Limit",
-    "privacy": "Privacy",
-    "speed": "Speed",
-    "cost": "Cost",
-    "no": "No",
-    "yes": "Yes",
-    "unlimited": "Unlimited",
-    "usuallyLimited": "Usually Limited",
-    "endToEndEncrypted": "Encrypted Direct Transfer",
-    "storedOnServer": "Stored on Server",
-    "directConnection": "Upto 4Gbps",
-    "uploadDownload": "Upload + Download",
-    "free": "Free",
-    "oftenPaid": "Often Paid"
-  },
-  "testimonial": {
-    "title": "Review",
-    "rating": "4.5 / 5, Softpedia",
-    "quote": "A very straightforward file transfer app. Great for quick, simple file transfers across the web."
-  },
   "partners": {
     "title": "Partners",
     "testmuAlt": "TestMu AI, formerly LambdaTest",
@@ -256,15 +231,11 @@
     "eyebrow": "Platforms",
     "deck": "Native apps, a terminal client, and a browser build, all speaking the same protocol."
   },
-  "download": {
-    "title": "Try DashBeam now",
-    "subtitle": "Free, Open Source, and Available for Everyone"
-  },
   "underTheHoodPage": {
     "metaTitle": "How Peer-to-Peer File Transfer Works",
     "metaDescription": "How DashBeam fingerprints files, finds peers by public key, hole-punches through NATs, roams across networks and resumes interrupted transfers.",
     "title": "How it works",
-    "intro": "A machine’s name is a key, not an address. Most file transfer tools upload to a company’s servers. DashBeam doesn’t — and this page explains what has to be true underneath for that claim to hold.",
+    "intro": "A machine’s name is a key, not an address. Most file transfer tools upload to a company’s servers. DashBeam doesn’t, and this page explains what has to be true underneath for that claim to hold.",
     "heroAlt": "DashBeam how it works",
     "conceptsTitle": "Important concepts",
     "concepts": {
@@ -313,7 +284,7 @@
       },
       "pairing": {
         "title": "Pairing & the control channel",
-        "intro": "Tickets work with anyone, but between your own devices, copy-pasting gets old. Pairing lets two devices remember each other and exchange tickets over a second, dedicated channel — a separate protocol on the same iroh endpoint, kept apart from the blob transfer path.",
+        "intro": "Tickets work with anyone, but between your own devices, copy-pasting gets old. Pairing lets two devices remember each other and exchange tickets over a second, dedicated channel: a separate protocol on the same iroh endpoint, kept apart from the blob transfer path.",
         "items": {
           "pairingCode": "Pairing code: the host opens a short pairing window and shows a code that is simply its endpoint id, as a QR or a pastable string. Nothing else is exchanged out of band; a relay hint rides along only when the host runs its own relay.",
           "closed": "Closed by default: outside that window, the control channel refuses connections from any device you haven't paired with, before a single message is read.",
@@ -436,9 +407,6 @@
     "message": "Type here",
     "submit": "Submit",
     "submitting": "Sending...",
-    "success": "Thank you! Your message has been sent successfully.",
-    "error": "Something went wrong. Please try again later.",
-    "imageAlt": "The Creation of Adam, reaching out to connect",
     "metaTitle": "Contact & Support",
     "metaDescription": "Get in touch with the DashBeam team for support, partnership, or collaboration. Open-source peer-to-peer file transfer built on Iroh.",
     "formLabel": "Send a message",
@@ -1021,5 +989,12 @@
       "faq5q": "Is DashBeam open source like Telegram's apps?",
       "faq5a": "Yes. DashBeam's apps are open source under AGPL-3.0, it's built on the open-source Iroh networking stack, and relays can be self-hosted."
     }
+  },
+  "notFound": {
+    "eyebrow": "Error 404",
+    "title": "Page not found",
+    "lead": "This page doesn’t exist or has moved. Check the address, or start again from the home page.",
+    "home": "Go to the home page",
+    "downloads": "Download DashBeam"
   }
 }

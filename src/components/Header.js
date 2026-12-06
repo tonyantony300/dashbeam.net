@@ -49,7 +49,7 @@ export default function Header() {
           the sheets below it, and pinned 12px from the top. */}
       <header className="sheet sticky top-3 z-50 mt-3 flex h-16 items-center py-0 md:h-[72px]">
         <div className="flex w-full items-center justify-between gap-2">
-          <div className="flex min-w-0 items-center gap-2 lg:gap-9">
+          <div className="flex min-w-0 items-center gap-2 xl:gap-6">
             <Link
               className="inline-flex min-w-0 shrink items-center gap-2.5 transition-opacity hover:opacity-70"
               href="/"
@@ -67,8 +67,10 @@ export default function Header() {
               </span>
             </Link>
 
-            {/* Below lg these live in the overflow menu instead. */}
-            <nav className="hidden items-center gap-7 lg:flex">
+            {/* Below xl these live in the overflow menu instead: with the
+                utility cluster beside them, translated labels (German, French,
+                Russian) don't fit any narrower. */}
+            <nav className="hidden items-center gap-5 xl:flex">
               {NAV_LINKS.map(({ key, href }) => (
                 <Link
                   className="cap whitespace-nowrap text-muted-foreground transition-colors hover:text-foreground"
@@ -101,6 +103,7 @@ export default function Header() {
                 rather than picking one for the visitor. */}
             <Menu>
               <MenuTrigger
+                aria-label={t("common.donate")}
                 className={cn(buttonVariants({
                   className:
                     "cap hidden h-10 gap-1.5 text-muted-foreground hover:text-foreground lg:inline-flex",
@@ -113,7 +116,10 @@ export default function Header() {
                   className="fill-[#e5484d] text-[#e5484d]"
                   size={14}
                 />
-                {t("common.donate")}
+                {/* Icon only until there's room for the word. */}
+                <span aria-hidden="true" className="hidden 2xl:inline">
+                  {t("common.donate")}
+                </span>
               </MenuTrigger>
               <MenuPopup align="end" className="w-56 font-sans">
                 {DONATE_OPTIONS.map(({ id, label, href, Icon, iconSize }) => (
@@ -153,7 +159,7 @@ export default function Header() {
               <MenuTrigger
                 aria-label={t("header.menu")}
                 className={cn(buttonVariants({
-                  className: "size-10 border-sheet-line sm:size-10 lg:hidden",
+                  className: "size-10 border-sheet-line sm:size-10 xl:hidden",
                   variant: "outline",
                 }))}
               >
