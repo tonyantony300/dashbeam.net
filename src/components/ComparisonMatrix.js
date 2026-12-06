@@ -1,6 +1,6 @@
 "use client";
 
-import { Check, Minus, X } from "@phosphor-icons/react";
+import { cn } from "@/lib/utils";
 
 export const STATUS = {
   yes: "yes",
@@ -15,54 +15,66 @@ const TABLE_CELL_TEXT =
 const TABLE_HEADER_TEXT =
   "font-sans text-xs font-semibold leading-snug text-foreground sm:text-sm";
 
-function StatusIcon({ status }) {
+/**
+ * The answer as a word with a small square in front of it, the same marker
+ * used across the site: filled for yes (copper in the highlighted column),
+ * hollow for no, copper for anything in between (LAN only, partial, limited).
+ */
+function StatusMark({ status, highlighted }) {
   if (status === STATUS.yes) {
     return (
-      <span className="inline-flex h-6 w-6 shrink-0 items-center justify-center bg-success/15 text-success-foreground">
-        <Check size={14} weight="bold" aria-hidden="true" />
-      </span>
+      <span
+        aria-hidden="true"
+        className={cn(
+          "size-[7px] shrink-0",
+          highlighted ? "bg-copper" : "bg-foreground",
+        )}
+      />
     );
   }
   if (status === STATUS.no) {
     return (
-      <span className="inline-flex h-6 w-6 shrink-0 items-center justify-center bg-destructive/15 text-destructive-foreground">
-        <X size={14} weight="bold" aria-hidden="true" />
-      </span>
+      <span
+        aria-hidden="true"
+        className="size-[7px] shrink-0 border border-muted-foreground/70"
+      />
     );
   }
-  return (
-    <span className="inline-flex h-6 w-6 shrink-0 items-center justify-center bg-table-header text-table-accent">
-      <Minus size={14} weight="bold" aria-hidden="true" />
-    </span>
-  );
+  return <span aria-hidden="true" className="size-[7px] shrink-0 bg-copper/55" />;
 }
 
 function StatusCell({
   status,
   label,
-  compact = false,
   detail = null,
   align = "center",
+  highlighted = false,
 }) {
-  const textAlign = align === "end" ? "text-right" : "text-center";
-  const flexAlign = align === "end" ? "items-end" : "items-center";
-
-  if (compact) {
-    return (
-      <div className={`flex flex-col gap-1 ${flexAlign}`}>
-        <StatusIcon status={status} />
-        {detail ? (
-          <span className={`${textAlign} ${TABLE_CELL_TEXT}`}>{detail}</span>
-        ) : null}
-        <span className="sr-only">
-          {detail ? `${label} (${detail})` : label}
-        </span>
-      </div>
-    );
-  }
+  const isEnd = align === "end";
+  const tone =
+    status === STATUS.yes
+      ? "text-foreground"
+      : status === STATUS.no
+        ? "text-muted-foreground"
+        : "text-copper";
 
   return (
-    <span className={`block ${textAlign} ${TABLE_CELL_TEXT}`}>{label}</span>
+    <div className={cn("flex flex-col gap-1", isEnd ? "items-end" : "items-center")}>
+      <span
+        className={cn(
+          "inline-flex items-center gap-2 font-sans text-xs font-medium sm:text-sm",
+          tone,
+        )}
+      >
+        <StatusMark highlighted={highlighted} status={status} />
+        {label}
+      </span>
+      {detail ? (
+        <span className={cn(TABLE_CELL_TEXT, isEnd ? "text-right" : "text-center")}>
+          {detail}
+        </span>
+      ) : null}
+    </div>
   );
 }
 
@@ -74,15 +86,15 @@ function TextCell({ label, align = "center" }) {
   );
 }
 
-function renderCell(cell, { align = "center" } = {}) {
+function renderCell(cell, { align = "center", highlighted = false } = {}) {
   if (cell.kind === "status") {
     return (
       <StatusCell
-        status={cell.status}
-        label={cell.label}
-        compact={cell.compact}
-        detail={cell.detail}
         align={align}
+        detail={cell.detail}
+        highlighted={highlighted}
+        label={cell.label}
+        status={cell.status}
       />
     );
   }
@@ -166,7 +178,7 @@ export default function ComparisonMatrix({
                         {col}
                       </span>
                       <div className="flex justify-end">
-                        {renderCell(cell, { align: "end" })}
+                        {renderCell(cell, { align: "end", highlighted: isHighlighted })}
                       </div>
                     </li>
                   );
@@ -262,7 +274,7 @@ export default function ComparisonMatrix({
                               highlighted ? "bg-table-surface-highlight/80" : stickyBg
                             }`}
                           >
-                            {renderCell(cell)}
+                            {renderCell(cell, { highlighted })}
                           </td>
                         );
                       })}
