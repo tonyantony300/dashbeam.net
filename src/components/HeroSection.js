@@ -5,7 +5,6 @@ import { useTranslations } from "next-intl";
 import { ArrowRight } from "lucide-react";
 import { WEB_APP_URL } from "@/constants/downloads";
 import GithubIcon from "@/components/GithubIcon";
-import ProSurveyBadge from "@/components/ProSurveyBadge";
 import { DownloadSplitButton } from "@/components/DownloadButtons";
 import { DesktopApp, PhoneApp } from "@/components/mocks/AppMocks";
 import { Button } from "@/components/ui/button";
@@ -108,8 +107,6 @@ export default function HeroSection() {
     <section className="sheet scroll-mt-28 pb-0">
       <div className="grid items-center gap-12 pb-10 pt-4 md:pb-14 md:pt-10 lg:grid-cols-2 lg:gap-10 lg:pt-14">
         <div className="flex flex-col items-start">
-          <ProSurveyBadge className="mb-4" />
-
           <a
             className="inline-flex items-center gap-2 bg-muted px-2.5 py-1.5 font-sans text-sm text-secondary-foreground transition-colors hover:bg-secondary"
             href={GITHUB_REPO_URL}

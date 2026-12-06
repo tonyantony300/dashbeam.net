@@ -13,6 +13,7 @@ import CompareHubMatrixSection from "@/components/CompareHubMatrixSection";
 import CommunitySection from "@/components/CommunitySection";
 import HomeFAQ from "@/components/HomeFAQ";
 import FinalCta from "@/components/FinalCta";
+import ProSurveyPopup from "@/components/ProSurveyPopup";
 
 /**
  * A stack of framed sheets: the product and its proof first, then how it
@@ -36,6 +37,7 @@ export default function HomePage() {
         <FinalCta />
       </main>
       <Footer showHeadline={false} />
+      <ProSurveyPopup />
     </div>
   );
 }
