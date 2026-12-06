@@ -103,25 +103,29 @@ export default function ProSurveyPopup() {
           className="mt-3 text-balance pr-6 text-lg font-medium leading-snug tracking-[-0.02em]"
           id="pro-survey-popup-title"
         >
-          {tx(t, "popupTitle", "Help shape the future of DashBeam Pro")}
+          {tx(t, "popupTitle", "Help shape the future of DashBeam")}
         </p>
         <p className="mt-2 text-[15px] leading-relaxed text-muted-foreground">
           {tx(
             t,
             "popupBody",
-            "We're exploring optional paid features for DashBeam, and we'd love to know what you'd find useful.",
+            "What optional features would make DashBeam more useful to you? We'd love your input.",
           )}
         </p>
         <p className="mt-2 text-[15px] leading-relaxed text-foreground">
           {tx(
             t,
             "popupPromise",
-            "DashBeam's core features will always remain free and open source.",
+            "DashBeam will always remain free and open source. Your privacy will never be compromised. Optional paid services will help us sustain and improve the project for the long term.",
           )}
         </p>
 
         <Button
-          aria-label={t("calloutCtaLabel")}
+          aria-label={tx(
+            t,
+            "popupCtaLabel",
+            "Share your feedback, a 1-minute survey (opens in a new tab)",
+          )}
           className="mt-4 w-full"
           onClick={close}
           render={
@@ -129,7 +133,7 @@ export default function ProSurveyPopup() {
           }
           size="cta"
         >
-          {tx(t, "popupCta", "Take our 1-minute survey")}
+          {tx(t, "popupCta", "Share your feedback · 1 minute")}
           <ArrowUpRight aria-hidden="true" />
         </Button>
 
