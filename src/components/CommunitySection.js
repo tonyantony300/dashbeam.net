@@ -6,8 +6,11 @@ import GithubIcon from "@/components/GithubIcon";
 import { Section, SectionOpener } from "@/components/Section";
 import { Button } from "@/components/ui/button";
 import { DONATE_OPTIONS } from "@/components/donateOptions";
-import { LANGUAGES } from "@/constants/languages";
-import { GITHUB_REPO_URL, GITHUB_STAR_COUNT } from "@/lib/seo";
+import {
+  APP_LANGUAGE_COUNT,
+  GITHUB_REPO_URL,
+  GITHUB_STAR_COUNT,
+} from "@/lib/seo";
 import { tx } from "@/lib/tx";
 
 const DISCORD_URL = "https://discord.gg/xwb7z22Eve";
@@ -45,7 +48,7 @@ export default function CommunitySection() {
   const stats = [
     { value: GITHUB_STAR_COUNT, label: tx(t, "stats.stars", "GitHub stars") },
     { value: "AGPL-3.0", label: t("subtitle") },
-    { value: String(LANGUAGES.length), label: tx(t, "stats.languages", "Languages") },
+    { value: String(APP_LANGUAGE_COUNT), label: tx(t, "stats.languages", "Languages") },
   ];
 
   return (

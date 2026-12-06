@@ -374,3 +374,11 @@ summary {
     opacity: 0;
   }
 }
+
+/* The coverage strip under the hero: the track holds two copies of the list
+   and slides by one copy's width. */
+@keyframes marquee {
+  to {
+    transform: translateX(-50%);
+  }
+}
