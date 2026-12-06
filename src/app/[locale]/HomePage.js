@@ -16,8 +16,9 @@ import FinalCta from "@/components/FinalCta";
 import ProSurveyPopup from "@/components/ProSurveyPopup";
 
 /**
- * A stack of framed sheets: the product and its proof first, then how it
- * works, then the reference material (comparison, FAQ), then the way in.
+ * A stack of framed sheets: the product and its press first, then how it
+ * works, the partners behind it and where it runs, then the reference
+ * material (comparison, FAQ), then the way in.
  */
 export default function HomePage() {
   return (
@@ -25,9 +26,9 @@ export default function HomePage() {
       <Header />
       <main className="flex w-full flex-1 flex-col">
         <HeroSection />
-        <PartnerSection />
         <AnySizeSection />
         <WaysToSend />
+        <PartnerSection />
         <AvailableAs />
         <VideoExplainer />
         <FeaturesSection />
