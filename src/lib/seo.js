@@ -5,11 +5,12 @@ export const SITE_URL = "https://dashbeam.net";
 
 export const BRAND_NAME = "DashBeam";
 /**
- * Only the two spellings that were ever used publicly (product name + repo/domain
- * slug). Listing every casing variant reads as keyword stuffing to search engines,
- * and Google normalises case anyway.
+ * Spellings of the former name that differ in more than case: the product name,
+ * the repo/domain slug, and the spaced form people search for (FAQ 9 uses it).
+ * Casing variants like "Altsendme" stay out: Google normalises case, and listing
+ * them reads as keyword stuffing.
  */
-export const BRAND_FORMER_NAMES = ["AltSendme", "alt-sendme"];
+export const BRAND_FORMER_NAMES = ["AltSendme", "alt-sendme", "Alt Send Me"];
 export const GITHUB_REPO_URL = "https://github.com/tonyantony300/dashbeam";
 /** Shown as social proof in the header — bump this when the repo crosses a round number. */
 export const GITHUB_STAR_COUNT = "10.3K";
