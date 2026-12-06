@@ -3,7 +3,7 @@
 import Image from "next/image";
 import { useLocale, useTranslations } from "next-intl";
 import { useTheme } from "next-themes";
-import { Heart, List } from "@phosphor-icons/react";
+import { Heart, Menu as MenuIcon } from "lucide-react";
 import GithubIcon from "@/components/GithubIcon";
 import { Link, usePathname, useRouter } from "@/i18n/navigation";
 import LanguageSwitcher from "@/components/LanguageSwitcher";
@@ -110,9 +110,8 @@ export default function Header() {
               >
                 <Heart
                   aria-hidden="true"
-                  className="text-[#e5484d]"
+                  className="fill-[#e5484d] text-[#e5484d]"
                   size={14}
-                  weight="fill"
                 />
                 {t("common.donate")}
               </MenuTrigger>
@@ -158,7 +157,7 @@ export default function Header() {
                   variant: "outline",
                 }))}
               >
-                <List aria-hidden="true" size={18} weight="bold" />
+                <MenuIcon aria-hidden="true" size={18} strokeWidth={2.25} />
               </MenuTrigger>
               <MenuPopup align="end" className="w-56 font-sans">
                 <MenuGroup>
@@ -175,9 +174,8 @@ export default function Header() {
                   <MenuGroupLabel className="flex items-center gap-1.5">
                     <Heart
                       aria-hidden="true"
-                      className="text-[#e5484d]"
+                      className="fill-[#e5484d] text-[#e5484d]"
                       size={12}
-                      weight="fill"
                     />
                     {t("common.donate")}
                   </MenuGroupLabel>

@@ -82,7 +82,7 @@ function TextCell({ label, align = "center" }) {
   const textAlign = align === "end" ? "text-right" : "text-center";
 
   return (
-    <span className={`block ${textAlign} ${TABLE_CELL_TEXT}`}>{label}</span>
+    <span className={cn("block", textAlign, TABLE_CELL_TEXT)}>{label}</span>
   );
 }
 
@@ -110,7 +110,11 @@ export function text(label) {
   return { kind: "text", label };
 }
 
-/** Mobile: stacked feature cards. Desktop: scrollable table with sticky labels. */
+/**
+ * Mobile: stacked feature cells. Desktop: a hairline table with a muted header
+ * row and sticky feature labels; it only needs to scroll sideways when it has
+ * more than three columns.
+ */
 export default function ComparisonMatrix({
   columns,
   rows,
@@ -123,17 +127,18 @@ export default function ComparisonMatrix({
         ...section.rows,
       ])
     : rows;
+  const isWide = columns.length > 3;
 
   return (
     <>
-      {/* Mobile / tablet stacked cards */}
-      <div className="space-y-3 lg:hidden">
+      {/* Mobile / tablet stacked cells */}
+      <div className="space-y-2.5 lg:hidden">
         {tableRows.map((row) => {
           if (row.kind === "section") {
             return (
               <p
                 key={row.title}
-                className="pt-2 font-sans text-sm font-semibold uppercase tracking-[0.12em] text-table-accent sm:text-base"
+                className="pt-2 font-sans text-sm font-semibold uppercase tracking-[0.12em] text-copper sm:text-base"
               >
                 {row.title}
               </p>
@@ -143,15 +148,17 @@ export default function ComparisonMatrix({
           return (
             <article
               key={row.feature}
-              className={`rounded-card border border-border p-4 sm:p-5 ${
-                row.highlighted ? "bg-table-surface-highlight" : "bg-table-surface"
-              }`}
+              className={cn(
+                "border border-border p-4 sm:p-5",
+                row.highlighted ? "bg-muted" : "bg-card",
+              )}
             >
               {row.feature ? (
                 <h3
-                  className={`font-sans text-base font-semibold sm:text-lg ${
-                    row.highlighted ? "text-table-accent" : "text-foreground"
-                  }`}
+                  className={cn(
+                    "font-sans text-base font-semibold sm:text-lg",
+                    row.highlighted ? "text-copper" : "text-foreground",
+                  )}
                 >
                   {row.feature}
                 </h3>
@@ -164,16 +171,19 @@ export default function ComparisonMatrix({
                   return (
                     <li
                       key={`${row.feature}-${col}`}
-                      className={`grid grid-cols-[minmax(0,1fr)_minmax(5.5rem,9.5rem)] items-center gap-x-4 px-2 py-3 ${
-                        colIndex > 0 ? "border-t border-border" : ""
-                      } ${isHighlighted ? "rounded-md bg-table-surface-highlight" : ""}`}
+                      className={cn(
+                        "grid grid-cols-[minmax(0,1fr)_minmax(5.5rem,9.5rem)] items-center gap-x-4 px-2 py-3",
+                        colIndex > 0 && "border-t border-border",
+                        isHighlighted && "bg-muted",
+                      )}
                     >
                       <span
-                        className={`min-w-0 font-sans text-sm ${
+                        className={cn(
+                          "min-w-0 font-sans text-sm",
                           isHighlighted
-                            ? "font-semibold text-table-accent"
-                            : "font-medium text-foreground"
-                        }`}
+                            ? "font-semibold text-copper"
+                            : "font-medium text-foreground",
+                        )}
                       >
                         {col}
                       </span>
@@ -191,23 +201,25 @@ export default function ComparisonMatrix({
 
       {/* Desktop table */}
       <div className="hidden lg:block">
-        <div className="overflow-x-auto rounded-card border border-border bg-table-surface">
-          <table className="w-full min-w-[1040px] border-collapse">
+        <div className="overflow-x-auto border border-border bg-card">
+          <table className={cn("w-full border-collapse", isWide && "min-w-[1040px]")}>
             <thead>
-              <tr className="border-b border-border bg-table-header">
+              <tr className="border-b border-border bg-muted">
                 <th
-                  className={`sticky left-0 z-30 w-48 min-w-48 border-r border-border bg-table-header px-5 py-4 text-left ${TABLE_HEADER_TEXT}`}
+                  className={`sticky left-0 z-30 w-48 min-w-48 border-r border-border bg-muted px-5 py-4 text-left ${TABLE_HEADER_TEXT}`}
                 >
                   {/* feature column */}
                 </th>
                 {columns.map((col, index) => (
                   <th
                     key={col}
-                    className={`min-w-[9.5rem] border-r border-border px-5 py-4 text-center last:border-r-0 ${TABLE_HEADER_TEXT} ${
+                    className={cn(
+                      "min-w-[9.5rem] border-r border-border px-5 py-4 text-center last:border-r-0",
+                      TABLE_HEADER_TEXT,
                       index === highlightColumnIndex
                         ? "bg-primary text-primary-foreground"
-                        : "text-foreground"
-                    }`}
+                        : "text-foreground",
+                    )}
                   >
                     {col}
                   </th>
@@ -215,73 +227,57 @@ export default function ComparisonMatrix({
               </tr>
             </thead>
             <tbody>
-              {(() => {
-                let dataRowIndex = 0;
-
-                return tableRows.map((row) => {
-                  if (row.kind === "section") {
-                    return (
-                      <tr key={row.title} className="border-b border-border">
-                        <th
-                          colSpan={columns.length + 1}
-                          scope="colgroup"
-                          className="sticky left-0 bg-table-header px-5 py-3 text-left font-sans text-xs font-semibold uppercase tracking-[0.12em] text-table-accent sm:text-sm"
-                        >
-                          {row.title}
-                        </th>
-                      </tr>
-                    );
-                  }
-
-                  const zebra = dataRowIndex % 2 === 1 && !row.highlighted;
-                  dataRowIndex += 1;
-
+              {tableRows.map((row) => {
+                if (row.kind === "section") {
                   return (
-                    <tr
-                      key={row.feature}
-                      className={`border-b border-border last:border-b-0 ${
-                        row.highlighted
-                          ? "bg-table-surface-highlight"
-                          : zebra
-                            ? "bg-table-surface-alt"
-                            : ""
-                      }`}
-                    >
+                    <tr key={row.title} className="border-b border-border">
                       <th
-                        scope="row"
-                        className={`sticky left-0 z-20 w-48 min-w-48 border-r border-border px-5 py-4 text-center align-middle ${TABLE_HEADER_TEXT} ${
-                          row.highlighted
-                            ? "bg-table-surface-highlight text-table-accent"
-                            : zebra
-                              ? "bg-table-surface-alt text-foreground"
-                              : "bg-table-surface text-foreground"
-                        }`}
+                        colSpan={columns.length + 1}
+                        scope="colgroup"
+                        className="sticky left-0 bg-muted px-5 py-3 text-left font-sans text-xs font-semibold uppercase tracking-[0.12em] text-copper sm:text-sm"
                       >
-                        {row.feature}
+                        {row.title}
                       </th>
-                      {row.values.map((cell, cellIndex) => {
-                        const highlighted = cellIndex === highlightColumnIndex;
-                        const stickyBg = row.highlighted
-                          ? "bg-table-surface-highlight"
-                          : zebra
-                            ? "bg-table-surface-alt"
-                            : "bg-table-surface";
-
-                        return (
-                          <td
-                            key={`${row.feature}-${cellIndex}`}
-                            className={`min-w-[9.5rem] border-r border-border px-5 py-4 text-center align-middle last:border-r-0 ${
-                              highlighted ? "bg-table-surface-highlight/80" : stickyBg
-                            }`}
-                          >
-                            {renderCell(cell, { highlighted })}
-                          </td>
-                        );
-                      })}
                     </tr>
                   );
-                });
-              })()}
+                }
+
+                const rowBg = row.highlighted ? "bg-muted" : "bg-card";
+
+                return (
+                  <tr
+                    key={row.feature}
+                    className="border-b border-border last:border-b-0"
+                  >
+                    <th
+                      scope="row"
+                      className={cn(
+                        "sticky left-0 z-20 w-48 min-w-48 border-r border-border px-5 py-4 text-center align-middle",
+                        TABLE_HEADER_TEXT,
+                        rowBg,
+                        row.highlighted ? "text-copper" : "text-foreground",
+                      )}
+                    >
+                      {row.feature}
+                    </th>
+                    {row.values.map((cell, cellIndex) => {
+                      const highlighted = cellIndex === highlightColumnIndex;
+
+                      return (
+                        <td
+                          key={`${row.feature}-${cellIndex}`}
+                          className={cn(
+                            "min-w-[9.5rem] border-r border-border px-5 py-4 text-center align-middle last:border-r-0",
+                            highlighted ? "bg-muted/80" : rowBg,
+                          )}
+                        >
+                          {renderCell(cell, { highlighted })}
+                        </td>
+                      );
+                    })}
+                  </tr>
+                );
+              })}
             </tbody>
           </table>
         </div>

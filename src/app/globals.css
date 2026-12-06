@@ -5,7 +5,9 @@
 @layer base {
   html,
   body {
-    @apply overflow-x-hidden;
+    /* clip, not hidden: hidden turns body into a scroll container that never
+       scrolls, which stops position: sticky (the header, the page TOCs). */
+    overflow-x: clip;
     max-width: 100vw;
     /* Hide scrollbars */
     scrollbar-width: none; /* Firefox */
@@ -69,29 +71,12 @@ summary {
   cursor: pointer;
 }
 
-@utility hero-grain {
-  pointer-events: none;
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='200' height='200' filter='url(%23n)'/%3E%3C/svg%3E");
-  background-repeat: repeat;
-  background-size: 150px 150px;
-}
-
-@utility dark-grain {
-  pointer-events: none;
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.75' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='200' height='200' filter='url(%23n)'/%3E%3C/svg%3E");
-  background-repeat: repeat;
-  background-size: 100px 100px;
-  mix-blend-mode: soft-light;
-  opacity: 0.05;
-}
-
 /* ---------------------------------------------------------------------------
    Design tokens: revamp 3.0, "framed sheets".
 
    Ink on white, warm greys, square corners, hairlines instead of shadows, and
    one copper accent taken from the logo, used only in small doses (markers,
-   tags, progress). Variable names are unchanged so every page and coss
-   primitive picks the new look up without edits.
+   tags, progress).
 --------------------------------------------------------------------------- */
 :root {
   color-scheme: light;
@@ -130,34 +115,19 @@ summary {
   --code-highlight: --alpha(var(--color-black) / 4%);
 
   /* Flat by default. The one soft shadow is reserved for product shots and
-     floating layers (menus, popovers). */
-  --shadow-card: 0 0 #0000;
+     floating layers (menus, popovers, the corner popups). */
   --shadow-card-lift:
     0 1px 2px rgb(10 10 10 / 0.04), 0 16px 40px rgb(10 10 10 / 0.1);
 
   /* Brand extras -------------------------------------------------------- */
+  /* Black bed behind the video player. */
   --surface-inverse: #0a0a0a;
-  --surface-inverse-foreground: #ededea;
-  --surface-inverse-muted: #9a9a9f;
-  --surface-inverse-border: --alpha(var(--color-white) / 12%);
-  /* Bed behind product shots and mock-ups. */
-  --frame: #f5f5f4;
-  --scrim: transparent;
-  /* Legacy names: brown is now ink, tan is now the copper accent. */
-  --brand-brown: #0a0a0a;
-  --brand-tan: #b8622b;
   --copper: #b8622b;
   --copper-soft: #f4e3d4;
   /* The outer frame of each sheet, a step darker than inner hairlines. */
   --sheet-line: #d2d2ce;
   /* Ticket-alphabet texture in the page margins. */
   --texture: #cbcbc6;
-
-  --table-surface: #ffffff;
-  --table-surface-alt: #fafaf9;
-  --table-surface-highlight: #f5f5f4;
-  --table-header: #f5f5f4;
-  --table-accent: #b8622b;
 }
 
 .dark {
@@ -193,28 +163,15 @@ summary {
   --code-foreground: var(--foreground);
   --code-highlight: --alpha(var(--color-white) / 4%);
 
-  --shadow-card: 0 0 #0000;
   --shadow-card-lift:
     0 1px 0 rgb(255 255 255 / 0.04) inset, 0 20px 48px rgb(0 0 0 / 0.6);
 
   --surface-inverse: #181816;
-  --surface-inverse-foreground: #ededea;
-  --surface-inverse-muted: #9a9a9f;
-  --surface-inverse-border: --alpha(var(--color-white) / 8%);
-  --frame: #181816;
-  --scrim: --alpha(var(--color-black) / 62%);
-  --brand-brown: #ededea;
-  --brand-tan: #e08b4f;
   --copper: #e08b4f;
   --copper-soft: #3a2919;
   --sheet-line: #34342f;
   --texture: #2a2a27;
 
-  --table-surface: #111110;
-  --table-surface-alt: #141413;
-  --table-surface-highlight: #181816;
-  --table-header: #181816;
-  --table-accent: #e08b4f;
 }
 
 @theme inline {
@@ -250,33 +207,17 @@ summary {
   --color-code-highlight: var(--code-highlight);
 
   --color-surface-inverse: var(--surface-inverse);
-  --color-surface-inverse-foreground: var(--surface-inverse-foreground);
-  --color-surface-inverse-muted: var(--surface-inverse-muted);
-  --color-surface-inverse-border: var(--surface-inverse-border);
-  --color-frame: var(--frame);
-  --color-scrim: var(--scrim);
-  --color-brand-brown: var(--brand-brown);
-  --color-brand-tan: var(--brand-tan);
   --color-copper: var(--copper);
   --color-copper-soft: var(--copper-soft);
   --color-sheet-line: var(--sheet-line);
   --color-texture: var(--texture);
 
-  --color-table-surface: var(--table-surface);
-  --color-table-surface-alt: var(--table-surface-alt);
-  --color-table-surface-highlight: var(--table-surface-highlight);
-  --color-table-header: var(--table-header);
-  --color-table-accent: var(--table-accent);
 
   --radius-sm: calc(var(--radius) - 4px);
   --radius-md: calc(var(--radius) - 2px);
   --radius-lg: var(--radius);
   --radius-xl: calc(var(--radius) + 4px);
-  /* Square, like every other surface. Kept as names so call sites still work. */
-  --radius-card: 0px;
-  --radius-frame: 0px;
 
-  --shadow-card: var(--shadow-card);
   --shadow-card-lift: var(--shadow-card-lift);
 
   /* One grotesk for everything; headings differ by size and tracking only. */

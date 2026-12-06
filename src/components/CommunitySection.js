@@ -8,12 +8,12 @@ import { Button } from "@/components/ui/button";
 import { DONATE_OPTIONS } from "@/components/donateOptions";
 import {
   APP_LANGUAGE_COUNT,
+  DISCORD_URL,
   GITHUB_REPO_URL,
   GITHUB_STAR_COUNT,
 } from "@/lib/seo";
 import { tx } from "@/lib/tx";
 
-const DISCORD_URL = "https://discord.gg/xwb7z22Eve";
 
 const AVATAR_IMAGES = [
   "/dp-one.png",

@@ -5,7 +5,7 @@ import { useEffect, useRef } from "react";
 import { useLocale, useTranslations } from "next-intl";
 import { Link } from "@/i18n/navigation";
 import { DONATE_OPTIONS } from "@/components/donateOptions";
-import { BRAND_NAME, GITHUB_REPO_URL } from "@/lib/seo";
+import { BRAND_NAME, DISCORD_URL, GITHUB_REPO_URL } from "@/lib/seo";
 import GithubIcon from "@/components/GithubIcon";
 import {
   TEXTURE_CHAR_WIDTH,
@@ -38,7 +38,7 @@ const FOOTER_NAV_GROUPS = [
     heading: "groupCommunity",
     links: [
       { key: "sourceCode", href: GITHUB_REPO_URL, external: true },
-      { key: "discord", href: "https://discord.gg/xwb7z22Eve", external: true },
+      { key: "discord", href: DISCORD_URL, external: true },
       { key: "contactUs", href: "/contact" },
     ],
   },
@@ -152,7 +152,7 @@ export default function Footer({ showHeadline = true }) {
             <a
               aria-label={t("discord")}
               className="grid size-[34px] place-items-center border border-border text-muted-foreground transition-colors hover:border-sheet-line hover:text-foreground"
-              href="https://discord.gg/xwb7z22Eve"
+              href={DISCORD_URL}
               rel="noopener noreferrer"
               target="_blank"
             >

@@ -1,41 +1,20 @@
 import { cn } from "@/lib/utils";
 
 /**
- * Every page opener on the site — the `PageHero` bands, the /downloads
- * photograph, the /contact card — stands to the same height, so moving between
- * pages doesn't shift where the first fold lands. It's a floor rather than a
- * fixed height: a long title in a translated locale is still allowed to push
- * the band taller.
- */
-export const PAGE_OPENER_MIN_H =
-  "min-h-[380px] md:min-h-[420px] lg:min-h-[460px]";
-
-/**
  * One framed sheet: a bordered box of the shared page width, 32px below the
  * previous one (see the `sheet` utility in globals.css). Every band of every
  * page is one of these, which is what gives the site its stacked, spec-sheet
  * rhythm.
- *
- * `tone="inverse"` is a dark sheet. Inner pages use it for their openers and
- * set light text inside, so it has to stay dark rather than turn white.
  */
 export function Section({
   children,
   className = "",
   containerClassName = "",
   id,
-  tone = "default",
 }) {
-  const isInverse = tone === "inverse";
-
   return (
     <section
-      className={cn(
-        "sheet scroll-mt-28",
-        isInverse &&
-          "border-surface-inverse bg-surface-inverse text-surface-inverse-foreground",
-        className,
-      )}
+      className={cn("sheet scroll-mt-28", className)}
       id={id}
     >
       <div className={cn("relative w-full", containerClassName)}>
@@ -57,9 +36,7 @@ export function SectionOpener({
   deck,
   eyebrow,
   title,
-  tone = "default",
 }) {
-  const isInverse = tone === "inverse";
   const isCenter = align === "center";
 
   return (
@@ -72,12 +49,7 @@ export function SectionOpener({
     >
       {eyebrow ? (
         <p
-          className={cn(
-            "inline-flex items-center px-2.5 py-1.5 font-sans text-[13.5px] leading-none",
-            isInverse
-              ? "bg-surface-inverse-border text-surface-inverse-foreground"
-              : "bg-muted text-secondary-foreground",
-          )}
+          className="inline-flex items-center bg-muted px-2.5 py-1.5 font-sans text-[13.5px] leading-none text-secondary-foreground"
         >
           {eyebrow}
         </p>
@@ -94,10 +66,7 @@ export function SectionOpener({
 
       {deck ? (
         <p
-          className={cn(
-            "max-w-[58ch] font-sans text-[17px] leading-relaxed md:text-lg",
-            isInverse ? "text-surface-inverse-muted" : "text-muted-foreground",
-          )}
+          className="max-w-[58ch] font-sans text-[17px] leading-relaxed text-muted-foreground md:text-lg"
         >
           {deck}
         </p>

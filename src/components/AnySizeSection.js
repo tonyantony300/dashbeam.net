@@ -56,7 +56,7 @@ export default function AnySizeSection() {
   return (
     <section className="sheet scroll-mt-28" id="any-size-section">
       <div className="grid items-center gap-10 lg:grid-cols-[5fr_6fr] lg:gap-16">
-        <div className="relative flex min-h-[380px] items-end justify-center overflow-hidden border border-border bg-frame px-6 pt-12 md:min-h-[440px]">
+        <div className="relative flex min-h-[380px] items-end justify-center overflow-hidden border border-border bg-muted px-6 pt-12 md:min-h-[440px]">
           <CropMarks />
           <PhoneApp className="w-[min(240px,62%)] text-[11px]" cropped mode="idle" />
         </div>

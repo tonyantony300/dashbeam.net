@@ -23,7 +23,8 @@
     "title": "Thanks for downloading DashBeam",
     "body": "DashBeam is free, open source, and funded by the people who use it. If it saves you time, a small tip helps keep development going.",
     "later": "Maybe later",
-    "close": "Close"
+    "close": "Close",
+    "eyebrow": "Download started"
   },
   "header": {
     "getApp": "Get the app",
@@ -45,7 +46,26 @@
     "openInBrowser": "Open in browser",
     "sendNow": "Send now",
     "newBadge": "New",
-    "donationMessage": "Your donations make this project better"
+    "donationMessage": "Your donations make this project better",
+    "features": {
+      "fast": {
+        "title": "Fast",
+        "description": "DashBeam can saturate a 4Gbps connection."
+      },
+      "resumable": {
+        "title": "Resumable fetching",
+        "description": "Interrupted downloads pick up where they left off."
+      },
+      "integrity": {
+        "title": "Integrity checks",
+        "description": "Data is automatically verified for correctness on both send and receive."
+      },
+      "free": {
+        "title": "Free, for files & folders of any size",
+        "description": "DashBeam works by connecting sender and receiver directly, so there's no need to upload to a server, which means your transfers are truly private."
+      }
+    },
+    "moreDownloadOptions": "More download options"
   },
   "videoExplainer": {
     "eyebrow": "Explained in 6 minutes",
@@ -102,9 +122,15 @@
     "titleLine1": "Why People Love DashBeam",
     "titleLine2": "For Everyday File Sharing",
     "groups": {
-      "performance": { "label": "Performance" },
-      "connectivity": { "label": "Connectivity" },
-      "other": { "label": "Other" }
+      "performance": {
+        "label": "Performance"
+      },
+      "connectivity": {
+        "label": "Connectivity"
+      },
+      "other": {
+        "label": "Other"
+      }
     },
     "items": {
       "anyFileAnySize": {
@@ -181,7 +207,10 @@
     "ctaDescription": "We're always looking for organizations that want to collaborate and support open-source development.",
     "ctaButton": "Get in Touch",
     "eyebrow": "Partners",
-    "deck": "Tools and teams helping keep DashBeam free and open source."
+    "deck": "Tools and teams helping keep DashBeam free and open source.",
+    "testmuRole": "Cross-platform testing partner",
+    "developmentRole": "Development partner",
+    "anthropicProgram": "Claude for Open Source"
   },
   "community": {
     "title": "Built To Outlive Us.",
@@ -192,7 +221,11 @@
     "othersCount": "+ 110 Others",
     "cardDescription": "Open source is our way of giving back to the community and making sure what we're building outlives us.",
     "cardDescription2": "Interact with us directly, suggest features, report bugs, get updates early, and help shape the future of file sharing.",
-    "discordButton": "Join us on Discord"
+    "discordButton": "Join us on Discord",
+    "stats": {
+      "stars": "GitHub stars",
+      "languages": "Languages"
+    }
   },
   "availableAs": {
     "titleLine1": "One Experience.",
@@ -202,19 +235,23 @@
     "comingSoon": "Coming soon",
     "desktop": {
       "title": "Desktop Applications",
-      "description": "Native apps for Windows, macOS, and Linux. Drag, drop, and share files instantly with a full desktop experience."
+      "description": "Native apps for Windows, macOS, and Linux. Drag, drop, and share files instantly with a full desktop experience.",
+      "tag": "Windows · macOS · Linux"
     },
     "android": {
       "title": "Android Application",
-      "description": "Send and receive files on the go from your Android device with a minimalistic interface. iOS coming soon. "
+      "description": "Send and receive files on the go from your Android device with a minimalistic interface. iOS coming soon. ",
+      "tag": "Android"
     },
     "cli": {
       "title": "Command Line Interface",
-      "description": "Generate tickets in the terminal and share with the desktop app or mobile"
+      "description": "Generate tickets in the terminal and share with the desktop app or mobile",
+      "tag": "Terminal"
     },
     "web": {
       "title": "Web",
-      "description": "Transfer files and folders without installing anything. Share with Desktop, Mobile or CLI"
+      "description": "Transfer files and folders without installing anything. Share with Desktop, Mobile or CLI",
+      "tag": "Browser"
     },
     "eyebrow": "Platforms",
     "deck": "Native apps, a terminal client, and a browser build, all speaking the same protocol."
@@ -403,7 +440,26 @@
     "error": "Something went wrong. Please try again later.",
     "imageAlt": "The Creation of Adam, reaching out to connect",
     "metaTitle": "Contact & Support",
-    "metaDescription": "Get in touch with the DashBeam team for support, partnership, or collaboration. Open-source peer-to-peer file transfer built on Iroh."
+    "metaDescription": "Get in touch with the DashBeam team for support, partnership, or collaboration. Open-source peer-to-peer file transfer built on Iroh.",
+    "formLabel": "Send a message",
+    "nameLabel": "Name",
+    "emailLabel": "Email",
+    "messageLabel": "Message",
+    "sentTitle": "Message sent.",
+    "sentBody": "We'll reply to the email you gave.",
+    "sendAnother": "Write another message",
+    "errorHelp": "Your message didn't send. Check your connection and try again. If it keeps failing, open a GitHub issue instead.",
+    "otherWays": {
+      "title": "Other ways to reach us",
+      "github": {
+        "title": "GitHub issues",
+        "body": "Report a bug or ask for a feature. Search the open issues first, someone may have asked already."
+      },
+      "discord": {
+        "title": "Discord",
+        "body": "Ask a quick question or chat with other people who use DashBeam."
+      }
+    }
   },
   "faq": {
     "title": "Frequently Asked Questions",
@@ -450,7 +506,8 @@
     "eyebrow": "Questions",
     "headline": "Frequently asked.",
     "deck": "How transfers work, what they cost, and what leaves your machine.",
-    "stillStuck": "Still stuck? Contact us"
+    "stillStuck": "Still stuck? Contact us",
+    "contactUs": "Contact Us"
   },
   "comparePage": {
     "hub": {
@@ -682,7 +739,8 @@
       "encryptedTcp": "Encrypted TCP (PAKE)",
       "shortCodes": "Short code via relay",
       "webrtcStack": "WebRTC / DTLS (SCTP)",
-      "pagePairing": "Page pairing / LAN scan"
+      "pagePairing": "Page pairing / LAN scan",
+      "vs": "vs"
     }
   },
   "meta": {
@@ -695,7 +753,8 @@
     "title": "Privacy Policy",
     "lastUpdated": "Last updated: {date}",
     "sourceNote": "This page mirrors the official policy in the DashBeam repository.",
-    "sourceLink": "View PRIVACY.md on GitHub"
+    "sourceLink": "View PRIVACY.md on GitHub",
+    "contents": "On this page"
   },
   "rivals": {
     "shared": {

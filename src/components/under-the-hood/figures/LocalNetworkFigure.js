@@ -1,7 +1,12 @@
 "use client";
 
 import { useState } from "react";
-import { FigureChrome } from "@/components/under-the-hood/ArticleParts";
+import {
+  CellLabel,
+  FigureChrome,
+  FigureControls,
+  FigureToggle,
+} from "@/components/under-the-hood/ArticleParts";
 import { cn } from "@/lib/utils";
 
 const MODES = ["everyone", "paired", "off"];
@@ -16,16 +21,17 @@ const DESC = {
 function ModeSeg({ value, onChange, name }) {
   return (
     <div
-      className="inline-flex w-full flex-wrap rounded-lg border border-border p-0.5"
+      className="grid w-full grid-cols-3 border border-input"
       role="radiogroup"
     >
-      {MODES.map((mode) => (
+      {MODES.map((mode, i) => (
         <button
           aria-checked={value === mode}
           className={cn(
-            "flex-1 rounded-md px-2 py-1.5 font-sans text-xs capitalize transition-colors",
+            "min-h-9 px-2 py-1.5 font-sans text-[13px] leading-tight transition-colors motion-reduce:transition-none focus-visible:relative focus-visible:z-10 focus-visible:outline-2 focus-visible:outline-ring",
+            i > 0 && "border-s border-input",
             value === mode
-              ? "bg-brand-brown text-primary-foreground"
+              ? "bg-foreground text-background"
               : "text-muted-foreground hover:bg-muted hover:text-foreground",
           )}
           key={mode}
@@ -53,6 +59,18 @@ function seen(mode, name, blocked) {
   return `${name} – ready to send.`;
 }
 
+function Device({ label, value, onChange, name }) {
+  return (
+    <div className="border border-border bg-card p-4 md:p-5">
+      <div className="cap mb-3 text-muted-foreground">{label}</div>
+      <ModeSeg name={name} onChange={onChange} value={value} />
+      <p className="mt-3 mb-0 font-sans text-[14px] leading-relaxed text-secondary-foreground">
+        {DESC[value]}
+      </p>
+    </div>
+  );
+}
+
 export default function LocalNetworkFigure() {
   const [a, setA] = useState("everyone");
   const [b, setB] = useState("everyone");
@@ -61,64 +79,54 @@ export default function LocalNetworkFigure() {
   return (
     <FigureChrome
       hint="Set each side"
-      note='Try “Paired only” on one side and notice what still gets through.'
+      note="Try “Paired only” on one side and notice what still gets through."
       number="4"
       title="Two devices, one network"
     >
       <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
-        <div className="rounded-lg border border-border p-3">
-          <div className="mb-2.5 font-sans text-[10px] uppercase tracking-[0.1em] text-muted-foreground">
-            Your laptop
-          </div>
-          <ModeSeg name="laptop discovery" onChange={setA} value={a} />
-          <p className="mt-3 mb-0 font-sans text-[13.5px] leading-relaxed text-foreground">
-            {DESC[a]}
-          </p>
-        </div>
-        <div className="rounded-lg border border-border p-3">
-          <div className="mb-2.5 font-sans text-[10px] uppercase tracking-[0.1em] text-muted-foreground">
-            Their phone
-          </div>
-          <ModeSeg name="phone discovery" onChange={setB} value={b} />
-          <p className="mt-3 mb-0 font-sans text-[13.5px] leading-relaxed text-foreground">
-            {DESC[b]}
-          </p>
-        </div>
+        <Device
+          label="Your laptop"
+          name="laptop discovery"
+          onChange={setA}
+          value={a}
+        />
+        <Device
+          label="Their phone"
+          name="phone discovery"
+          onChange={setB}
+          value={b}
+        />
       </div>
-      <div className="mt-4 grid grid-cols-1 gap-4 border-t border-border pt-3 md:grid-cols-2">
-        <div>
-          <div className="mb-1.5 font-sans text-[10px] uppercase tracking-[0.1em] text-brand-brown">
-            Laptop’s Nearby list
-          </div>
-          <div className="font-sans text-sm text-foreground">
+      <div className="mt-4 grid grid-cols-1 border-s border-t border-border md:grid-cols-2">
+        <div className="border-e border-b border-border bg-muted p-4 md:p-5">
+          <CellLabel className="mb-2.5">Laptop’s Nearby list</CellLabel>
+          <div
+            aria-live="polite"
+            className="font-sans text-[15px] text-foreground"
+          >
             {seen(b, "Pixel 9", blocked)}
           </div>
         </div>
-        <div>
-          <div className="mb-1.5 font-sans text-[10px] uppercase tracking-[0.1em] text-brand-brown">
-            Phone’s Nearby list
-          </div>
-          <div className="font-sans text-sm text-foreground">
+        <div className="border-e border-b border-border bg-muted p-4 md:p-5">
+          <CellLabel className="mb-2.5">Phone’s Nearby list</CellLabel>
+          <div
+            aria-live="polite"
+            className="font-sans text-[15px] text-foreground"
+          >
             {seen(a, "Ada’s MacBook", blocked)}
           </div>
         </div>
       </div>
-      <div className="mt-4 flex flex-wrap items-center gap-3 border-t border-border pt-3">
-        <label className="inline-flex cursor-pointer items-center gap-2 font-sans text-sm text-foreground">
-          <input
-            checked={blocked}
-            className="size-4 accent-[var(--brand-brown)]"
-            onChange={() => setBlocked((v) => !v)}
-            type="checkbox"
-          />
+      <FigureControls className="gap-x-4 gap-y-2">
+        <FigureToggle checked={blocked} onChange={() => setBlocked((v) => !v)}>
           Guest Wi-Fi blocks multicast
-        </label>
-        <span className="font-sans text-[12.5px] text-muted-foreground">
+        </FigureToggle>
+        <span className="font-sans text-[13px] text-muted-foreground">
           {blocked
             ? "Nearby is empty on both sides. Not broken – there’s no setting that fixes it. Use a ticket instead."
             : "Plenty of guest networks and VPNs do."}
         </span>
-      </div>
+      </FigureControls>
     </FigureChrome>
   );
 }

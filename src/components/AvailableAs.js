@@ -32,7 +32,7 @@ const PLATFORMS = [
   {
     key: "cli",
     tag: "Terminal",
-    href: "/downloads#download-desktop",
+    href: "/downloads#download-cli",
     Picture: () => <Terminal command={CLI_COMMAND} />,
   },
   {
@@ -72,7 +72,7 @@ export default function AvailableAs() {
             >
               {/* The pictures sit on the bottom edge of their frame, cut off
                   like a product shot that runs out of the photo. */}
-              <div className="relative z-10 grid h-[250px] place-items-end justify-items-center overflow-hidden border-b border-border bg-frame px-5 pt-7">
+              <div className="relative z-10 grid h-[250px] place-items-end justify-items-center overflow-hidden border-b border-border bg-muted px-5 pt-7">
                 <CropMarks />
                 <Picture />
               </div>

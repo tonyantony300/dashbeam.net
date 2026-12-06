@@ -12,6 +12,7 @@ export const BRAND_NAME = "DashBeam";
  */
 export const BRAND_FORMER_NAMES = ["AltSendme", "alt-sendme", "Alt Send Me"];
 export const GITHUB_REPO_URL = "https://github.com/tonyantony300/dashbeam";
+export const DISCORD_URL = "https://discord.gg/xwb7z22Eve";
 /** Shown as social proof in the header — bump this when the repo crosses a round number. */
 export const GITHUB_STAR_COUNT = "10.5K";
 /** Languages the app itself ships in (not the website's locales). */
