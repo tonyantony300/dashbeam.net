@@ -3,37 +3,39 @@
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import HeroSection from "@/components/HeroSection";
+import PartnerSection from "@/components/PartnerSection";
+import AnySizeSection from "@/components/AnySizeSection";
 import WaysToSend from "@/components/WaysToSend";
-import VideoExplainer from "@/components/VideoExplainer";
 import AvailableAs from "@/components/AvailableAs";
-import HomeFAQ from "@/components/HomeFAQ";
+import VideoExplainer from "@/components/VideoExplainer";
 import FeaturesSection from "@/components/FeaturesSection";
 import CompareHubMatrixSection from "@/components/CompareHubMatrixSection";
-import PartnerSection from "@/components/PartnerSection";
 import CommunitySection from "@/components/CommunitySection";
-import DonateCard from "@/components/DonateCard";
-import { Section } from "@/components/Section";
+import HomeFAQ from "@/components/HomeFAQ";
+import FinalCta from "@/components/FinalCta";
 
+/**
+ * A stack of framed sheets: the product and its proof first, then how it
+ * works, then the reference material (comparison, FAQ), then the way in.
+ */
 export default function HomePage() {
   return (
-    <div className="flex min-h-screen w-full flex-col bg-background">
+    <div className="flex min-h-screen w-full flex-col">
       <Header />
       <main className="flex w-full flex-1 flex-col">
         <HeroSection />
-        <VideoExplainer />
         <PartnerSection />
-        <Section className="pt-0">
-          <DonateCard className="w-full" />
-        </Section>
+        <AnySizeSection />
         <WaysToSend />
         <AvailableAs />
+        <VideoExplainer />
         <FeaturesSection />
         <CompareHubMatrixSection />
         <CommunitySection />
         <HomeFAQ />
+        <FinalCta />
       </main>
-
-      <Footer />
+      <Footer showHeadline={false} />
     </div>
   );
 }

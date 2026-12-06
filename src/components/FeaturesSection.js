@@ -1,17 +1,6 @@
 "use client";
 
 import { useTranslations } from "next-intl";
-import {
-  Bug,
-  Broadcast,
-  ClockCounterClockwise,
-  Feather,
-  FileArchive,
-  Globe,
-  Key,
-  Lightning,
-  PlayPause,
-} from "@phosphor-icons/react";
 import { Section, SectionOpener } from "@/components/Section";
 import { tx } from "@/lib/tx";
 
@@ -67,32 +56,32 @@ const GROUP_FALLBACKS = {
   other: "Other",
 };
 
-// Grouped rather than one flat grid: reads as a story instead of a wall of
-// claims. Nearby / Paired devices / Code-Link-QR are deliberately left out -
+// Grouped into three ruled columns rather than one flat grid: reads as a spec
+// sheet instead of a wall of claims. Nearby / Paired devices / Code-Link-QR are deliberately left out -
 // Ways to Send already carries those in depth.
 const FEATURE_GROUPS = [
   {
     key: "performance",
     items: [
-      { key: "anyFileAnySize", Icon: FileArchive },
-      { key: "multiGigabit", Icon: Lightning },
-      { key: "resumableMultiPeer", Icon: PlayPause },
+      { key: "anyFileAnySize" },
+      { key: "multiGigabit" },
+      { key: "resumableMultiPeer" },
     ],
   },
   {
     key: "connectivity",
     items: [
-      { key: "dialByKey", Icon: Key },
-      { key: "roaming", Icon: Globe },
-      { key: "selfHostRelays", Icon: Broadcast },
+      { key: "dialByKey" },
+      { key: "roaming" },
+      { key: "selfHostRelays" },
     ],
   },
   {
     key: "other",
     items: [
-      { key: "previewHistory", Icon: ClockCounterClockwise },
-      { key: "advancedDebugMode", Icon: Bug },
-      { key: "lightweightFree", Icon: Feather },
+      { key: "previewHistory" },
+      { key: "advancedDebugMode" },
+      { key: "lightweightFree" },
     ],
   },
 ];
@@ -101,51 +90,36 @@ export default function FeaturesSection() {
   const t = useTranslations("features");
 
   return (
-    <Section id="features-section" tone="inverse">
+    <Section id="features-section">
       <SectionOpener
         deck={tx(
           t,
           "deck",
           "No accounts, no quotas, no ceiling. These are the guarantees behind every transfer.",
         )}
-        eyebrow={tx(t, "eyebrow", "Why DashBeam")}
         title={tx(t, "title", `${t("titleLine1")} ${t("titleLine2")}`)}
-        tone="inverse"
       />
 
-      <div className="space-y-12 md:space-y-14">
+      <div className="grid gap-4 md:grid-cols-3">
         {FEATURE_GROUPS.map((group) => (
-          <div key={group.key}>
-            <p className="mb-6 font-sans text-[11px] font-bold uppercase leading-none tracking-[0.16em] text-brand-tan">
-              {tx(
-                t,
-                `groups.${group.key}.label`,
-                GROUP_FALLBACKS[group.key],
-              )}
+          <div className="border border-border" key={group.key}>
+            <p className="cap flex items-center gap-2.5 border-b border-border bg-muted px-[18px] py-3.5 text-muted-foreground">
+              <span aria-hidden="true" className="marker" />
+              {tx(t, `groups.${group.key}.label`, GROUP_FALLBACKS[group.key])}
             </p>
-            <div className="grid grid-cols-1 gap-x-8 gap-y-10 md:grid-cols-3">
-              {group.items.map(({ key, Icon }) => (
-                <div key={key}>
-                  <span className="mb-3 flex size-8 items-center justify-center rounded-frame bg-brand-tan/15 text-brand-tan">
-                    <Icon aria-hidden="true" size={16} weight="regular" />
-                  </span>
-                  <h3 className="mb-1 font-sans text-base font-semibold leading-snug tracking-[-0.01em] text-surface-inverse-foreground md:text-[17px]">
-                    {tx(
-                      t,
-                      `items.${key}.title`,
-                      ITEM_FALLBACKS[key].title,
-                    )}
-                  </h3>
-                  <p className="font-sans text-sm leading-relaxed text-surface-inverse-muted md:text-base">
-                    {tx(
-                      t,
-                      `items.${key}.description`,
-                      ITEM_FALLBACKS[key].description,
-                    )}
-                  </p>
-                </div>
-              ))}
-            </div>
+            {group.items.map(({ key }, index) => (
+              <div
+                className={index > 0 ? "border-t border-border p-[18px]" : "p-[18px]"}
+                key={key}
+              >
+                <h3 className="font-sans text-lg font-medium leading-snug tracking-[-0.02em]">
+                  {tx(t, `items.${key}.title`, ITEM_FALLBACKS[key].title)}
+                </h3>
+                <p className="mt-1.5 font-sans text-[14.5px] leading-relaxed text-muted-foreground">
+                  {tx(t, `items.${key}.description`, ITEM_FALLBACKS[key].description)}
+                </p>
+              </div>
+            ))}
           </div>
         ))}
       </div>

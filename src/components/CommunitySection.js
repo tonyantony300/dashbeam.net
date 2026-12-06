@@ -3,12 +3,13 @@
 import Image from "next/image";
 import { useTranslations } from "next-intl";
 import GithubIcon from "@/components/GithubIcon";
+import { Section, SectionOpener } from "@/components/Section";
 import { Button } from "@/components/ui/button";
-import { Card } from "@/components/ui/card";
+import { DONATE_OPTIONS } from "@/components/donateOptions";
+import { LANGUAGES } from "@/constants/languages";
+import { GITHUB_REPO_URL, GITHUB_STAR_COUNT } from "@/lib/seo";
+import { tx } from "@/lib/tx";
 
-import { GITHUB_REPO_URL } from "@/lib/seo";
-
-const GITHUB_URL = GITHUB_REPO_URL;
 const DISCORD_URL = "https://discord.gg/xwb7z22Eve";
 
 const AVATAR_IMAGES = [
@@ -33,116 +34,111 @@ function DiscordIcon({ className }) {
   );
 }
 
+/**
+ * Who builds it and how to back it: the statement, three plain facts in small
+ * cells, then the two ways in (talk to us, fund us) side by side.
+ */
 export default function CommunitySection() {
   const t = useTranslations("community");
+  const d = useTranslations("downloadsPage.donate");
+
+  const stats = [
+    { value: GITHUB_STAR_COUNT, label: tx(t, "stats.stars", "GitHub stars") },
+    { value: "AGPL-3.0", label: t("subtitle") },
+    { value: String(LANGUAGES.length), label: tx(t, "stats.languages", "Languages") },
+  ];
 
   return (
-    <section
-      className="relative min-h-[520px] w-full scroll-mt-24 overflow-hidden font-sans md:min-h-[600px] lg:min-h-[720px]"
-      id="community-section"
-    >
-      <div
-        aria-hidden="true"
-        className="absolute inset-0 bg-[url('/communityBg.webp')] bg-cover bg-[center_42%] bg-no-repeat sm:bg-center"
-      />
-      {/* Transparent in light mode, dark veil in dark mode. */}
-      <div aria-hidden="true" className="absolute inset-0 bg-scrim" />
+    <Section id="community-section">
+      <SectionOpener deck={t("description")} title={t("title")} />
 
-      <div className="relative z-10 h-full px-5 py-16 md:px-10 md:py-20 lg:px-[60px] lg:py-24">
-        {/* Stacked and left-aligned until lg, where the copy and the card sit
-            side by side with their tops on the same line. */}
-        <div className="mx-auto flex h-full min-h-[440px] w-full max-w-[1200px] flex-col justify-between gap-10 md:min-h-[520px] md:gap-12 lg:min-h-[600px] lg:flex-row lg:items-start lg:justify-between lg:gap-16">
-          <div className="max-w-[540px] lg:max-w-[560px]">
-            <h2 className="text-balance font-heading text-[36px] font-medium leading-[1.05] tracking-[-0.015em] text-brand-brown md:text-[56px] lg:text-[64px]">
-              {t("title")}
-            </h2>
-            <p className="mt-3 font-sans text-xl font-semibold leading-snug tracking-[-0.02em] text-brand-brown md:mt-4 md:text-2xl lg:text-[32px]">
-              {t("subtitle")}
+      <ul className="-mt-2 flex flex-wrap justify-center gap-3 md:-mt-4">
+        {stats.map((stat) => (
+          <li className="min-w-[150px] border border-border px-6 py-4 text-center" key={stat.label}>
+            <p className="font-sans text-[26px] font-medium leading-tight tracking-[-0.03em]">
+              {stat.value}
             </p>
-            <p className="mt-4 max-w-[480px] font-sans text-sm font-normal leading-relaxed text-brand-brown/85 md:mt-5 md:text-base md:leading-7">
-              {t("description")}
-            </p>
+            <p className="font-sans text-[13.5px] text-muted-foreground">{stat.label}</p>
+          </li>
+        ))}
+      </ul>
+
+      <div className="mt-10 grid gap-4 lg:grid-cols-2">
+        <div className="flex flex-col gap-4 border border-border p-6 md:p-7">
+          <h3 className="font-sans text-xl font-medium tracking-[-0.025em]">
+            {t("cardTitle")}
+          </h3>
+          <div className="flex items-center">
+            {AVATAR_IMAGES.map((src, index) => (
+              <Image
+                alt=""
+                className={`size-9 rounded-full border-2 border-card object-cover ${index > 0 ? "-ml-2" : ""}`}
+                height={36}
+                key={src}
+                src={src}
+                width={36}
+              />
+            ))}
+            <span className="ml-3 font-sans text-sm text-muted-foreground">
+              {t("othersCount")}
+            </span>
+          </div>
+          <p className="font-sans text-[15px] leading-relaxed text-muted-foreground">
+            {t("cardDescription")}
+          </p>
+          <p className="font-sans text-[15px] leading-relaxed text-muted-foreground">
+            {t("cardDescription2")}
+          </p>
+          <div className="mt-auto flex flex-wrap gap-2.5 pt-2">
             <Button
-              className="mt-6 border-transparent bg-brand-brown font-sans text-primary-foreground hover:opacity-90 md:mt-8 dark:text-neutral-900"
               render={
-                <a
-                  href={GITHUB_URL}
-                  rel="noopener noreferrer"
-                  target="_blank"
-                />
+                <a href={DISCORD_URL} rel="noopener noreferrer" target="_blank" />
               }
-              size="lg"
+              size="cta"
             >
-              <GithubIcon className="shrink-0" size={18} />
+              <DiscordIcon className="size-4" />
+              {t("discordButton")}
+            </Button>
+            <Button
+              render={
+                <a href={GITHUB_REPO_URL} rel="noopener noreferrer" target="_blank" />
+              }
+              size="cta"
+              variant="outline"
+            >
+              <GithubIcon className="shrink-0" size={16} />
               {t("githubStars")}
             </Button>
           </div>
+        </div>
 
-          {/* Centred while stacked, flush to the content edge once it moves
-              alongside the copy at lg. */}
-          <Card className="mx-auto w-full max-w-[440px] shrink-0 rounded-card p-6 text-center shadow-card-lift md:p-10 lg:mx-0 lg:ml-auto">
-            <h3 className="font-heading text-[30px] font-medium leading-tight tracking-[-0.015em] text-brand-brown md:text-[40px]">
-              {t("cardTitle")}
-            </h3>
-
-            <div className="mt-8 flex items-center justify-center">
-              <div className="flex items-center">
-                {AVATAR_IMAGES.map((src, index) => (
-                  <div
-                    className={`relative h-9 w-9 shrink-0 overflow-hidden rounded-full border-2 border-secondary bg-card ${
-                      index > 0 ? "-ml-2.5" : ""
-                    }`}
-                    key={src}
-                    style={{ zIndex: index + 1 }}
-                  >
-                    <Image
-                      alt=""
-                      className="h-full w-full object-cover"
-                      height={36}
-                      src={src}
-                      width={36}
-                    />
-                  </div>
-                ))}
-                <div
-                  className="relative -ml-2.5 flex h-9 items-center"
-                  style={{ zIndex: AVATAR_IMAGES.length + 1 }}
-                >
-                  <div
-                    aria-hidden="true"
-                    className="absolute left-0 h-9 w-9 rounded-full bg-card"
-                  />
-                  <span className="relative z-10 whitespace-nowrap pl-2.5 text-sm font-medium tracking-tight text-brand-brown">
-                    {t("othersCount")}
-                  </span>
-                </div>
-              </div>
-            </div>
-
-            <p className="mt-8 text-sm leading-relaxed text-muted-foreground md:text-base md:leading-7">
-              {t("cardDescription")}
-            </p>
-            <p className="mt-6 text-sm leading-relaxed text-muted-foreground md:text-base md:leading-7">
-              {t("cardDescription2")}
-            </p>
-
-            <Button
-              className="mt-10 w-full border-transparent bg-brand-brown font-sans text-primary-foreground hover:opacity-90 md:text-base dark:text-neutral-900"
-              render={
-                <a
-                  href={DISCORD_URL}
-                  rel="noopener noreferrer"
-                  target="_blank"
-                />
-              }
-              size="xl"
-            >
-              <DiscordIcon className="size-[18px] shrink-0" />
-              {t("discordButton")}
-            </Button>
-          </Card>
+        <div className="flex flex-col gap-4 border border-border p-6 md:p-7" id="support">
+          <h3 className="font-sans text-xl font-medium tracking-[-0.025em]">
+            {d("title")}
+          </h3>
+          <span className="inline-flex items-center gap-2 self-start bg-muted px-2.5 py-1.5 font-sans text-[13px] text-secondary-foreground">
+            <span aria-hidden="true" className="marker" />
+            {d("badge")}
+          </span>
+          <p className="font-sans text-[15px] leading-relaxed text-muted-foreground">
+            {d("description")}
+          </p>
+          <p className="font-sans text-[15px] font-medium">{d("keepsAlive")}</p>
+          <div className="mt-auto flex flex-wrap gap-2.5 pt-2">
+            {DONATE_OPTIONS.map(({ id, label, href, Icon, iconSize }) => (
+              <Button
+                key={id}
+                render={<a href={href} rel="noopener noreferrer" target="_blank" />}
+                size="cta"
+                variant="outline"
+              >
+                <Icon aria-hidden="true" size={iconSize} />
+                {label}
+              </Button>
+            ))}
+          </div>
         </div>
       </div>
-    </section>
+    </Section>
   );
 }

@@ -19,7 +19,7 @@ export default function ProSurveyBadge({ className = "" }) {
       // The visible text is shortened on narrow layouts, so the link's
       // accessible name always carries the full message.
       aria-label={t("badgeLabel")}
-      className={`group h-auto max-w-full gap-2 whitespace-normal rounded-full border-brand-brown/45 bg-brand-tan/60 px-3.5 py-1.5 text-left font-sans text-[13px] font-medium leading-snug text-brand-brown backdrop-blur-md transition-colors sm:h-auto sm:text-[13px] md:text-sm [button&,a&]:hover:bg-brand-tan/85 dark:bg-brand-brown/15 dark:[button&,a&]:hover:bg-brand-brown/25 ${className}`}
+      className={`group h-auto max-w-full gap-2 whitespace-normal border-transparent bg-copper-soft px-2.5 py-1.5 text-left font-sans text-[13px] font-medium leading-snug text-copper transition-colors sm:h-auto sm:text-[13px] md:text-sm [button&,a&]:hover:border-copper/40 ${className}`}
       render={
         <a
           href={proSurveyUrl("hero")}

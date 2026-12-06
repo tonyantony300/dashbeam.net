@@ -11,9 +11,13 @@ export const PAGE_OPENER_MIN_H =
   "min-h-[380px] md:min-h-[420px] lg:min-h-[460px]";
 
 /**
- * The landing page's vertical rhythm lives here so every band shares one
- * scale. `tone="inverse"` is the single dark band (features); in dark mode it
- * resolves to an elevated card surface so it still reads as distinct.
+ * One framed sheet: a bordered box of the shared page width, 32px below the
+ * previous one (see the `sheet` utility in globals.css). Every band of every
+ * page is one of these, which is what gives the site its stacked, spec-sheet
+ * rhythm.
+ *
+ * `tone="inverse"` is a dark sheet. Inner pages use it for their openers and
+ * set light text inside, so it has to stay dark rather than turn white.
  */
 export function Section({
   children,
@@ -27,26 +31,14 @@ export function Section({
   return (
     <section
       className={cn(
-        "relative w-full scroll-mt-24 overflow-hidden px-5 md:px-10 lg:px-[60px]",
-        // Most sections now sit on the same cream ground, so their padding
-        // stacks into the gap between them. The inverse band is a distinct
-        // surface and carries more.
-        isInverse
-          ? "bg-surface-inverse py-16 text-surface-inverse-foreground md:py-20 lg:py-24"
-          : "py-12 md:py-14 lg:py-16",
+        "sheet scroll-mt-28",
+        isInverse &&
+          "border-surface-inverse bg-surface-inverse text-surface-inverse-foreground",
         className,
       )}
       id={id}
     >
-      {isInverse && (
-        <div aria-hidden="true" className="absolute inset-0 dark-grain" />
-      )}
-      <div
-        className={cn(
-          "relative z-10 mx-auto w-full max-w-[1200px]",
-          containerClassName,
-        )}
-      >
+      <div className={cn("relative w-full", containerClassName)}>
         {children}
       </div>
     </section>
@@ -54,11 +46,13 @@ export function Section({
 }
 
 /**
- * Every section opens the same way: a small eyebrow with a rule running to the
- * right edge, a serif headline, and an optional one-line deck. Left-aligned,
- * which is what gives the page its editorial rhythm.
+ * A section opens with a large centred title, an optional deck under it, and
+ * an optional eyebrow set as a small grey chip above (used only where it says
+ * something, like a running time). `align="left"` is for openers that sit in a
+ * column, such as beside a list.
  */
 export function SectionOpener({
+  align = "center",
   className = "",
   deck,
   eyebrow,
@@ -66,39 +60,42 @@ export function SectionOpener({
   tone = "default",
 }) {
   const isInverse = tone === "inverse";
+  const isCenter = align === "center";
 
   return (
-    <div className={cn("mb-12 flex flex-col gap-3.5 md:mb-14", className)}>
+    <div
+      className={cn(
+        "mb-10 flex flex-col gap-4 md:mb-14",
+        isCenter && "items-center text-center",
+        className,
+      )}
+    >
       {eyebrow ? (
         <p
           className={cn(
-            // The eyebrow labels the band rather than introducing the
-            // headline, so it sits further off the title than the column gap.
-            "mb-4 flex items-center gap-3 font-sans text-[11px] font-bold uppercase leading-none tracking-[0.16em] md:mb-6",
-            // brand-brown resolves to tan in dark, so the eyebrow keeps its
-            // brand tint on both grounds instead of going plain white.
-            isInverse ? "text-brand-tan" : "text-brand-brown",
+            "inline-flex items-center px-2.5 py-1.5 font-sans text-[13.5px] leading-none",
+            isInverse
+              ? "bg-surface-inverse-border text-surface-inverse-foreground"
+              : "bg-muted text-secondary-foreground",
           )}
         >
           {eyebrow}
-          <span
-            aria-hidden="true"
-            className={cn(
-              "h-px flex-1",
-              isInverse ? "bg-surface-inverse-border" : "bg-border",
-            )}
-          />
         </p>
       ) : null}
 
-      <h2 className="max-w-[20ch] text-balance whitespace-pre-line font-heading text-[34px] font-medium leading-[1.05] tracking-[-0.015em] md:text-[44px] lg:text-[52px]">
+      <h2
+        className={cn(
+          "text-balance whitespace-pre-line font-heading text-[34px] font-medium leading-[1.06] tracking-[-0.04em] md:text-[48px] lg:text-[60px]",
+          isCenter ? "max-w-[22ch]" : "max-w-[18ch]",
+        )}
+      >
         {title}
       </h2>
 
       {deck ? (
         <p
           className={cn(
-            "max-w-[58ch] font-sans text-base leading-relaxed",
+            "max-w-[58ch] font-sans text-[17px] leading-relaxed md:text-lg",
             isInverse ? "text-surface-inverse-muted" : "text-muted-foreground",
           )}
         >

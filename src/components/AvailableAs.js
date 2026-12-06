@@ -1,126 +1,114 @@
 "use client";
 
 import { useTranslations } from "next-intl";
-import { ArrowUpRight } from "@phosphor-icons/react";
+import { ArrowRight, ArrowUpRight } from "lucide-react";
 import { Link } from "@/i18n/navigation";
 import { WEB_APP_URL } from "@/constants/downloads";
 import { Section, SectionOpener } from "@/components/Section";
+import { CropMarks } from "@/components/AnySizeSection";
+import {
+  MiniBrowser,
+  MiniDesktop,
+  MiniPhone,
+  Terminal,
+} from "@/components/mocks/AppMocks";
 import { tx } from "@/lib/tx";
+
+const CLI_COMMAND = "sendme send demo.gif";
 
 const PLATFORMS = [
   {
     key: "desktop",
-    image: "/desktop.webp",
-    imageAlt: "Desktop applications",
-    width: 1010,
-    height: 645,
+    tag: "Windows · macOS · Linux",
     href: "/downloads#download-desktop",
+    Picture: MiniDesktop,
   },
   {
     key: "android",
-    image: "/mobile.webp",
-    imageAlt: "Android application",
-    width: 601,
-    height: 448,
+    tag: "Android",
     href: "/downloads#download-android",
+    Picture: MiniPhone,
   },
   {
     key: "cli",
-    image: "/cli.webp",
-    imageAlt: "Command line interface",
-    width: 1214,
-    height: 739,
+    tag: "Terminal",
     href: "/downloads#download-desktop",
+    Picture: () => <Terminal command={CLI_COMMAND} />,
   },
   {
     key: "web",
-    image: "/browser.webp",
-    imageAlt: "Web application",
-    width: 1010,
-    height: 687,
+    tag: "Browser",
     href: WEB_APP_URL,
     external: true,
+    Picture: () => <MiniBrowser url={WEB_APP_URL.replace("https://", "")} />,
   },
 ];
-
-const CARD_CLASSES =
-  "group flex h-full flex-col rounded-card border border-border bg-card p-3.5 pb-4.5 shadow-card transition-[transform,box-shadow] duration-200 hover:-translate-y-0.5 hover:shadow-card-lift focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background";
 
 export default function AvailableAs() {
   const t = useTranslations("availableAs");
 
   return (
-    <Section>
+    <Section id="platforms-section">
       <SectionOpener
         deck={tx(
           t,
           "deck",
           "Native apps, a terminal client, and a browser build, all speaking the same protocol.",
         )}
-        eyebrow={tx(t, "eyebrow", "Platforms")}
         title={`${t("titleLine1")} ${t("titleLine2")}`}
       />
 
-      <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-4">
-        {PLATFORMS.map((platform) => {
-          const content = (
-            <>
-              {/* Source screenshots have four different native aspect ratios,
-                  so they sit in a fixed 4:3 frame to keep the cards aligned. */}
-              <div className="mb-4 aspect-[4/3] overflow-hidden rounded-frame bg-frame">
-                <img
-                  alt={platform.imageAlt}
-                  className="h-full w-full object-cover object-top"
-                  decoding="async"
-                  height={platform.height}
-                  loading="lazy"
-                  src={platform.image}
-                  width={platform.width}
-                />
-              </div>
-              <h3 className="mb-1.5 px-1 font-sans text-[17px] font-semibold tracking-[-0.01em] text-card-foreground md:text-lg">
-                {t(`${platform.key}.title`)}
-              </h3>
-              <p className="mb-4 grow px-1 font-sans text-sm leading-relaxed text-muted-foreground md:text-base">
-                {t(`${platform.key}.description`)}
-              </p>
-              <span className="mt-auto inline-flex items-center gap-1.5 px-1 font-sans text-sm font-semibold text-brand-brown md:text-[15px]">
-                {platform.external ? t("openWeb") : t("download")}
-                <ArrowUpRight
-                  aria-hidden="true"
-                  className="transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
-                  size={15}
-                  weight="bold"
-                />
-              </span>
-            </>
-          );
-
-          if (platform.external) {
-            return (
-              <a
-                className={CARD_CLASSES}
-                href={platform.href}
-                key={platform.key}
-                rel="noopener noreferrer"
-                target="_blank"
-              >
-                {content}
-              </a>
-            );
-          }
+      <ul className="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
+        {PLATFORMS.map(({ key, tag, href, external, Picture }) => {
+          const label = external ? t("openWeb") : t("download");
+          const linkClass =
+            "inline-flex items-center gap-1.5 font-sans text-sm font-medium transition-colors hover:text-copper after:absolute after:inset-0";
+          const Arrow = external ? ArrowUpRight : ArrowRight;
 
           return (
-            <Link
-              className={CARD_CLASSES}
-              href={platform.href}
-              key={platform.key}
+            <li
+              className="relative flex flex-col border border-border transition-colors hover:border-sheet-line"
+              key={key}
             >
-              {content}
-            </Link>
+              {/* The pictures sit on the bottom edge of their frame, cut off
+                  like a product shot that runs out of the photo. */}
+              <div className="relative z-10 grid h-[250px] place-items-end justify-items-center overflow-hidden border-b border-border bg-frame px-5 pt-7">
+                <CropMarks />
+                <Picture />
+              </div>
+              <div className="flex flex-1 flex-col gap-2.5 p-5">
+                <span className="cap self-start border border-border bg-muted px-[7px] py-[5px] text-[11px] text-muted-foreground">
+                  {tx(t, `${key}.tag`, tag)}
+                </span>
+                <h3 className="font-sans text-xl font-medium tracking-[-0.025em]">
+                  {t(`${key}.title`)}
+                </h3>
+                <p className="font-sans text-[14.5px] leading-relaxed text-muted-foreground">
+                  {t(`${key}.description`)}
+                </p>
+                <p className="mt-auto pt-2">
+                  {external ? (
+                    <a
+                      className={linkClass}
+                      href={href}
+                      rel="noopener noreferrer"
+                      target="_blank"
+                    >
+                      {label}
+                      <Arrow aria-hidden="true" className="size-3.5" />
+                    </a>
+                  ) : (
+                    <Link className={linkClass} href={href}>
+                      {label}
+                      <Arrow aria-hidden="true" className="size-3.5" />
+                    </Link>
+                  )}
+                </p>
+              </div>
+            </li>
           );
         })}
-      </div>
+      </ul>
     </Section>
   );
 }

@@ -24,6 +24,8 @@
 
   body {
     @apply bg-background text-foreground font-sans;
+    /* Anchors the margin texture, which spans the full document height. */
+    position: relative;
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
   }
@@ -84,34 +86,35 @@ summary {
 }
 
 /* ---------------------------------------------------------------------------
-   coss ui design tokens.
+   Design tokens: revamp 3.0, "framed sheets".
 
-   Light is the DashBeam brand palette (cream / brown / tan); dark is the coss
-   neutral scale, taken verbatim from @coss/colors-neutral.
+   Ink on white, warm greys, square corners, hairlines instead of shadows, and
+   one copper accent taken from the logo, used only in small doses (markers,
+   tags, progress). Variable names are unchanged so every page and coss
+   primitive picks the new look up without edits.
 --------------------------------------------------------------------------- */
 :root {
   color-scheme: light;
-  --radius: 0.625rem;
+  /* Square corners everywhere; only avatars and status dots stay round. */
+  --radius: 0rem;
 
-  --background: #f1ece6;
-  --foreground: #1a1207;
-  --card: #fbf8f3;
-  --card-foreground: #1a1207;
-  --popover: #fbf8f3;
-  --popover-foreground: #1a1207;
-  --primary: #452815;
-  --primary-foreground: #f5f4f0;
-  --secondary: #e8d2b8;
-  --secondary-foreground: #452815;
-  --muted: #f5f4f1;
-  /* Warm grey rather than neutral: a pure grey on a cream ground reads
-     unconsidered next to the brown. */
-  --muted-foreground: #6b5f52;
-  --accent: --alpha(var(--color-black) / 5%);
-  --accent-foreground: #1a1207;
-  --border: #ddd6cb;
-  --input: #cbc6bf;
-  --ring: #452815;
+  --background: #ffffff;
+  --foreground: #0a0a0a;
+  --card: #ffffff;
+  --card-foreground: #0a0a0a;
+  --popover: #ffffff;
+  --popover-foreground: #0a0a0a;
+  --primary: #0a0a0a;
+  --primary-foreground: #ffffff;
+  --secondary: #ececea;
+  --secondary-foreground: #27272a;
+  --muted: #f5f5f4;
+  --muted-foreground: #5f5f66;
+  --accent: --alpha(var(--color-black) / 4%);
+  --accent-foreground: #0a0a0a;
+  --border: #e6e6e3;
+  --input: #d2d2ce;
+  --ring: #0a0a0a;
 
   --destructive: var(--color-red-500);
   --destructive-foreground: var(--color-red-700);
@@ -122,58 +125,60 @@ summary {
   --warning: var(--color-amber-500);
   --warning-foreground: var(--color-amber-700);
 
-  --code: #fbf8f3;
+  --code: #f5f5f4;
   --code-foreground: var(--foreground);
   --code-highlight: --alpha(var(--color-black) / 4%);
 
-  --shadow-card:
-    0 1px 2px rgb(69 40 21 / 0.05), 0 8px 24px -12px rgb(69 40 21 / 0.16);
+  /* Flat by default. The one soft shadow is reserved for product shots and
+     floating layers (menus, popovers). */
+  --shadow-card: 0 0 #0000;
   --shadow-card-lift:
-    0 2px 4px rgb(69 40 21 / 0.06), 0 18px 40px -16px rgb(69 40 21 / 0.24);
+    0 1px 2px rgb(10 10 10 / 0.04), 0 16px 40px rgb(10 10 10 / 0.1);
 
   /* Brand extras -------------------------------------------------------- */
-  /* The inverse band. Warm near-black so it belongs to the same family as
-     the cream; in dark mode it inverts to an elevated card surface so the
-     band still reads as distinct. */
-  --surface-inverse: #171310;
-  --surface-inverse-foreground: var(--color-zinc-100);
-  --surface-inverse-muted: var(--color-zinc-400);
+  --surface-inverse: #0a0a0a;
+  --surface-inverse-foreground: #ededea;
+  --surface-inverse-muted: #9a9a9f;
   --surface-inverse-border: --alpha(var(--color-white) / 12%);
-  /* Tinted bed behind product screenshots so ragged source images sit in a
-     consistent frame. */
-  --frame: #f0e2d0;
-  /* Overlay laid on top of the hero / community photographs. */
+  /* Bed behind product shots and mock-ups. */
+  --frame: #f5f5f4;
   --scrim: transparent;
-  --brand-brown: #452815;
-  --brand-tan: #e8d2b8;
+  /* Legacy names: brown is now ink, tan is now the copper accent. */
+  --brand-brown: #0a0a0a;
+  --brand-tan: #b8622b;
+  --copper: #b8622b;
+  --copper-soft: #f4e3d4;
+  /* The outer frame of each sheet, a step darker than inner hairlines. */
+  --sheet-line: #d2d2ce;
+  /* Ticket-alphabet texture in the page margins. */
+  --texture: #cbcbc6;
 
-  /* Comparison matrix surfaces (shared with the /compare pages). */
   --table-surface: #ffffff;
-  --table-surface-alt: #fafaf8;
-  --table-surface-highlight: #fbf8f3;
-  --table-header: #f5f4f1;
-  --table-accent: #73411f;
+  --table-surface-alt: #fafaf9;
+  --table-surface-highlight: #f5f5f4;
+  --table-header: #f5f5f4;
+  --table-accent: #b8622b;
 }
 
 .dark {
   color-scheme: dark;
-  --background: color-mix(in srgb, var(--color-neutral-950) 95%, var(--color-white));
-  --foreground: var(--color-neutral-100);
-  --card: color-mix(in srgb, var(--background) 98%, var(--color-white));
-  --card-foreground: var(--color-neutral-100);
-  --popover: color-mix(in srgb, var(--background) 98%, var(--color-white));
-  --popover-foreground: var(--color-neutral-100);
-  --primary: var(--color-neutral-100);
-  --primary-foreground: var(--color-neutral-800);
-  --secondary: --alpha(var(--color-white) / 6%);
-  --secondary-foreground: var(--color-neutral-100);
-  --muted: --alpha(var(--color-white) / 4%);
-  --muted-foreground: color-mix(in srgb, var(--color-neutral-500) 90%, var(--color-white));
+  --background: #0a0a09;
+  --foreground: #ededea;
+  --card: #111110;
+  --card-foreground: #ededea;
+  --popover: #111110;
+  --popover-foreground: #ededea;
+  --primary: #ededea;
+  --primary-foreground: #0a0a0a;
+  --secondary: #1f1f1d;
+  --secondary-foreground: #d2d2ce;
+  --muted: #181816;
+  --muted-foreground: #9a9a9f;
   --accent: --alpha(var(--color-white) / 5%);
-  --accent-foreground: var(--color-neutral-100);
-  --border: --alpha(var(--color-white) / 8%);
-  --input: --alpha(var(--color-white) / 10%);
-  --ring: var(--color-neutral-500);
+  --accent-foreground: #ededea;
+  --border: #252523;
+  --input: #34342f;
+  --ring: #ededea;
 
   --destructive: color-mix(in srgb, var(--color-red-500) 90%, var(--color-white));
   --destructive-foreground: var(--color-red-400);
@@ -184,28 +189,32 @@ summary {
   --warning: var(--color-amber-500);
   --warning-foreground: var(--color-amber-400);
 
-  --code: color-mix(in srgb, var(--background) 98%, var(--color-white));
+  --code: #181816;
   --code-foreground: var(--foreground);
   --code-highlight: --alpha(var(--color-white) / 4%);
 
-  --shadow-card: 0 1px 2px rgb(0 0 0 / 0.4), 0 8px 24px -12px rgb(0 0 0 / 0.6);
+  --shadow-card: 0 0 #0000;
   --shadow-card-lift:
-    0 2px 4px rgb(0 0 0 / 0.45), 0 18px 40px -16px rgb(0 0 0 / 0.7);
+    0 1px 0 rgb(255 255 255 / 0.04) inset, 0 20px 48px rgb(0 0 0 / 0.6);
 
-  --surface-inverse: color-mix(in srgb, var(--background) 96%, var(--color-white));
-  --surface-inverse-foreground: var(--color-neutral-100);
-  --surface-inverse-muted: color-mix(in srgb, var(--color-neutral-500) 90%, var(--color-white));
+  --surface-inverse: #181816;
+  --surface-inverse-foreground: #ededea;
+  --surface-inverse-muted: #9a9a9f;
   --surface-inverse-border: --alpha(var(--color-white) / 8%);
-  --frame: --alpha(var(--color-white) / 6%);
+  --frame: #181816;
   --scrim: --alpha(var(--color-black) / 62%);
-  --brand-brown: #e0c9ae;
-  --brand-tan: #e8d2b8;
+  --brand-brown: #ededea;
+  --brand-tan: #e08b4f;
+  --copper: #e08b4f;
+  --copper-soft: #3a2919;
+  --sheet-line: #34342f;
+  --texture: #2a2a27;
 
-  --table-surface: var(--card);
-  --table-surface-alt: color-mix(in srgb, var(--card) 97%, var(--color-white));
-  --table-surface-highlight: color-mix(in srgb, var(--card) 92%, var(--color-white));
-  --table-header: color-mix(in srgb, var(--card) 95%, var(--color-white));
-  --table-accent: #e0c9ae;
+  --table-surface: #111110;
+  --table-surface-alt: #141413;
+  --table-surface-highlight: #181816;
+  --table-header: #181816;
+  --table-accent: #e08b4f;
 }
 
 @theme inline {
@@ -248,6 +257,10 @@ summary {
   --color-scrim: var(--scrim);
   --color-brand-brown: var(--brand-brown);
   --color-brand-tan: var(--brand-tan);
+  --color-copper: var(--copper);
+  --color-copper-soft: var(--copper-soft);
+  --color-sheet-line: var(--sheet-line);
+  --color-texture: var(--texture);
 
   --color-table-surface: var(--table-surface);
   --color-table-surface-alt: var(--table-surface-alt);
@@ -259,16 +272,17 @@ summary {
   --radius-md: calc(var(--radius) - 2px);
   --radius-lg: var(--radius);
   --radius-xl: calc(var(--radius) + 4px);
-  /* Surfaces are softer than controls: 14px cards, 10px controls, 8px frames. */
-  --radius-card: 14px;
-  --radius-frame: 8px;
+  /* Square, like every other surface. Kept as names so call sites still work. */
+  --radius-card: 0px;
+  --radius-frame: 0px;
 
   --shadow-card: var(--shadow-card);
   --shadow-card-lift: var(--shadow-card-lift);
 
-  --font-sans: var(--ff-funnel-sans), ui-sans-serif, system-ui, sans-serif;
-  --font-heading: var(--ff-newsreader), Georgia, "Times New Roman", serif;
-  --font-mono: ui-monospace, SFMono-Regular, Menlo, monospace;
+  /* One grotesk for everything; headings differ by size and tracking only. */
+  --font-sans: var(--ff-sans), ui-sans-serif, system-ui, sans-serif;
+  --font-heading: var(--ff-sans), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--ff-mono), ui-monospace, SFMono-Regular, Menlo, monospace;
 }
 
 @layer base {
@@ -301,5 +315,62 @@ summary {
   to {
     opacity: 1;
     transform: translateY(0);
+  }
+}
+
+/* ---------------------------------------------------------------------------
+   Framed sheets: every band of the page is a bordered white box of the same
+   width, 32px apart. The side gutter scales with the window so the margin
+   texture always has room to show on laptops.
+--------------------------------------------------------------------------- */
+@utility sheet {
+  width: min(1296px, calc(100% - 2 * clamp(12px, 5vw, 72px)));
+  margin-inline: auto;
+  margin-top: 2rem;
+  border: 1px solid var(--sheet-line);
+  background-color: var(--card);
+  padding: clamp(20px, 3.2vw, 46px);
+}
+
+/* Small uppercase label: nav links, column heads, tags. */
+@utility cap {
+  font-size: 12px;
+  font-weight: 500;
+  line-height: 1;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+/* The copper square used as a bullet and status marker. */
+@utility marker {
+  display: inline-block;
+  width: 7px;
+  height: 7px;
+  flex: none;
+  background-color: var(--copper);
+}
+
+/* Sits behind everything: the opaque sheets cover it, so it only shows in
+   the margins. Positioning on the sheets themselves stays free (the header
+   needs to be sticky). */
+.margin-texture {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  z-index: -1;
+  overflow: hidden;
+  pointer-events: none;
+  user-select: none;
+  white-space: pre;
+  /* The next/font variable directly: @theme inline values are not emitted
+     as runtime CSS variables. */
+  font: 11px/11.55px var(--ff-mono), ui-monospace, monospace;
+  color: var(--texture);
+}
+
+/* Content swapping inside a sheet (tabbed pictures). */
+@keyframes sheet-fade {
+  from {
+    opacity: 0;
   }
 }

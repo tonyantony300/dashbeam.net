@@ -1,21 +1,20 @@
 "use client";
 
 import Image from "next/image";
+import { useEffect, useRef } from "react";
 import { useLocale, useTranslations } from "next-intl";
 import { Link } from "@/i18n/navigation";
 import { DONATE_OPTIONS } from "@/components/donateOptions";
-import { BRAND_NAME, GITHUB_REPO_URL, PRESS_LINKS } from "@/lib/seo";
+import { BRAND_NAME, GITHUB_REPO_URL } from "@/lib/seo";
+import GithubIcon from "@/components/GithubIcon";
+import {
+  TEXTURE_CHAR_WIDTH,
+  ticketTexture,
+} from "@/lib/ticketTexture";
 import { rivalsForLocale } from "@/content/rivals";
 
 /** How many data-driven rival pages join the hand-written ones in the footer. */
 const FOOTER_RIVAL_COUNT = 3;
-
-const PRESS_ITEMS = [
-  { name: "Softpedia", url: PRESS_LINKS.softpediaMac },
-  { name: "Neowin", url: PRESS_LINKS.neowin },
-  { name: "XDA Developers", url: PRESS_LINKS.xda },
-  { name: "DEV Community", url: PRESS_LINKS.devto },
-];
 
 const FOOTER_NAV_GROUPS = [
   {
@@ -56,17 +55,41 @@ const FOOTER_NAV_GROUPS = [
 ];
 
 const NAV_LINK_CLASS =
-  "text-white/70 transition-colors duration-200 hover:text-white";
+  "text-muted-foreground transition-colors duration-200 hover:text-foreground";
 
-function FooterRule({ className = "" }) {
+/** Eight lines of the ticket-alphabet texture, run along the foot of the sheet. */
+function TextureBand() {
+  const ref = useRef(null);
+
+  useEffect(() => {
+    const el = ref.current;
+    if (!el) return undefined;
+    let lastCols = 0;
+    const draw = () => {
+      const cols = Math.ceil(el.clientWidth / TEXTURE_CHAR_WIDTH) + 2;
+      if (cols === lastCols) return;
+      lastCols = cols;
+      el.textContent = ticketTexture(cols, 8, 29);
+    };
+    const observer = new ResizeObserver(draw);
+    observer.observe(el);
+    return () => observer.disconnect();
+  }, []);
+
   return (
-    <div className={`px-5 md:px-10 lg:px-[60px] ${className}`}>
-      <div className="mx-auto h-px w-full max-w-[1200px] bg-white/10" />
-    </div>
+    <div
+      aria-hidden="true"
+      className="-mx-[clamp(20px,3.2vw,46px)] mt-6 h-[92px] select-none overflow-hidden whitespace-pre font-mono text-[11px] leading-[11.55px] text-texture"
+      ref={ref}
+    />
   );
 }
 
-export default function Footer() {
+/**
+ * `showHeadline` is off on the home page, where the closing sheet above
+ * already carries the same headline.
+ */
+export default function Footer({ showHeadline = true }) {
   const t = useTranslations("footer");
   const r = useTranslations("rivals");
   const locale = useLocale();
@@ -87,139 +110,105 @@ export default function Footer() {
   );
 
   return (
-    <footer className="relative w-full overflow-hidden bg-black text-white">
-      <div className="px-5 pb-12 pt-16 md:px-10 md:pb-14 md:pt-20 lg:px-[60px] lg:pb-12 lg:pt-24">
-        <div className="mx-auto flex max-w-[1200px] flex-col gap-10 lg:flex-row lg:items-start lg:justify-between">
-          <div className="max-w-xl lg:max-w-lg lg:shrink-0">
-            <h2 className="font-heading text-[28px] font-medium leading-[1.1] tracking-[-0.015em] text-white sm:text-[34px] lg:text-[44px]">
-              {t.rich("headline", {
-                br: () => <br />,
-              })}
-            </h2>
-            <p className="mt-4 font-sans text-md text-white/80">
-              {t("builtOn")}{" "}
-              <a
-                href="https://www.iroh.computer"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="hover:underline underline-offset-[3px] font-bold text-brand-tan"
-              >
-                iroh
-              </a>
-            </p>
-          </div>
+    <footer className="sheet mb-8 overflow-hidden pb-0">
+      {showHeadline ? (
+        <h2 className="mb-12 max-w-[18ch] text-balance font-heading text-[30px] font-medium leading-[1.06] tracking-[-0.035em] md:mb-16 md:text-[44px]">
+          {t.rich("headline", { br: () => " " })}
+        </h2>
+      ) : null}
 
-          <nav className="grid w-full grid-cols-2 gap-x-6 gap-y-8 font-sans text-sm sm:gap-x-8 md:grid-cols-4 lg:ml-12 lg:flex-1">
-            {navGroups.map((group) => (
-              <div key={group.heading}>
-                <h3 className="text-[11px] font-medium uppercase tracking-[0.12em] text-white/40">
-                  {t(group.heading)}
-                </h3>
-                <ul className="mt-4 flex flex-col gap-3">
-                  {group.links.map(({ key, label, href, external }) => (
-                    <li key={key}>
-                      {external ? (
-                        <a
-                          href={href}
-                          target="_blank"
-                          rel="noopener noreferrer"
-                          className={NAV_LINK_CLASS}
-                        >
-                          {label ?? t(key)}
-                        </a>
-                      ) : (
-                        <Link href={href} className={NAV_LINK_CLASS}>
-                          {label ?? t(key)}
-                        </Link>
-                      )}
-                    </li>
-                  ))}
-                </ul>
-              </div>
-            ))}
-          </nav>
-        </div>
-      </div>
-
-      <FooterRule />
-
-      <div className="px-5 pb-8 pt-10 md:px-10 md:pb-10 md:pt-12 lg:px-[60px]">
-        <div className="mx-auto flex max-w-[1200px] flex-col gap-8">
-          <div className="flex items-center gap-4 md:gap-6">
-            <Image
-              src="/Altsendmelogo.png"
-              alt={`${BRAND_NAME} logo`}
-              width={220}
-              height={220}
-              className="h-24 w-24 shrink-0 sm:h-32 sm:w-32 md:h-40 md:w-40 lg:h-48 lg:w-48"
-            />
-            <span className="min-w-0 font-sans text-[clamp(2.75rem,12.1vw,3.85rem)] font-extrabold leading-none tracking-tighter text-brand-tan sm:text-[clamp(2.75rem,12vw,4.5rem)] md:text-[clamp(3rem,12vw,6rem)] lg:text-[clamp(3.5rem,15vw,10rem)]">
+      <div className="grid grid-cols-2 gap-x-5 gap-y-9 lg:grid-cols-[2fr_1fr_1fr_1fr_1fr]">
+        <div className="col-span-2 flex flex-col items-start gap-3.5 lg:col-span-1">
+          <Link className="inline-flex items-center gap-2.5" href="/">
+            <Image alt="" height={26} src="/Altsendmelogo.png" width={26} />
+            <span className="font-sans text-[19px] font-semibold tracking-[-0.03em]">
               {BRAND_NAME}
             </span>
-          </div>
-
-          <div className="flex flex-col gap-6 sm:flex-row sm:items-end sm:justify-between sm:gap-10">
-            <p className="max-w-md font-sans text-xs text-white/50 sm:text-sm">
-              {t("formerlyKnownAs")}
-            </p>
-
-            <div className="flex flex-col gap-2 sm:items-end">
-              <p className="font-sans text-[11px] font-medium uppercase tracking-[0.12em] text-white/40">
-                {t("asSeenIn")}
-              </p>
-              <p className="flex flex-wrap gap-x-1 font-sans text-xs text-white/70 sm:justify-end">
-                {PRESS_ITEMS.map((item, index) => (
-                  <span key={item.name}>
-                    {index > 0 && (
-                      <span aria-hidden="true" className="text-white/30">
-                        {" · "}
-                      </span>
-                    )}
-                    <a
-                      href={item.url}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="transition-colors duration-200 hover:text-white"
-                    >
-                      {item.name}
-                    </a>
-                  </span>
-                ))}
-              </p>
-            </div>
-          </div>
-        </div>
-      </div>
-
-      <FooterRule />
-
-      <div className="px-5 py-6 md:px-10 md:py-8 lg:px-[60px]">
-        <div className="mx-auto flex max-w-[1200px] flex-col items-center gap-3 text-center font-sans text-xs text-white/60 sm:flex-row sm:justify-between sm:text-left md:text-sm">
-          <p>
-            {t("websiteBy")}{" "}
+          </Link>
+          <p className="font-sans text-sm text-muted-foreground">
+            {t("builtOn")}{" "}
             <a
-              href="https://www.linkedin.com/in/shravankumarps/"
-              target="_blank"
+              className="text-foreground underline decoration-sheet-line underline-offset-[3px] hover:decoration-foreground"
+              href="https://www.iroh.computer"
               rel="noopener noreferrer"
-              className="transition-colors duration-200 hover:text-white"
+              target="_blank"
             >
-              {t("designer")}
+              {t("iroh")}
             </a>
           </p>
-          <p className="flex items-center gap-2">
-            <Link
-              href="/privacy"
-              className="transition-colors duration-200 hover:text-white"
-            >
-              {t("privacy")}
-            </Link>
-            <span aria-hidden="true" className="text-white/25">
-              ·
-            </span>
-            <span>{t("license")}</span>
+          <p className="max-w-[34ch] font-sans text-[13.5px] text-muted-foreground/80">
+            {t("formerlyKnownAs")}
           </p>
+          <div className="flex gap-1.5">
+            <a
+              aria-label={t("sourceCode")}
+              className="grid size-[34px] place-items-center border border-border text-muted-foreground transition-colors hover:border-sheet-line hover:text-foreground"
+              href={GITHUB_REPO_URL}
+              rel="noopener noreferrer"
+              target="_blank"
+            >
+              <GithubIcon size={15} />
+            </a>
+            <a
+              aria-label={t("discord")}
+              className="grid size-[34px] place-items-center border border-border text-muted-foreground transition-colors hover:border-sheet-line hover:text-foreground"
+              href="https://discord.gg/xwb7z22Eve"
+              rel="noopener noreferrer"
+              target="_blank"
+            >
+              <svg aria-hidden="true" className="size-[15px]" fill="currentColor" viewBox="0 0 24 24">
+                <path d="M20.3 4.4A19.6 19.6 0 0 0 15.4 3l-.6 1.3a18 18 0 0 0-5.6 0L8.6 3a19.5 19.5 0 0 0-4.9 1.5C.6 9.1-.3 13.6.2 18.1a19.7 19.7 0 0 0 6 3l1.3-2a12.8 12.8 0 0 1-2-1l.5-.4a14 14 0 0 0 12 0l.5.4-2 1 1.3 2a19.6 19.6 0 0 0 6-3c.5-5.2-.9-9.7-3.5-13.7ZM8 15.4c-1.2 0-2.1-1.1-2.1-2.4S6.8 10.6 8 10.6s2.2 1.1 2.1 2.4c0 1.3-.9 2.4-2.1 2.4Zm8 0c-1.2 0-2.1-1.1-2.1-2.4s.9-2.4 2.1-2.4 2.2 1.1 2.1 2.4c0 1.3-.9 2.4-2.1 2.4Z" />
+              </svg>
+            </a>
+          </div>
         </div>
+
+        {navGroups.map((group) => (
+          <nav aria-label={t(group.heading)} key={group.heading}>
+            <h3 className="cap text-foreground">{t(group.heading)}</h3>
+            <ul className="mt-4 flex flex-col gap-2.5 font-sans text-[14.5px]">
+              {group.links.map(({ key, label, href, external }) => (
+                <li key={key}>
+                  {external ? (
+                    <a
+                      className={NAV_LINK_CLASS}
+                      href={href}
+                      rel="noopener noreferrer"
+                      target="_blank"
+                    >
+                      {label ?? t(key)}
+                    </a>
+                  ) : (
+                    <Link className={NAV_LINK_CLASS} href={href}>
+                      {label ?? t(key)}
+                    </Link>
+                  )}
+                </li>
+              ))}
+            </ul>
+          </nav>
+        ))}
       </div>
+
+      <div className="mt-12 flex flex-wrap justify-between gap-x-6 gap-y-2.5 border-t border-border pt-5 font-sans text-[13px] text-muted-foreground/80">
+        <span>{t("license")}</span>
+        <Link className="transition-colors hover:text-foreground" href="/privacy">
+          {t("privacy")}
+        </Link>
+        <span>
+          {t("websiteBy")}{" "}
+          <a
+            className="transition-colors hover:text-foreground"
+            href="https://www.linkedin.com/in/shravankumarps/"
+            rel="noopener noreferrer"
+            target="_blank"
+          >
+            {t("designer")}
+          </a>
+        </span>
+      </div>
+
+      <TextureBand />
     </footer>
   );
 }

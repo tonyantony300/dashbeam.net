@@ -1,13 +1,7 @@
 import { NextIntlClientProvider } from "next-intl";
 import { getMessages, getTranslations, setRequestLocale } from "next-intl/server";
 import { notFound } from "next/navigation";
-import {
-  Funnel_Sans,
-  Newsreader,
-  Libre_Franklin,
-  Koulen,
-  Inter,
-} from "next/font/google";
+import { Geist_Mono, Hanken_Grotesk } from "next/font/google";
 import { Analytics } from "@vercel/analytics/next";
 import { routing } from "@/i18n/routing";
 import {
@@ -22,32 +16,22 @@ import {
 import StructuredData from "./StructuredData";
 import ThemeProvider from "@/components/ThemeProvider";
 import DonationNudge from "@/components/DonationNudge";
+import MarginTexture from "@/components/MarginTexture";
 import "../globals.css";
 
-const funnelSans = Funnel_Sans({
-  variable: "--ff-funnel-sans",
-  subsets: ["latin"],
+// Stand-in for General Sans (Fontshare), which needs self-hosted files: same
+// family of geometric grotesks, set at 500 with tight tracking.
+const sans = Hanken_Grotesk({
+  variable: "--ff-sans",
+  subsets: ["latin", "latin-ext"],
+  weight: ["400", "500", "600"],
 });
 
-const newsreader = Newsreader({
-  variable: "--ff-newsreader",
+// Only for real data: tickets, commands, timestamps, and the margin texture.
+const mono = Geist_Mono({
+  variable: "--ff-mono",
   subsets: ["latin"],
-});
-
-const libreFranklin = Libre_Franklin({
-  variable: "--ff-libre-franklin",
-  subsets: ["latin"],
-});
-
-const koulen = Koulen({
-  variable: "--ff-koulen",
-  subsets: ["latin"],
-  weight: "400",
-});
-
-const inter = Inter({
-  variable: "--ff-inter",
-  subsets: ["latin"],
+  weight: ["400", "500"],
 });
 
 export function generateStaticParams() {
@@ -156,11 +140,12 @@ export default async function LocaleLayout({ children, params }) {
         <meta name="format-detection" content="telephone=no" />
       </head>
       <body
-        className={`${funnelSans.variable} ${newsreader.variable} ${libreFranklin.variable} ${koulen.variable} ${inter.variable}`}
+        className={`${sans.variable} ${mono.variable}`}
       >
         <ThemeProvider>
           <NextIntlClientProvider messages={messages}>
             <StructuredData locale={locale} />
+            <MarginTexture />
             {children}
             <DonationNudge />
             <Analytics />

@@ -18,20 +18,20 @@ const TABLE_HEADER_TEXT =
 function StatusIcon({ status }) {
   if (status === STATUS.yes) {
     return (
-      <span className="inline-flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-success/15 text-success-foreground">
+      <span className="inline-flex h-6 w-6 shrink-0 items-center justify-center bg-success/15 text-success-foreground">
         <Check size={14} weight="bold" aria-hidden="true" />
       </span>
     );
   }
   if (status === STATUS.no) {
     return (
-      <span className="inline-flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-destructive/15 text-destructive-foreground">
+      <span className="inline-flex h-6 w-6 shrink-0 items-center justify-center bg-destructive/15 text-destructive-foreground">
         <X size={14} weight="bold" aria-hidden="true" />
       </span>
     );
   }
   return (
-    <span className="inline-flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-table-header text-table-accent">
+    <span className="inline-flex h-6 w-6 shrink-0 items-center justify-center bg-table-header text-table-accent">
       <Minus size={14} weight="bold" aria-hidden="true" />
     </span>
   );
@@ -193,7 +193,7 @@ export default function ComparisonMatrix({
                     key={col}
                     className={`min-w-[9.5rem] border-r border-border px-5 py-4 text-center last:border-r-0 ${TABLE_HEADER_TEXT} ${
                       index === highlightColumnIndex
-                        ? "bg-table-surface-highlight text-table-accent"
+                        ? "bg-primary text-primary-foreground"
                         : "text-foreground"
                     }`}
                   >

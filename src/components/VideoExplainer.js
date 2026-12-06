@@ -202,7 +202,6 @@ export default function VideoExplainer() {
       />
 
       <SectionOpener
-        className="mb-10 md:mb-12"
         deck={tx(
           t,
           "deck",
@@ -212,79 +211,64 @@ export default function VideoExplainer() {
         title={tx(t, "title", "How DashBeam moves files without the cloud")}
       />
 
-      {/* Player and chapters share one measure: capped at 960px, and never
-          taller than the screen leaves room for (so a 768px-tall laptop still
-          sees the whole video). Left-aligned with the heading, like every
-          other band on the page. */}
-      <div className="max-w-[min(100%,960px,calc((100svh_-_11rem)*16/9))]">
-        <div
-          ref={playerRef}
-          className="relative aspect-video w-full overflow-hidden rounded-2xl bg-surface-inverse shadow-card ring-1 ring-border"
-        >
-          {isPlaying ? (
-            <iframe
-              allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-              allowFullScreen
-              className="absolute inset-0 h-full w-full"
-              onLoad={handleIframeLoad}
-              ref={iframeRef}
-              referrerPolicy="strict-origin-when-cross-origin"
-              src={embedSrc}
-              title={`${VIDEO_TITLE}, ${CREATOR_NAME}`}
-            />
-          ) : (
-            <button
-              aria-label={`${tx(t, "play", "Play video")}: ${VIDEO_TITLE}, ${CREATOR_NAME}`}
-              className="group absolute inset-0 h-full w-full cursor-pointer focus-visible:outline-2 focus-visible:-outline-offset-4 focus-visible:outline-ring"
-              onClick={() => playFrom(0)}
-              type="button"
-            >
-              {/* A frame from the video (the cross-continent transfer) rather
-                than its YouTube thumbnail, whose oversized wordmark repeated
-                the section heading right above it. */}
-              <Image
-                alt=""
-                className="object-cover transition-transform duration-500 group-hover:scale-[1.02] motion-reduce:transition-none motion-reduce:group-hover:scale-100"
-                fill
-                placeholder="blur"
-                sizes="(min-width: 1024px) 960px, calc(100vw - 40px)"
-                src={poster}
-              />
-              <span
-                aria-hidden="true"
-                className="absolute inset-0 bg-linear-to-t from-black/45 via-transparent via-45% to-transparent"
-              />
-              <span
-                aria-hidden="true"
-                className="absolute left-1/2 top-1/2 grid size-16 -translate-x-1/2 -translate-y-1/2 place-items-center rounded-full bg-[#452815] text-[#f5f4f0] shadow-[0_8px_30px_rgba(0,0,0,0.35)] ring-4 ring-[#fbf8f3]/70 transition-transform duration-200 group-hover:scale-110 motion-reduce:transition-none md:size-20"
-              >
-                <Play
-                  className="ml-1 size-7 fill-current md:size-8"
-                  strokeWidth={0}
-                />
-              </span>
-              <span
-                aria-hidden="true"
-                className="absolute bottom-3 left-3 rounded-full bg-black/60 px-3 py-1 font-sans text-xs font-medium tabular-nums text-white backdrop-blur-sm md:bottom-5 md:left-5 md:text-sm"
-              >
-                {formatTime(VIDEO_DURATION_S)} · {CREATOR_NAME}
-              </span>
-            </button>
-          )}
-        </div>
-
-        <div className="mt-4 flex items-center gap-3 font-sans text-sm text-muted-foreground">
-          <span
-            aria-hidden="true"
-            className="grid size-8 shrink-0 place-items-center rounded-full bg-secondary text-xs font-semibold text-secondary-foreground"
+      <div className="grid items-start gap-4 lg:grid-cols-[8fr_4fr]">
+        <div>
+          <div
+            ref={playerRef}
+            className="relative aspect-video w-full overflow-hidden border border-border bg-surface-inverse"
           >
-            AH
-          </span>
-          <p className="flex flex-wrap items-center gap-x-2 gap-y-1">
+            {isPlaying ? (
+              <iframe
+                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                allowFullScreen
+                className="absolute inset-0 h-full w-full"
+                onLoad={handleIframeLoad}
+                ref={iframeRef}
+                referrerPolicy="strict-origin-when-cross-origin"
+                src={embedSrc}
+                title={`${VIDEO_TITLE}, ${CREATOR_NAME}`}
+              />
+            ) : (
+              <button
+                aria-label={`${tx(t, "play", "Play video")}: ${VIDEO_TITLE}, ${CREATOR_NAME}`}
+                className="group absolute inset-0 h-full w-full cursor-pointer focus-visible:outline-2 focus-visible:-outline-offset-4 focus-visible:outline-ring"
+                onClick={() => playFrom(0)}
+                type="button"
+              >
+                {/* A frame from the video (the cross-continent transfer) rather
+                  than its YouTube thumbnail, whose oversized wordmark repeated
+                  the section heading right above it. */}
+                <Image
+                  alt=""
+                  className="object-cover transition-transform duration-500 group-hover:scale-[1.02] motion-reduce:transition-none motion-reduce:group-hover:scale-100"
+                  fill
+                  placeholder="blur"
+                  sizes="(min-width: 1024px) 840px, calc(100vw - 40px)"
+                  src={poster}
+                />
+                {/* Always ink on the photo, in both themes. */}
+                <span
+                  aria-hidden="true"
+                  className="absolute left-1/2 top-1/2 inline-flex h-13 -translate-x-1/2 -translate-y-1/2 items-center gap-2.5 bg-[#0a0a0a] px-5 font-sans text-base font-medium text-white transition-colors group-hover:bg-[#27272a]"
+                >
+                  <Play className="size-3.5 fill-current" strokeWidth={0} />
+                  {tx(t, "play", "Play video")}
+                </span>
+                <span
+                  aria-hidden="true"
+                  className="absolute bottom-3 left-3 bg-[#0a0a0a]/75 px-2 py-1 font-mono text-xs tabular-nums text-white md:bottom-4 md:left-4"
+                >
+                  {formatTime(VIDEO_DURATION_S)} · {CREATOR_NAME}
+                </span>
+              </button>
+            )}
+          </div>
+
+          <p className="mt-3.5 flex flex-wrap items-center gap-x-5 gap-y-1 font-sans text-sm text-muted-foreground">
             <span>
               {tx(t, "creditPrefix", "Video by")}{" "}
               <a
-                className="font-semibold text-foreground underline-offset-4 hover:underline"
+                className="text-foreground underline decoration-sheet-line underline-offset-[3px] hover:decoration-foreground"
                 href={CREATOR_URL}
                 rel="noopener noreferrer"
                 target="_blank"
@@ -292,9 +276,8 @@ export default function VideoExplainer() {
                 {CREATOR_NAME}
               </a>
             </span>
-            <span aria-hidden="true">·</span>
             <a
-              className="inline-flex items-center gap-0.5 text-brand-brown underline underline-offset-4 hover:opacity-80"
+              className="inline-flex items-center gap-1 text-foreground underline decoration-sheet-line underline-offset-[3px] hover:decoration-foreground"
               href={VIDEO_URL}
               rel="noopener noreferrer"
               target="_blank"
@@ -305,39 +288,33 @@ export default function VideoExplainer() {
           </p>
         </div>
 
-        <ol className="mt-8 grid grid-cols-1 gap-x-8 sm:grid-cols-2 md:mt-10 lg:grid-cols-3">
+        <ol className="border border-border">
           {chapters.map((chapter, i) => {
             const active = i === activeIndex;
             return (
-              <li key={chapter.time}>
+              <li className={i > 0 ? "border-t border-border" : ""} key={chapter.time}>
                 <button
                   aria-current={active ? "true" : undefined}
                   aria-label={`${tx(t, "playFrom", "Play from")} ${formatTime(chapter.time)}: ${chapter.title}`}
                   className={cn(
-                    "group flex h-full w-full flex-col gap-1.5 border-t-2 py-5 text-left transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring",
-                    active
-                      ? "border-brand-brown"
-                      : "border-border hover:border-foreground/30",
+                    "grid w-full grid-cols-[3rem_1fr] gap-x-2.5 gap-y-0.5 px-4 py-3.5 text-left transition-colors hover:bg-muted focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-ring",
+                    active && "bg-muted",
                   )}
                   onClick={() => playFrom(chapter.time)}
                   type="button"
                 >
-                  <span className="flex items-center gap-3">
-                    <span
-                      className={cn(
-                        "shrink-0 rounded-md px-2 py-0.5 font-sans text-xs font-semibold tabular-nums transition-colors",
-                        active
-                          ? "bg-brand-brown text-primary-foreground dark:text-neutral-900"
-                          : "bg-secondary text-secondary-foreground",
-                      )}
-                    >
-                      {formatTime(chapter.time)}
-                    </span>
-                    <span className="font-sans text-base font-semibold tracking-[-0.01em] group-hover:underline group-hover:underline-offset-4">
-                      {chapter.title}
-                    </span>
+                  <span
+                    className={cn(
+                      "font-mono text-[12.5px] leading-6 tabular-nums",
+                      active ? "text-copper" : "text-muted-foreground",
+                    )}
+                  >
+                    {formatTime(chapter.time)}
                   </span>
-                  <span className="font-sans text-sm leading-relaxed text-muted-foreground">
+                  <span className="font-sans text-[15px] font-medium leading-6 tracking-[-0.01em]">
+                    {chapter.title}
+                  </span>
+                  <span className="col-start-2 font-sans text-[13.5px] leading-normal text-muted-foreground">
                     {chapter.description}
                   </span>
                 </button>
