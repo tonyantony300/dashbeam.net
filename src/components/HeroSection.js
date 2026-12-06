@@ -10,13 +10,41 @@ import { DownloadSplitButton } from "@/components/DownloadButtons";
 import { DesktopApp, PhoneApp } from "@/components/mocks/AppMocks";
 import { Button } from "@/components/ui/button";
 import { GITHUB_REPO_URL, PRESS_LINKS } from "@/lib/seo";
+import { tx } from "@/lib/tx";
 
-/** Outlets that have written about the app, shown as wordmarks under the hero. */
-const PRESS_ITEMS = [
-  { name: "Softpedia", url: PRESS_LINKS.softpediaMac },
-  { name: "Neowin", url: PRESS_LINKS.neowin },
-  { name: "XDA Developers", url: PRESS_LINKS.xda },
-  { name: "DEV Community", url: PRESS_LINKS.devto },
+/**
+ * Where the app has been covered, in three groups so each label stays true:
+ * written coverage, a YouTube review, and a curated list it was accepted into.
+ * Names are brands and stay untranslated.
+ */
+const COVERAGE_GROUPS = [
+  {
+    key: "press",
+    labelKey: "footer.asSeenIn",
+    fallback: "As seen in",
+    items: [
+      { name: "XDA Developers", url: PRESS_LINKS.xda },
+      { name: "Korben", url: PRESS_LINKS.korben },
+      { name: "Habr", url: PRESS_LINKS.habr },
+      { name: "電腦王阿達", url: PRESS_LINKS.kocpc },
+      { name: "Neowin", url: PRESS_LINKS.neowin },
+      { name: "Softpedia", url: PRESS_LINKS.softpediaMac },
+      { name: "LinuxLinks", url: PRESS_LINKS.linuxlinks },
+      { name: "DEV Community", url: PRESS_LINKS.devto },
+    ],
+  },
+  {
+    key: "youtube",
+    labelKey: "hero.coverage.youtube",
+    fallback: "On YouTube",
+    items: [{ name: "Tech Talk", url: PRESS_LINKS.techTalkYoutube }],
+  },
+  {
+    key: "lists",
+    labelKey: "hero.coverage.listedIn",
+    fallback: "Listed in",
+    items: [{ name: "awesome-selfhosted", url: PRESS_LINKS.awesomeSelfhosted }],
+  },
 ];
 
 const TRANSFER_MS = 4200;
@@ -116,18 +144,24 @@ export default function HeroSection() {
       </div>
 
       {/* Runs edge to edge inside the sheet, like a ruled footer row. */}
-      <div className="-mx-[clamp(20px,3.2vw,46px)] flex flex-wrap items-center gap-x-9 gap-y-4 border-t border-border px-[clamp(20px,3.2vw,46px)] py-6">
-        <span className="cap text-muted-foreground/80">{t("footer.asSeenIn")}</span>
-        {PRESS_ITEMS.map((item) => (
-          <a
-            className="font-sans text-xl font-semibold tracking-[-0.035em] text-muted-foreground/70 transition-colors hover:text-foreground md:text-[23px]"
-            href={item.url}
-            key={item.name}
-            rel="noopener noreferrer"
-            target="_blank"
-          >
-            {item.name}
-          </a>
+      <div className="-mx-[clamp(20px,3.2vw,46px)] flex flex-wrap items-baseline gap-x-12 gap-y-5 border-t border-border px-[clamp(20px,3.2vw,46px)] py-6">
+        {COVERAGE_GROUPS.map((group) => (
+          <div className="flex flex-wrap items-baseline gap-x-7 gap-y-3" key={group.key}>
+            <span className="cap text-muted-foreground/80">
+              {tx(t, group.labelKey, group.fallback)}
+            </span>
+            {group.items.map((item) => (
+              <a
+                className="font-sans text-lg font-semibold tracking-[-0.035em] text-muted-foreground/70 transition-colors hover:text-foreground md:text-xl"
+                href={item.url}
+                key={item.name}
+                rel="noopener noreferrer"
+                target="_blank"
+              >
+                {item.name}
+              </a>
+            ))}
+          </div>
         ))}
       </div>
     </section>

@@ -102,6 +102,14 @@ export const PRESS_LINKS = {
   devto:
     "https://dev.to/githubopensource/altsendme-the-secure-serverless-way-to-share-files-directly-51dg",
   sourceforge: "https://sourceforge.net/projects/altsendme.mirror/",
+  korben:
+    "https://korben.info/altsendme-transfert-fichiers-p2p-open-source.html",
+  habr: "https://habr.com/ru/articles/966794/",
+  kocpc: "https://www.kocpc.com.tw/archives/661110",
+  linuxlinks: "https://www.linuxlinks.com/altsendme-send-files-folders/",
+  techTalkYoutube: "https://www.youtube.com/watch?v=q5xtbFEZ91k",
+  awesomeSelfhosted:
+    "https://github.com/awesome-selfhosted/awesome-selfhosted#file-transfer---peer-to-peer-filesharing",
   hnSendme: "https://news.ycombinator.com/item?id=47935026",
   hnWormhole: "https://news.ycombinator.com/item?id=46032371",
 };
