@@ -103,9 +103,12 @@ export default function HeroSection() {
   const t = useTranslations();
   const progress = useTransferProgress();
 
+  // Sits closer to the header than other sheets, with tight vertical spacing,
+  // so the download buttons land above the fold on laptops and tablets. The
+  // headline uses the same scale as the section titles.
   return (
-    <section className="sheet scroll-mt-28 pb-0">
-      <div className="grid items-center gap-12 pb-10 pt-4 md:pb-14 md:pt-10 lg:grid-cols-2 lg:gap-10 lg:pt-14">
+    <section className="sheet scroll-mt-28 mt-3! pb-0 pt-[clamp(18px,2vw,28px)]!">
+      <div className="grid items-center gap-10 pb-10 md:pb-12 xl:grid-cols-[1.3fr_1fr] xl:gap-10">
         <div className="flex flex-col items-start">
           <a
             className="inline-flex items-center gap-2 bg-muted px-2.5 py-1.5 font-sans text-sm text-secondary-foreground transition-colors hover:bg-secondary"
@@ -117,22 +120,26 @@ export default function HeroSection() {
             {t("common.openSourceAgpl")}
           </a>
 
-          <h1 className="mt-6 max-w-[15ch] text-balance font-heading text-[42px] font-medium leading-[1.02] tracking-[-0.042em] md:mt-7 md:text-[64px] xl:text-[76px]">
+          <h1 className="mt-4 max-w-[18ch] text-balance font-heading text-[34px] font-medium leading-[1.06] tracking-[-0.04em] md:text-[48px] lg:text-[60px]">
             {t("hero.title")}
           </h1>
 
-          <p className="mt-6 max-w-[46ch] font-sans text-[17px] leading-normal text-muted-foreground md:text-xl">
+          <p className="mt-4 max-w-[46ch] font-sans text-[17px] leading-normal text-muted-foreground md:text-lg">
             {t("hero.description")}
           </p>
           <p className="mt-2.5 font-sans text-[15px] text-muted-foreground/80">
             {t("hero.airdropQuote")}
           </p>
 
-          <div className="mt-8 flex w-full flex-col gap-2.5 sm:w-auto sm:flex-row md:mt-9">
+          <div className="mt-6 flex w-full flex-col gap-2.5 sm:w-auto sm:flex-row md:mt-7">
             <DownloadSplitButton />
             <Button
               render={
-                <a href={WEB_APP_URL} rel="noopener noreferrer" target="_blank" />
+                <a
+                  href={WEB_APP_URL}
+                  rel="noopener noreferrer"
+                  target="_blank"
+                />
               }
               size="cta-lg"
               variant="outline"
@@ -143,7 +150,9 @@ export default function HeroSection() {
           </div>
         </div>
 
-        <HeroShot progress={progress} />
+        <div className="mx-auto w-full max-w-[620px] xl:max-w-none">
+          <HeroShot progress={progress} />
+        </div>
       </div>
 
       {/* Runs edge to edge inside the sheet, like a ruled footer row. The

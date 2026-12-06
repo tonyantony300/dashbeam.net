@@ -8,9 +8,12 @@
     "license": "© GNU Affero General Public License v3.0"
   },
   "proSurvey": {
-    "badge": "DashBeam Pro 登場予定 — 開発する機能を一緒に決めてください",
-    "badgeShort": "DashBeam Pro 登場予定 — アンケートに回答",
-    "badgeLabel": "DashBeam Pro 登場予定 — 開発する機能を一緒に決めてください。アンケートに回答（新しいタブで開きます）",
+    "popupEyebrow": "計画中",
+    "popupTitle": "DashBeam の未来づくりにご協力ください",
+    "popupBody": "DashBeam がもっと便利になるオプション機能は何でしょうか？ぜひご意見をお聞かせください。",
+    "popupPromise": "DashBeam はこれからもずっと無料のオープンソースです。プライバシーが損なわれることは決してありません。オプションの有料サービスは、プロジェクトを長期的に維持・改善していくための支えになります。",
+    "popupCta": "フィードバックを送る · 1分",
+    "popupCtaLabel": "フィードバックを送る、1分のアンケート（新しいタブで開きます）",
     "calloutTitle": "DashBeam Pro づくりにご協力ください",
     "calloutBody": "DashBeam はこれからも無料のオープンソースです。現在、サーバーが必要なオプションの有料機能を検討しています。メールや6桁のコードでの共有、オフライン配信、有効期限付きの共有リンク、専用リレー、チーム機能などです。",
     "calloutCta": "1分のアンケートに回答",

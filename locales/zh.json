@@ -8,9 +8,12 @@
     "license": "© GNU Affero General Public License v3.0"
   },
   "proSurvey": {
-    "badge": "DashBeam Pro 即将推出 — 帮我们决定做什么",
-    "badgeShort": "DashBeam Pro 即将推出 — 参与调查",
-    "badgeLabel": "DashBeam Pro 即将推出 — 帮我们决定做什么。参与调查（在新标签页中打开）",
+    "popupEyebrow": "计划中",
+    "popupTitle": "帮助塑造 DashBeam 的未来",
+    "popupBody": "哪些可选功能会让 DashBeam 对您更有用？期待听到您的想法。",
+    "popupPromise": "DashBeam 将始终免费并保持开源。您的隐私永远不会受到损害。可选的付费服务将帮助我们长期维持和改进这个项目。",
+    "popupCta": "分享反馈 · 1 分钟",
+    "popupCtaLabel": "分享反馈，1 分钟问卷（在新标签页中打开）",
     "calloutTitle": "一起打造 DashBeam Pro",
     "calloutBody": "DashBeam 将始终免费且开源。我们正在探索一些需要服务器支持的可选付费功能：通过邮箱或 6 位数字码分享、离线投递、可过期的分享链接、专属中继以及团队功能。",
     "calloutCta": "参与 1 分钟调查",

@@ -8,9 +8,12 @@
     "license": "© GNU Affero General Public License v3.0"
   },
   "proSurvey": {
-    "badge": "DashBeam Pro is coming — help decide what we build",
-    "badgeShort": "DashBeam Pro is coming — take the survey",
-    "badgeLabel": "DashBeam Pro is coming — help decide what we build. Take the survey (opens in a new tab)",
+    "popupEyebrow": "Planned",
+    "popupTitle": "Help shape the future of DashBeam",
+    "popupBody": "What optional features would make DashBeam more useful to you? We'd love your input.",
+    "popupPromise": "DashBeam will always remain free and open source. Your privacy will never be compromised. Optional paid services will help us sustain and improve the project for the long term.",
+    "popupCta": "Share your feedback · 1 minute",
+    "popupCtaLabel": "Share your feedback, a 1-minute survey (opens in a new tab)",
     "calloutTitle": "Help shape DashBeam Pro",
     "calloutBody": "DashBeam stays free and open source. We're exploring optional paid features that need servers to run — sharing by email or a 6-digit code, offline delivery, expiring share links, dedicated relays and teams.",
     "calloutCta": "Take the 1-minute survey",

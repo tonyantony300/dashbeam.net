@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import { DESKTOP_VERSION } from "@/constants/downloads";
 import { cn } from "@/lib/utils";
 import s from "./mocks.module.css";
 
@@ -145,7 +146,7 @@ export function DesktopApp({ className, mode = "send", progress = 1, style }) {
       </div>
       {mode === "send" ? (
         <div className={s.foot}>
-          <span>v0.3.6</span>
+          <span>v{DESKTOP_VERSION}</span>
           <span>Settings</span>
         </div>
       ) : null}

@@ -8,9 +8,12 @@
     "license": "© GNU Affero General Public License v3.0"
   },
   "proSurvey": {
-    "badge": "DashBeam Pro arrive — aidez-nous à choisir quoi développer",
-    "badgeShort": "DashBeam Pro arrive — répondez au sondage",
-    "badgeLabel": "DashBeam Pro arrive — aidez-nous à choisir quoi développer. Répondre au sondage (s’ouvre dans un nouvel onglet)",
+    "popupEyebrow": "Prévu",
+    "popupTitle": "Aidez-nous à façonner l’avenir de DashBeam",
+    "popupBody": "Quelles fonctionnalités optionnelles rendraient DashBeam plus utile pour vous ? Votre avis nous intéresse.",
+    "popupPromise": "DashBeam restera toujours gratuit et open source. Votre vie privée ne sera jamais compromise. Des services payants optionnels nous aideront à faire vivre et à améliorer le projet sur le long terme.",
+    "popupCta": "Donner votre avis · 1 minute",
+    "popupCtaLabel": "Donner votre avis, un sondage d’une minute (s’ouvre dans un nouvel onglet)",
     "calloutTitle": "Aidez-nous à façonner DashBeam Pro",
     "calloutBody": "DashBeam reste gratuit et open source. Nous étudions des fonctionnalités payantes optionnelles qui nécessitent des serveurs : partage par e-mail ou par code à 6 chiffres, livraison hors ligne, liens de partage à expiration, relais dédiés et équipes.",
     "calloutCta": "Répondre au sondage d’une minute",
