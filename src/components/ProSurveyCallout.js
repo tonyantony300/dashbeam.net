@@ -1,15 +1,16 @@
 "use client";
 
-import { Sparkle } from "@phosphor-icons/react";
 import { useTranslations } from "next-intl";
+import { ArrowUpRight } from "lucide-react";
 import { Button } from "@/components/ui/button";
-import { Card } from "@/components/ui/card";
 import { proSurveyUrl, SHOW_PRO_SURVEY } from "@/constants/proSurvey";
+import { cn } from "@/lib/utils";
+import { tx } from "@/lib/tx";
 
 /**
- * Compact DashBeam Pro survey card that sits under the Downloads page's
+ * Compact DashBeam Pro survey cell that sits under the Downloads page's
  * download buttons. Its button is an outline control so it never competes
- * with the solid download CTAs. Turned off with SHOW_PRO_SURVEY.
+ * with the solid download CTA. Turned off with SHOW_PRO_SURVEY.
  */
 export default function ProSurveyCallout({ className = "" }) {
   const t = useTranslations("proSurvey");
@@ -17,30 +18,32 @@ export default function ProSurveyCallout({ className = "" }) {
   if (!SHOW_PRO_SURVEY) return null;
 
   return (
-    <Card
-      className={`flex-col gap-4 border-brand-brown/30 bg-card/85 p-4 font-sans backdrop-blur-md sm:p-5 md:flex-row md:items-center md:gap-6 ${className}`}
-      render={<aside aria-labelledby="pro-survey-title" />}
+    <aside
+      aria-labelledby="pro-survey-title"
+      className={cn(
+        "flex flex-col items-start gap-4 border border-border bg-card p-5 font-sans",
+        className,
+      )}
     >
       <div className="min-w-0 flex-1">
+        <p className="cap flex items-center gap-2.5 text-muted-foreground">
+          <span aria-hidden="true" className="marker" />
+          {tx(t, "popupEyebrow", "Planned")}
+        </p>
         <h2
-          className="flex items-center gap-2 text-base font-semibold tracking-[-0.01em] text-foreground"
+          className="mt-3 text-lg font-medium leading-snug tracking-[-0.02em] text-foreground"
           id="pro-survey-title"
         >
-          <Sparkle
-            aria-hidden="true"
-            className="size-4 shrink-0 text-brand-brown"
-            weight="fill"
-          />
           {t("calloutTitle")}
         </h2>
-        <p className="mt-1.5 text-sm leading-relaxed text-muted-foreground">
+        <p className="mt-1.5 text-[15px] leading-relaxed text-muted-foreground">
           {t("calloutBody")}
         </p>
       </div>
 
       <Button
         aria-label={t("calloutCtaLabel")}
-        className="group w-full shrink-0 font-semibold sm:w-auto md:self-center"
+        className="w-full sm:w-auto"
         render={
           <a
             href={proSurveyUrl("downloads")}
@@ -48,17 +51,12 @@ export default function ProSurveyCallout({ className = "" }) {
             target="_blank"
           />
         }
-        size="lg"
+        size="cta"
         variant="outline"
       >
         {t("calloutCta")}
-        <span
-          aria-hidden="true"
-          className="transition-transform duration-200 group-hover:translate-x-0.5 motion-reduce:transition-none motion-reduce:group-hover:translate-x-0"
-        >
-          →
-        </span>
+        <ArrowUpRight aria-hidden="true" />
       </Button>
-    </Card>
+    </aside>
   );
 }

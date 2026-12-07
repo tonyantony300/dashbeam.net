@@ -36,7 +36,7 @@ export default function ThemeToggle({ className = "", compact = false }) {
     return (
       <div
         aria-hidden="true"
-        className={`${compact ? "size-8 sm:size-7" : "h-8 w-26"} rounded-lg border border-input ${className}`}
+        className={`${compact ? "size-8 sm:size-7" : "h-8 w-26"} border border-input ${className}`}
       />
     );
   }

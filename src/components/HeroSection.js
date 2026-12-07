@@ -1,254 +1,173 @@
 "use client";
 
-import Image from "next/image";
-import { useState, useEffect } from "react";
+import { useEffect, useState } from "react";
 import { useTranslations } from "next-intl";
-import { ChevronsUpDown } from "lucide-react";
-import {
-  detectPlatform,
-  getDownloadOptions,
-  getPrimaryDownloadOption,
-  WEB_APP_URL,
-} from "@/constants/downloads";
-import { Link } from "@/i18n/navigation";
-import ProSurveyBadge from "@/components/ProSurveyBadge";
+import { ArrowRight } from "lucide-react";
+import { WEB_APP_URL } from "@/constants/downloads";
+import GithubIcon from "@/components/GithubIcon";
+import { DownloadSplitButton } from "@/components/DownloadButtons";
+import { DesktopApp, PhoneApp } from "@/components/mocks/AppMocks";
 import { Button } from "@/components/ui/button";
-import {
-  Menu,
-  MenuLinkItem,
-  MenuPopup,
-  MenuTrigger,
-} from "@/components/ui/menu";
-import { tx } from "@/lib/tx";
+import { GITHUB_REPO_URL, PRESS_LINKS } from "@/lib/seo";
 
-const HERO_FEATURES = [
-  {
-    title: "Free, for files & folders of any size",
-    description:
-      "DashBeam works by connecting sender and receiver directly, so there's no need to upload to a server, which means your transfers are truly private.",
-  },
-  {
-    title: "Fast",
-    description: "DashBeam can saturate a 4Gbps connection.",
-  },
-  {
-    title: "Resumable fetching",
-    description: "Interrupted downloads pick up where they left off.",
-  },
-  {
-    title: "Integrity checks",
-    description:
-      "Data is automatically verified for correctness on both send and receive.",
-  },
+/** Where the app has been covered. Names are brands and stay untranslated. */
+const COVERAGE = [
+  { name: "XDA Developers", url: PRESS_LINKS.xda },
+  { name: "Korben", url: PRESS_LINKS.korben },
+  { name: "Habr", url: PRESS_LINKS.habr },
+  { name: "電腦王阿達", url: PRESS_LINKS.kocpc },
+  { name: "Neowin", url: PRESS_LINKS.neowin },
+  { name: "Softpedia", url: PRESS_LINKS.softpediaMac },
+  { name: "LinuxLinks", url: PRESS_LINKS.linuxlinks },
+  { name: "DEV Community", url: PRESS_LINKS.devto },
+  { name: "Tech Talk", url: PRESS_LINKS.techTalkYoutube },
+  { name: "awesome-selfhosted", url: PRESS_LINKS.awesomeSelfhosted },
 ];
 
 /**
- * Link element for a download option: release files open in a new tab, while
- * options that point at a Downloads page section (Linux) stay in-site and keep
- * the current locale prefix.
+ * One copy of the names. The marquee renders it twice and slides by exactly
+ * one copy's width, so the loop is seamless; spacing is padding on each item
+ * (not a gap) so both copies measure the same.
  */
-function optionLink(option) {
-  return option.internal ? (
-    <Link href={option.url} />
-  ) : (
-    <a href={option.url} rel="noopener noreferrer" target="_blank" />
+function CoverageList({ hidden = false }) {
+  return (
+    <ul
+      aria-hidden={hidden || undefined}
+      className="flex shrink-0 items-baseline motion-reduce:flex-wrap motion-reduce:gap-y-3"
+    >
+      {COVERAGE.map((item) => (
+        <li className="shrink-0 pr-10 md:pr-12" key={item.name}>
+          <a
+            className="whitespace-nowrap font-sans text-lg font-semibold tracking-[-0.035em] text-muted-foreground/70 transition-colors hover:text-foreground md:text-xl"
+            href={item.url}
+            rel="noopener noreferrer"
+            tabIndex={hidden ? -1 : undefined}
+            target="_blank"
+          >
+            {item.name}
+          </a>
+        </li>
+      ))}
+    </ul>
+  );
+}
+
+const TRANSFER_MS = 4200;
+const TRANSFER_DELAY_MS = 600;
+
+/**
+ * Plays one transfer when the hero mounts: 0 to 100% with an ease-in-out, then
+ * holds on the finished state. With reduced motion it starts finished.
+ */
+function useTransferProgress() {
+  const [progress, setProgress] = useState(0);
+
+  useEffect(() => {
+    let frame = 0;
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      frame = requestAnimationFrame(() => setProgress(1));
+      return () => cancelAnimationFrame(frame);
+    }
+    const start = performance.now() + TRANSFER_DELAY_MS;
+    const tick = (now) => {
+      const t = Math.min(1, Math.max(0, (now - start) / TRANSFER_MS));
+      setProgress(t < 0.5 ? 2 * t * t : 1 - (-2 * t + 2) ** 2 / 2);
+      if (t < 1) frame = requestAnimationFrame(tick);
+    };
+    frame = requestAnimationFrame(tick);
+    return () => cancelAnimationFrame(frame);
+  }, []);
+
+  return progress;
+}
+
+/** The product shot: the desktop app sending, the phone receiving. */
+export function HeroShot({ progress = 1, finished = false }) {
+  return (
+    <div className="relative aspect-[1.12] text-[clamp(10px,1.05vw,14px)]">
+      <DesktopApp
+        className="absolute left-0 top-[6%] w-[76%]"
+        mode={finished ? "receive" : "send"}
+        progress={progress}
+      />
+      <PhoneApp
+        className="absolute bottom-0 right-0 w-[31%] text-[clamp(8px,0.8vw,11.5px)]"
+        mode={finished ? "sent" : "receive"}
+        progress={progress}
+      />
+    </div>
   );
 }
 
 export default function HeroSection() {
   const t = useTranslations();
-  const [platform, setPlatform] = useState({ os: "mac", arch: "x64" });
+  const progress = useTransferProgress();
 
-  useEffect(() => {
-    setPlatform(detectPlatform());
-  }, []);
-
-  const downloadOptions = getDownloadOptions(t);
-  const primaryDownload = getPrimaryDownloadOption(
-    t,
-    platform.os,
-    platform.arch,
-  );
-
+  // Sits closer to the header than other sheets, with tight vertical spacing,
+  // so the download buttons land above the fold on laptops and tablets. The
+  // headline uses the same scale as the section titles.
   return (
-    <section className="relative flex min-h-[559px] w-full flex-col items-center justify-center overflow-hidden px-5 pt-6 pb-16 md:min-h-[60vh] md:px-10 md:pt-9 md:pb-20 lg:items-start lg:px-[60px] lg:pt-6 lg:pb-24 xl:min-h-[80vh]">
-      <div aria-hidden="true" className="pointer-events-none absolute inset-0">
-        <div className="absolute inset-0 bg-[url('/heroImage.jpg')] bg-[length:auto_100%] bg-center bg-no-repeat lg:bg-cover" />
-        <div className="absolute inset-0 hero-grain opacity-[0.22] mix-blend-overlay" />
-        {/* Transparent in light mode; darkens the photograph in dark mode so
-            the copy layered on top keeps its contrast. */}
-        <div className="absolute inset-0 bg-scrim" />
-      </div>
+    <section className="sheet scroll-mt-28 mt-3! pb-0 pt-[clamp(18px,2vw,28px)]!">
+      <div className="grid items-center gap-10 pb-10 md:pb-12 xl:grid-cols-[1.3fr_1fr] xl:gap-10">
+        <div className="flex flex-col items-start">
+          <a
+            className="inline-flex items-center gap-2 bg-muted px-2.5 py-1.5 font-sans text-sm text-secondary-foreground transition-colors hover:bg-secondary"
+            href={GITHUB_REPO_URL}
+            rel="noopener noreferrer"
+            target="_blank"
+          >
+            <GithubIcon className="shrink-0" size={15} />
+            {t("common.openSourceAgpl")}
+          </a>
 
-      <div className="relative z-10 mx-auto flex w-full max-w-[1200px] flex-col">
-        <div className="flex flex-col items-center justify-center gap-8 lg:flex-row lg:justify-start lg:gap-12">
-          <div className="flex flex-col items-center lg:items-start">
-            <ProSurveyBadge className="mb-3 lg:mb-2" />
+          <h1 className="mt-4 max-w-[18ch] text-balance font-heading text-[clamp(36px,10.6vw,52px)] font-medium leading-[1.04] tracking-[-0.04em] md:text-[52px] lg:text-[60px]">
+            {t("hero.title")}
+          </h1>
 
-            <a
-              className="mb-4 flex items-center justify-center gap-2 rounded-full border-[0.5px] border-white/40 md:mb-6 lg:mb-4 bg-white/20 px-4 py-1.5 font-sans text-sm text-black shadow-[0_2px_8px_rgba(0,0,0,0.08),inset_0_1px_0_rgba(255,255,255,0.5)] backdrop-blur-md transition-colors hover:bg-white/30 lg:justify-start dark:border-white/25 dark:bg-white/10 dark:text-white"
-              href="https://github.com/tonyantony300/dashbeam"
-              rel="noopener noreferrer"
-              target="_blank"
+          <p className="mt-4 max-w-[46ch] font-sans text-[17px] leading-normal text-muted-foreground md:text-lg">
+            {t("hero.description")}
+          </p>
+          <p className="mt-2.5 font-sans text-[15px] text-muted-foreground/80">
+            {t("hero.airdropQuote")}
+          </p>
+
+          <div className="mt-6 flex w-full flex-col gap-2.5 sm:w-auto sm:flex-row md:mt-7">
+            <DownloadSplitButton />
+            <Button
+              render={
+                <a
+                  href={WEB_APP_URL}
+                  rel="noopener noreferrer"
+                  target="_blank"
+                />
+              }
+              size="cta-lg"
+              variant="outline"
             >
-              {t("common.openSourceAgpl")}
-            </a>
-
-            <h1 className="mb-4 max-w-[620px] text-balance text-center font-heading text-[42px] font-medium leading-[1.04] tracking-[-0.02em] text-black md:max-w-[760px] md:mb-6 md:text-[62px] lg:mb-5 lg:text-left dark:text-white">
-              {t("hero.title")}
-            </h1>
-
-            <p className="mb-4 max-w-[600px] text-center font-sans text-base text-black md:mb-8 md:text-lg lg:mb-5 lg:text-left dark:text-zinc-200">
-              {t("hero.description")}
-            </p>
-
-            <p className="mb-5 max-w-[600px] text-center font-sans text-sm italic text-black md:mb-8 md:text-base lg:mb-6 lg:text-left dark:text-zinc-300">
-              {t("hero.airdropQuote")}
-            </p>
-
-            <div className="flex w-full max-w-[460px] flex-col items-center lg:max-w-[660px] lg:items-start">
-              <div className="flex w-full flex-col items-stretch gap-3 sm:w-auto sm:flex-row sm:items-center">
-                <Button
-                  className="h-12 w-full shrink-0 border-transparent bg-brand-brown px-5 font-sans font-semibold text-primary-foreground shadow-card hover:opacity-90 sm:h-11 sm:w-auto dark:text-neutral-900"
-                  render={
-                    <a
-                      href={WEB_APP_URL}
-                      rel="noopener noreferrer"
-                      target="_blank"
-                    />
-                  }
-                  size="xl"
-                >
-                  {t("hero.sendNow")}
-                </Button>
-
-                {/* Split button: the halves stay transparent so the shared
-                    brand-brown shell reads as one control, and each half tints
-                    itself on hover instead of shifting its own background. */}
-                <div className="flex w-full rounded-lg bg-brand-brown shadow-card sm:w-auto">
-                  <Button
-                    className="h-12 flex-1 rounded-e-none border-transparent bg-transparent px-5 font-sans font-semibold text-primary-foreground shadow-none hover:bg-white/10 sm:h-11 sm:flex-initial dark:text-neutral-900 dark:hover:bg-black/10"
-                    render={optionLink(primaryDownload)}
-                    size="xl"
-                    variant="ghost"
-                  >
-                    <Image
-                      alt=""
-                      className={
-                        primaryDownload.keepIconColor
-                          ? "shrink-0"
-                          : "shrink-0 brightness-0 invert dark:invert-0"
-                      }
-                      height={18}
-                      src={primaryDownload.icon}
-                      width={18}
-                    />
-                    {primaryDownload.formats ? (
-                      <span className="flex flex-col items-start leading-tight">
-                        <span>{primaryDownload.label}</span>
-                        <span className="text-xs font-normal opacity-80">
-                          {primaryDownload.formats}
-                        </span>
-                      </span>
-                    ) : (
-                      <span>{primaryDownload.label}</span>
-                    )}
-                  </Button>
-
-                  <Menu>
-                    <MenuTrigger
-                      render={
-                        <Button
-                          aria-label={tx(
-                            t,
-                            "hero.moreDownloadOptions",
-                            "More download options",
-                          )}
-                          className="h-12 shrink-0 rounded-s-none border-transparent border-s-white/25 bg-transparent px-3 text-primary-foreground shadow-none hover:bg-white/10 sm:h-11 dark:border-s-black/15 dark:text-neutral-900 dark:hover:bg-black/10"
-                          size="xl"
-                          variant="ghost"
-                        />
-                      }
-                    >
-                      <ChevronsUpDown
-                        aria-hidden="true"
-                        className="size-4 opacity-70"
-                      />
-                    </MenuTrigger>
-                    <MenuPopup
-                      align="end"
-                      className="min-w-[280px] lg:min-w-[400px]"
-                    >
-                      {downloadOptions.map((option) => (
-                        <MenuLinkItem
-                          className="justify-between py-2.5"
-                          key={option.id}
-                          render={optionLink(option)}
-                        >
-                          <span className="flex min-w-0 items-center gap-3">
-                            <Image
-                              alt=""
-                              className={
-                                option.keepIconColor
-                                  ? "shrink-0"
-                                  : "shrink-0 dark:brightness-0 dark:invert"
-                              }
-                              height={20}
-                              src={option.icon}
-                              width={20}
-                            />
-                            <span className="truncate font-sans">
-                              {option.label}
-                            </span>
-                          </span>
-                          <span className="ms-2 shrink-0 font-sans text-sm text-muted-foreground">
-                            {option.size ?? option.formats}
-                          </span>
-                        </MenuLinkItem>
-                      ))}
-                    </MenuPopup>
-                  </Menu>
-                </div>
-              </div>
-            </div>
-          </div>
-
-          <div className="relative z-20 w-full rounded-[18px] border border-black/20 bg-white/30 p-1.5 shadow-[2px_2px_12px_2px_rgba(0,0,0,0.1),inset_0_1px_0_rgba(255,255,255,0.6)] backdrop-blur-md md:max-w-[575px] lg:max-w-[690px] dark:border-white/15 dark:bg-white/10">
-            <div className="overflow-hidden rounded-card">
-              <Image
-                alt="DashBeam app demo"
-                className="h-auto w-full object-contain"
-                height={800}
-                priority
-                src="/altsendme-demo.gif"
-                unoptimized
-                width={1200}
-              />
-            </div>
+              {t("hero.sendNow")}
+              <ArrowRight aria-hidden="true" />
+            </Button>
           </div>
         </div>
 
-        <div className="mt-12 w-full overflow-hidden rounded-card border border-black/15 bg-white/40 backdrop-blur-sm lg:mt-16 dark:border-white/15 dark:bg-black/40">
-          <div className="border-b border-black/15 p-6 md:p-8 dark:border-white/15">
-            <h2 className="mb-2 font-sans text-sm font-bold uppercase tracking-wide text-black md:text-base dark:text-white">
-              {HERO_FEATURES[0].title}
-            </h2>
-            <p className="font-sans text-sm leading-relaxed text-black md:text-base dark:text-zinc-200">
-              {HERO_FEATURES[0].description}
-            </p>
-          </div>
+        <div className="mx-auto w-full max-w-[620px] xl:max-w-none">
+          <HeroShot progress={progress} />
+        </div>
+      </div>
 
-          <div className="grid grid-cols-1 divide-y divide-black/15 md:grid-cols-3 md:divide-x md:divide-y-0 dark:divide-white/15">
-            {HERO_FEATURES.slice(1).map((feature) => (
-              <div className="p-6 md:p-8" key={feature.title}>
-                <h3 className="mb-2 font-sans text-sm font-bold uppercase tracking-wide text-black md:text-base dark:text-white">
-                  {feature.title}
-                </h3>
-                <p className="font-sans text-sm leading-relaxed text-black md:text-base dark:text-zinc-200">
-                  {feature.description}
-                </p>
-              </div>
-            ))}
+      {/* Runs edge to edge inside the sheet, like a ruled footer row. The
+          names scroll on a loop, fading out at both edges, and stop while the
+          pointer or keyboard focus is on them. */}
+      <div className="-mx-[clamp(20px,3.2vw,46px)] flex items-baseline gap-6 border-t border-border py-6 pl-[clamp(20px,3.2vw,46px)] md:gap-10">
+        <span className="cap shrink-0 text-muted-foreground/80">
+          {t("footer.asSeenIn")}
+        </span>
+        <div className="group min-w-0 flex-1 overflow-hidden [mask-image:linear-gradient(to_right,transparent,black_6%,black_92%,transparent)] motion-reduce:[mask-image:none]">
+          <div className="flex w-max animate-[marquee_45s_linear_infinite] group-focus-within:[animation-play-state:paused] group-hover:[animation-play-state:paused] motion-reduce:w-auto motion-reduce:animate-none">
+            <CoverageList />
+            <div className="contents motion-reduce:hidden">
+              <CoverageList hidden />
+            </div>
           </div>
         </div>
       </div>

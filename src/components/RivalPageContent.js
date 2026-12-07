@@ -1,8 +1,10 @@
 "use client";
 
 import { useFormatter, useTranslations } from "next-intl";
+import { ArrowRight, ArrowUpRight } from "lucide-react";
 import { Link } from "@/i18n/navigation";
 import PageHero from "@/components/PageHero";
+import { HeroShot } from "@/components/HeroSection";
 import { Section, SectionOpener } from "@/components/Section";
 import { Button } from "@/components/ui/button";
 import ComparisonMatrix, { status, text } from "@/components/ComparisonMatrix";
@@ -10,14 +12,15 @@ import {
   DeepDiveIndex,
   FaqList,
   PageShell,
+  WhenGrid,
   WhenList,
 } from "@/components/ComparePageContent";
 import { WEB_APP_URL } from "@/constants/downloads";
 
 /**
- * A row cell: icon + text when the data gives a status, else plain text.
- * ComparisonMatrix only draws the icon in compact mode, with the visible text
- * as `detail`; `label` is the short status word screen readers hear first.
+ * A row cell: a status marker, its word and the text when the data gives a
+ * status, else plain text. The visible text goes in `detail`; `label` is the
+ * short status word ("Yes", "Partial") printed beside the marker.
  */
 function cell(statusKey, value, statusWord) {
   return statusKey
@@ -26,14 +29,16 @@ function cell(statusKey, value, statusWord) {
 }
 
 /**
- * Template for every data-driven "DashBeam vs <rival>" page. The structure —
- * which rows, which icons, how many FAQs, what to cross-link — comes from the
- * entry in src/content/rivals.js; the words from `rivals.<slug>` and
+ * Template for every data-driven "DashBeam vs <rival>" page. The structure
+ * (which rows, which markers, how many FAQs, what to cross-link) comes from
+ * the entry in src/content/rivals.js; the words from `rivals.<slug>` and
  * `rivals.shared`.
  *
  * Order follows the question a visitor arrives with: what's the difference
- * (table), which should I use (two honest lists — the rival's column first),
- * then try it, then the leftover questions.
+ * (table), which should I use (two honest lists, the rival's column first),
+ * then try it, then the leftover questions. The "try it" sheet is set like the
+ * landing page's closing sheet, but keeps its own rival-page copy, so the page
+ * doesn't also end on <FinalCta /> and the footer keeps its headline.
  */
 export default function RivalPageContent({ slug, rows, faqs, related, checked }) {
   const t = useTranslations(`rivals.${slug}`);
@@ -41,7 +46,7 @@ export default function RivalPageContent({ slug, rows, faqs, related, checked })
   const shared = useTranslations("rivals.shared");
   const hub = useTranslations("comparePage.hub");
   const format = useFormatter();
-  // "yes" | "no" | "partial" — the same words the hub table uses.
+  // "yes" | "no" | "partial": the same words the hub table uses.
   const statusWord = (key) => hub(key);
 
   const columns = [shared("us.name"), t("name")];
@@ -74,23 +79,20 @@ export default function RivalPageContent({ slug, rows, faqs, related, checked })
         eyebrow={shared("eyebrow", { name: t("name") })}
         lead={t("lead")}
         title={t("title")}
-        tone="inverse"
       />
 
       <Section>
-        <SectionOpener
-          eyebrow={shared("eyebrowTable")}
-          title={t("tableTitle")}
-        />
+        <SectionOpener title={t("tableTitle")} />
         <ComparisonMatrix columns={columns} rows={tableRows} />
-        <p className="mt-4 font-sans text-xs leading-relaxed text-muted-foreground md:text-sm">
-          {shared("checkedNote", { date: checkedDate, name: t("name") })}
+        <p className="mt-4 flex max-w-[80ch] gap-2.5 font-sans text-[13px] leading-relaxed text-muted-foreground md:text-sm">
+          <span aria-hidden="true" className="marker mt-[0.5em]" />
+          <span>{shared("checkedNote", { date: checkedDate, name: t("name") })}</span>
         </p>
       </Section>
 
       <Section>
-        <SectionOpener eyebrow={shared("eyebrowWhen")} title={t("whenTitle")} />
-        <div className="grid gap-4 md:grid-cols-2">
+        <SectionOpener title={t("whenTitle")} />
+        <WhenGrid>
           <WhenList
             items={[t("whenThem1"), t("whenThem2"), t("whenThem3")]}
             title={shared("whenThemTitle", { name: t("name") })}
@@ -100,47 +102,50 @@ export default function RivalPageContent({ slug, rows, faqs, related, checked })
             items={[t("whenUs1"), t("whenUs2"), t("whenUs3")]}
             title={shared("whenUsTitle")}
           />
+        </WhenGrid>
+      </Section>
+
+      <Section>
+        <div className="grid items-center gap-10 py-2 md:py-6 lg:grid-cols-2">
+          <div>
+            <h2 className="max-w-[16ch] text-balance font-heading text-[36px] font-medium leading-[1.04] tracking-[-0.04em] md:text-[52px] lg:text-[60px]">
+              {shared("ctaTitle")}
+            </h2>
+            <p className="mt-5 max-w-[44ch] font-sans text-[17px] leading-normal text-muted-foreground md:text-lg">
+              {shared("ctaDeck")}
+            </p>
+            <div className="mt-8 flex flex-wrap gap-2.5">
+              <Button
+                render={
+                  <a href={WEB_APP_URL} rel="noopener noreferrer" target="_blank" />
+                }
+                size="cta-lg"
+              >
+                {shared("ctaWeb")}
+                <ArrowUpRight aria-hidden="true" />
+              </Button>
+              <Button
+                render={<Link href="/downloads" />}
+                size="cta-lg"
+                variant="outline"
+              >
+                {shared("ctaDownload")}
+                <ArrowRight aria-hidden="true" />
+              </Button>
+            </div>
+          </div>
+          <HeroShot finished />
         </div>
       </Section>
 
       <Section>
-        <SectionOpener
-          deck={shared("ctaDeck")}
-          eyebrow={shared("ctaEyebrow")}
-          title={shared("ctaTitle")}
-        />
-        <div className="flex flex-col gap-3 sm:flex-row">
-          <Button
-            className="h-12 border-transparent bg-brand-brown px-5 font-sans font-semibold text-primary-foreground shadow-card hover:opacity-90 sm:h-11 dark:text-neutral-900"
-            render={
-              <a href={WEB_APP_URL} rel="noopener noreferrer" target="_blank" />
-            }
-            size="xl"
-          >
-            {shared("ctaWeb")}
-          </Button>
-          <Button
-            className="h-12 px-5 font-sans font-semibold sm:h-11"
-            render={<Link href="/downloads" />}
-            size="xl"
-            variant="outline"
-          >
-            {shared("ctaDownload")}
-          </Button>
-        </div>
-      </Section>
-
-      <Section>
-        <SectionOpener eyebrow={shared("eyebrowFaq")} title={t("faqTitle")} />
+        <SectionOpener title={t("faqTitle")} />
         <FaqList items={faqs} />
       </Section>
 
       {relatedItems.length > 0 ? (
         <Section>
-          <SectionOpener
-            eyebrow={shared("relatedEyebrow")}
-            title={shared("relatedTitle")}
-          />
+          <SectionOpener title={shared("relatedTitle")} />
           <DeepDiveIndex items={relatedItems} />
         </Section>
       ) : null}

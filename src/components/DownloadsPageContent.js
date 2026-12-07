@@ -1,13 +1,25 @@
 "use client";
 
-import { Copy, Check } from "@phosphor-icons/react";
-import { useEffect, useState } from "react";
+import Image from "next/image";
+import { useState, useSyncExternalStore } from "react";
 import { useTranslations } from "next-intl";
-import { ChevronsUpDown } from "lucide-react";
-import DonateCard from "@/components/DonateCard";
-import ProSurveyCallout from "@/components/ProSurveyCallout";
-import { PAGE_OPENER_MIN_H } from "@/components/Section";
 import {
+  ArrowDown,
+  ArrowDownToLine,
+  ArrowUpRight,
+  Check,
+  ChevronsUpDown,
+  Copy,
+} from "lucide-react";
+import DonateCard from "@/components/DonateCard";
+import PageHero from "@/components/PageHero";
+import ProSurveyCallout from "@/components/ProSurveyCallout";
+import { Section } from "@/components/Section";
+import { CropMarks } from "@/components/AnySizeSection";
+import { MiniDesktop, MiniPhone } from "@/components/mocks/AppMocks";
+import {
+  ANDROID_VERSION,
+  DESKTOP_VERSION,
   desktopPlatformGroups,
   detectPlatform,
   getAlternateDownloadsForOs,
@@ -25,72 +37,132 @@ import {
   MenuTrigger,
 } from "@/components/ui/menu";
 
-function DownloadIcon({ className = "", fill = "currentColor" }) {
+/** Monochrome platform glyphs shown beside each row's name. */
+const PLATFORM_ICONS = {
+  mac: "/applelogo.svg",
+  windows: "/windows.svg",
+  linux: "/linuxlogo.svg",
+  android: "/androidlogo.svg",
+};
+
+// The platform never changes during a visit, so there is nothing to subscribe
+// to. Same pattern as DownloadButtons: the server (and the first client
+// render) assume a Mac so hydration matches, then the real OS takes over.
+const noSubscription = () => () => {};
+const detectedPlatformKey = () => {
+  const { os, arch } = detectPlatform();
+  return `${os}:${arch}`;
+};
+const serverPlatformKey = () => "mac:x64";
+
+function useDetectedPlatform() {
+  const key = useSyncExternalStore(
+    noSubscription,
+    detectedPlatformKey,
+    serverPlatformKey,
+  );
+  const [os, arch] = key.split(":");
+  return { os, arch };
+}
+
+/** Name cell on the left of a row, with the platform's glyph when it has one. */
+function RowLabel({ children, icon }) {
   return (
-    <svg
-      viewBox="0 0 23 23"
-      fill="none"
-      xmlns="http://www.w3.org/2000/svg"
-      className={className}
-      aria-hidden="true"
-    >
-      <path
-        d="M11.8523 5.36364V14.2955L15.2557 10.8807L16.2898 11.9034L11.1136 17.0682L5.94886 11.9034L6.96023 10.8807L10.375 14.2955V5.36364H11.8523ZM11.1136 22.1136C9.9053 22.1136 8.75379 21.9299 7.65909 21.5625C6.56818 21.1951 5.56629 20.6761 4.65341 20.0057C3.74432 19.339 2.95455 18.5492 2.28409 17.6364C1.61742 16.7273 1.10038 15.7273 0.732955 14.6364C0.36553 13.5417 0.181818 12.3902 0.181818 11.1818C0.181818 9.97348 0.36553 8.82386 0.732955 7.73295C1.10038 6.63826 1.61742 5.63636 2.28409 4.72727C2.95455 3.81439 3.74432 3.02462 4.65341 2.35795C5.56629 1.6875 6.56818 1.16856 7.65909 0.801136C8.75379 0.433712 9.9053 0.25 11.1136 0.25C12.322 0.25 13.4716 0.433712 14.5625 0.801136C15.6572 1.16856 16.6591 1.6875 17.5682 2.35795C18.4811 3.02462 19.2708 3.81439 19.9375 4.72727C20.608 5.63636 21.1269 6.63826 21.4943 7.73295C21.8617 8.82386 22.0455 9.97348 22.0455 11.1818C22.0455 12.3902 21.8617 13.5417 21.4943 14.6364C21.1269 15.7273 20.608 16.7273 19.9375 17.6364C19.2708 18.5492 18.4811 19.339 17.5682 20.0057C16.6591 20.6761 15.6572 21.1951 14.5625 21.5625C13.4716 21.9299 12.322 22.1136 11.1136 22.1136ZM11.1136 20.6932C12.1667 20.6932 13.1667 20.5322 14.1136 20.2102C15.0644 19.892 15.9356 19.4413 16.7273 18.858C17.5227 18.2784 18.2121 17.5928 18.7955 16.8011C19.3788 16.0057 19.8295 15.1326 20.1477 14.1818C20.4659 13.2311 20.625 12.2311 20.625 11.1818C20.625 10.1288 20.4659 9.12689 20.1477 8.17614C19.8295 7.22538 19.3788 6.35417 18.7955 5.5625C18.2121 4.77083 17.5227 4.08333 16.7273 3.5C15.9356 2.91667 15.0644 2.46591 14.1136 2.14773C13.1667 1.82955 12.1667 1.67045 11.1136 1.67045C10.0606 1.67045 9.05871 1.82955 8.10795 2.14773C7.1572 2.46591 6.28409 2.91667 5.48864 3.5C4.69697 4.08333 4.00947 4.77083 3.42614 5.5625C2.84659 6.35417 2.39583 7.22538 2.07386 8.17614C1.75568 9.12689 1.59659 10.1288 1.59659 11.1818C1.59659 12.2311 1.75568 13.2311 2.07386 14.1818C2.39583 15.1326 2.84659 16.0057 3.42614 16.8011C4.00947 17.5928 4.69697 18.2784 5.48864 18.858C6.28409 19.4413 7.1572 19.892 8.10795 20.2102C9.05871 20.5322 10.0606 20.6932 11.1136 20.6932Z"
-        fill={fill}
-      />
-    </svg>
+    <div className="flex items-center gap-2.5 px-5 pt-5 sm:border-e sm:border-border sm:py-5">
+      {icon ? (
+        <Image
+          alt=""
+          className="size-4 shrink-0 dark:invert"
+          height={16}
+          src={icon}
+          width={16}
+        />
+      ) : null}
+      <h3 className="font-sans text-base font-medium tracking-[-0.01em] text-foreground">
+        {children}
+      </h3>
+    </div>
   );
 }
 
-const ROW = "grid grid-cols-2 gap-4 border-t border-border py-6 md:py-8";
-const ROW_LABEL = "font-sans text-base font-medium text-foreground md:text-lg";
+const ROW =
+  "grid border-t border-border sm:grid-cols-[11rem_1fr]";
+const ROW_BODY = "min-w-0 px-5 pb-5 pt-3 sm:py-5";
+
+/** A framed table: a muted header strip (title, version) over ruled rows. */
+function PlatformTable({ children, className = "", id, title, version }) {
+  return (
+    <div className={`scroll-mt-28 border border-border ${className}`} id={id}>
+      <div className="flex items-center justify-between gap-4 bg-muted px-5 py-3.5">
+        <h2 className="flex items-center gap-2.5 font-sans text-lg font-medium tracking-[-0.02em] md:text-xl">
+          <span aria-hidden="true" className="marker" />
+          {title}
+        </h2>
+        {version ? (
+          <span className="font-mono text-xs text-muted-foreground">
+            {version}
+          </span>
+        ) : null}
+      </div>
+      {children}
+    </div>
+  );
+}
 
 function PlatformDownloadRow({ platformKey, links, store, t }) {
   return (
     // `id` gives each platform a stable anchor, e.g. /<locale>/downloads#linux
     // (the landing hero's Linux button links there).
-    <div id={platformKey} className={`${ROW} scroll-mt-24 md:min-h-[120px]`}>
-      <div className={ROW_LABEL}>{t(`platforms.${platformKey}`)}</div>
-      <div className="flex flex-col gap-3">
+    <div className={`${ROW} scroll-mt-28`} id={platformKey}>
+      <RowLabel icon={PLATFORM_ICONS[platformKey]}>
+        {t(`platforms.${platformKey}`)}
+      </RowLabel>
+      <div className={ROW_BODY}>
         {store && (
           <a
+            className="mb-5 inline-flex w-fit transition-opacity hover:opacity-85 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
             href={store.href}
-            target="_blank"
             rel="noopener noreferrer"
-            className="mb-1 inline-flex w-fit rounded-[10px] transition-opacity hover:opacity-85 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+            target="_blank"
           >
             {/* Official badge artwork, so it keeps its own colours in both
                 themes. 591×177 source, shown at ~48px tall. */}
             <img
-              src={store.badge}
               alt="Get it on Google Play"
-              width={160}
-              height={48}
               className="h-12 w-auto"
               decoding="async"
+              height={48}
               loading="lazy"
+              src={store.badge}
+              width={160}
             />
           </a>
         )}
-        {links.map((link) => (
-          <a
-            key={link.key}
-            href={getDownloadHref(link)}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="group flex items-start justify-between gap-3 font-sans text-sm text-muted-foreground transition-colors hover:text-brand-brown md:text-base"
-          >
-            <span className="flex items-start gap-3">
-              <DownloadIcon className="mt-0.5 h-5 w-5 shrink-0 text-foreground transition-colors group-hover:text-brand-brown" />
-              <span>{t(`links.${link.key}`)}</span>
-            </span>
-            {link.size && (
-              <span className="shrink-0 text-muted-foreground group-hover:text-brand-brown">
-                {link.size}
-              </span>
-            )}
-          </a>
-        ))}
+        <ul className="-my-2.5">
+          {links.map((link) => (
+            <li className="border-t border-border first:border-t-0" key={link.key}>
+              <a
+                className="group flex items-center justify-between gap-3 py-2.5 font-sans text-[15px] text-foreground transition-colors hover:text-copper focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
+                href={getDownloadHref(link)}
+                rel="noopener noreferrer"
+                target="_blank"
+              >
+                <span className="flex min-w-0 items-center gap-2.5">
+                  <ArrowDownToLine
+                    aria-hidden="true"
+                    className="size-4 shrink-0 text-muted-foreground transition-colors group-hover:text-copper"
+                  />
+                  <span>{t(`links.${link.key}`)}</span>
+                </span>
+                {link.size && (
+                  <span className="shrink-0 font-mono text-xs text-muted-foreground">
+                    {link.size}
+                  </span>
+                )}
+              </a>
+            </li>
+          ))}
+        </ul>
       </div>
     </div>
   );
@@ -111,15 +183,15 @@ function CopyCommandButton({ copyText, copyLabel, copiedLabel }) {
 
   return (
     <button
-      type="button"
-      onClick={handleCopy}
       aria-label={copied ? copiedLabel : copyLabel}
-      className="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-lg border border-border text-foreground transition-colors hover:bg-muted hover:text-brand-brown focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+      className="grid w-11 shrink-0 place-items-center border-s border-border text-foreground transition-colors hover:bg-card focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-ring"
+      onClick={handleCopy}
+      type="button"
     >
       {copied ? (
-        <Check size={18} weight="bold" aria-hidden="true" />
+        <Check aria-hidden="true" className="size-4 text-copper" />
       ) : (
-        <Copy size={18} aria-hidden="true" />
+        <Copy aria-hidden="true" className="size-4" />
       )}
     </button>
   );
@@ -127,35 +199,35 @@ function CopyCommandButton({ copyText, copyLabel, copiedLabel }) {
 
 function CliCommandLine({ command, copyText, copyLabel, copiedLabel }) {
   return (
-    <div className="flex items-start justify-between gap-4">
-      <code className="block min-w-0 flex-1 break-all font-mono text-xs text-foreground md:text-sm">
+    <div className="flex items-stretch border border-border bg-muted">
+      <code className="block min-w-0 flex-1 break-all px-3.5 py-3 font-mono text-[13px] leading-relaxed text-foreground">
         {command}
       </code>
       <CopyCommandButton
-        copyText={copyText}
-        copyLabel={copyLabel}
         copiedLabel={copiedLabel}
+        copyLabel={copyLabel}
+        copyText={copyText}
       />
     </div>
   );
 }
 
-function CliDownloadRow({ label, intro, commands, copyLabel, copiedLabel }) {
+function CliDownloadRow({ label, intro, commands, copyLabel, copiedLabel, icon }) {
   return (
-    <div className={`${ROW} md:min-h-[120px]`}>
-      <div className={ROW_LABEL}>{label}</div>
-      <div>
-        <p className="mb-3 font-sans text-sm text-muted-foreground md:text-base">
+    <div className={ROW}>
+      <RowLabel icon={icon}>{label}</RowLabel>
+      <div className={ROW_BODY}>
+        <p className="mb-3 font-sans text-[15px] text-muted-foreground">
           {intro}
         </p>
-        <div className="flex flex-col gap-3">
+        <div className="flex flex-col gap-2">
           {commands.map((item) => (
             <CliCommandLine
-              key={item.copyText}
               command={item.command}
-              copyText={item.copyText}
-              copyLabel={copyLabel}
               copiedLabel={copiedLabel}
+              copyLabel={copyLabel}
+              copyText={item.copyText}
+              key={item.copyText}
             />
           ))}
         </div>
@@ -167,8 +239,8 @@ function CliDownloadRow({ label, intro, commands, copyLabel, copiedLabel }) {
 function CliNotesRow({ copyNote, runNote }) {
   return (
     <div className={ROW}>
-      <div aria-hidden="true" />
-      <div className="flex flex-col gap-2 font-sans text-sm text-muted-foreground md:text-base">
+      <div aria-hidden="true" className="hidden sm:block sm:border-e sm:border-border" />
+      <div className="flex flex-col gap-1.5 px-5 py-5 font-sans text-[15px] text-muted-foreground">
         <p>{copyNote}</p>
         <p>{runNote}</p>
       </div>
@@ -176,232 +248,244 @@ function CliNotesRow({ copyNote, runNote }) {
   );
 }
 
+/** Desktop window and phone, cut off at the bottom of a muted frame. */
+function HeroArt() {
+  return (
+    <div className="relative h-[300px] w-full overflow-hidden border border-border bg-muted">
+      <CropMarks />
+      <div className="absolute bottom-0 left-[9%] w-[64%]">
+        <MiniDesktop />
+      </div>
+      <div className="absolute bottom-0 right-[4%] flex w-[38%] justify-end">
+        <MiniPhone />
+      </div>
+    </div>
+  );
+}
+
+/** The detected OS's installer as one solid button, its other builds behind the chevron. */
+function PrimaryDownloadSplit({ t, tHero }) {
+  const { os, arch } = useDetectedPlatform();
+  const primary = getPrimaryDownload(os, arch);
+  const alternateDownloads = getAlternateDownloadsForOs(os, arch);
+  const primaryUrl = getPrimaryDownloadUrl(os, arch);
+
+  return (
+    <div className="flex w-full bg-primary sm:w-auto">
+      <Button
+        className="h-13 flex-1 border-transparent bg-transparent px-5 text-base text-primary-foreground hover:bg-primary-foreground/10 sm:h-13 sm:flex-initial sm:text-base"
+        render={<a href={primaryUrl} rel="noopener noreferrer" target="_blank" />}
+        variant="ghost"
+      >
+        {/* Black glyph: white on the ink button in light mode, left black on
+            the light button in dark mode. */}
+        <Image
+          alt=""
+          className="size-4 shrink-0 brightness-0 invert dark:invert-0"
+          height={16}
+          src={primary.icon}
+          width={16}
+        />
+        <span className="flex flex-col items-start leading-tight">
+          <span>{tHero(primary.heroTranslationKey.replace(/^hero\./, ""))}</span>
+          {(primary.size ?? primary.formats) ? (
+            <span className="font-mono text-[11px] font-normal opacity-60">
+              {primary.size ?? primary.formats}
+            </span>
+          ) : null}
+        </span>
+      </Button>
+
+      {alternateDownloads.length > 0 && (
+        <Menu>
+          <MenuTrigger
+            render={
+              <Button
+                aria-label={t("moreFormats")}
+                className="h-13 shrink-0 border-transparent border-s-primary-foreground/20 bg-transparent px-3.5 text-primary-foreground hover:bg-primary-foreground/10 sm:h-13"
+                variant="ghost"
+              />
+            }
+          >
+            <ChevronsUpDown aria-hidden="true" className="size-4 opacity-70" />
+          </MenuTrigger>
+          <MenuPopup align="end" className="min-w-[280px]">
+            {alternateDownloads.map((link) => (
+              <MenuLinkItem
+                className="justify-between py-2.5"
+                href={link.href}
+                key={link.key}
+                rel="noopener noreferrer"
+                target="_blank"
+              >
+                <span className="truncate font-sans">
+                  {t(`links.${link.key}`)}
+                </span>
+                {link.size && (
+                  <span className="ms-2 shrink-0 font-mono text-xs text-muted-foreground">
+                    {link.size}
+                  </span>
+                )}
+              </MenuLinkItem>
+            ))}
+          </MenuPopup>
+        </Menu>
+      )}
+    </div>
+  );
+}
+
 export default function DownloadsPageContent() {
   const t = useTranslations("downloadsPage");
   const tHero = useTranslations("hero");
-  const [platform, setPlatform] = useState({ os: "mac", arch: "x64" });
-
-  useEffect(() => {
-    setPlatform(detectPlatform());
-  }, []);
-
-  const primary = getPrimaryDownload(platform.os, platform.arch);
-  const alternateDownloads = getAlternateDownloadsForOs(platform.os, platform.arch);
-  const primaryUrl = getPrimaryDownloadUrl(platform.os, platform.arch);
 
   const scrollToPlatforms = () => {
-    document.getElementById("other-platforms")?.scrollIntoView({ behavior: "smooth" });
+    document
+      .getElementById("other-platforms")
+      ?.scrollIntoView({ behavior: "smooth" });
   };
+
+  // "100K+ Downloads | Available in 24 Languages | Free": every locale uses
+  // the same separator, so each fact gets a marker instead of a pipe.
+  const stats = t("statsLine")
+    .split("|")
+    .map((part) => part.trim())
+    .filter(Boolean);
+
+  const copyLabel = t("cli.copyCommand");
+  const copiedLabel = t("cli.copied");
 
   return (
     <div className="w-full font-sans">
-      {/* Not a PageHero: this band carries the download CTAs and a photograph,
-          so it follows the landing hero's pattern instead — same scrim, same
-          grain, so the copy holds contrast once the photo darkens in dark. */}
-      <section
-        className={`relative flex w-full items-center overflow-hidden px-5 py-14 md:px-10 md:py-16 lg:px-[60px] lg:py-20 ${PAGE_OPENER_MIN_H}`}
-      >
-        <div className="pointer-events-none absolute inset-0" aria-hidden="true">
-          <div className="absolute inset-0 bg-[url('/communityBg.webp')] bg-cover bg-center bg-no-repeat" />
-          <div className="absolute inset-0 hero-grain mix-blend-overlay opacity-[0.18]" />
-          <div className="absolute inset-0 bg-scrim" />
-        </div>
-
-        <div className="relative z-10 mx-auto w-full max-w-[1200px]">
-          <h1 className="mb-4 font-heading text-[40px] font-medium leading-[1.05] tracking-[-0.015em] text-brand-brown md:text-[56px] lg:text-[64px]">
-            <span className="block">{t("titleLine1")}</span>
-            <span className="block">{t("titleLine2")}</span>
-          </h1>
-
-          <p className="mb-8 font-sans text-sm font-medium text-brand-brown md:text-base">
-            {t("statsLine")}
-          </p>
-
-          <div className="flex w-full flex-col gap-3 sm:w-auto sm:flex-row sm:items-center">
-            {/* Same split button as the landing hero: the halves stay
-                transparent so the shared brand-brown shell reads as one
-                control, and each half tints itself on hover. */}
-            <div className="flex w-full rounded-lg bg-brand-brown shadow-card sm:w-auto">
-              <Button
-                className="h-12 flex-1 rounded-e-none border-transparent bg-transparent px-5 font-sans font-semibold text-primary-foreground shadow-none hover:bg-white/10 sm:h-11 sm:flex-initial dark:text-neutral-900 dark:hover:bg-black/10"
-                render={
-                  <a
-                    href={primaryUrl}
-                    rel="noopener noreferrer"
-                    target="_blank"
-                  />
-                }
-                size="xl"
-                variant="ghost"
-              >
-                <span>
-                  {tHero(primary.heroTranslationKey.replace(/^hero\./, ""))}
-                </span>
-                <DownloadIcon className="size-5 shrink-0" />
-              </Button>
-
-              {alternateDownloads.length > 0 && (
-                <Menu>
-                  <MenuTrigger
-                    render={
-                      <Button
-                        aria-label={t("moreFormats")}
-                        className="h-12 shrink-0 rounded-s-none border-transparent border-s-white/25 bg-transparent px-3 text-primary-foreground shadow-none hover:bg-white/10 sm:h-11 dark:border-s-black/15 dark:text-neutral-900 dark:hover:bg-black/10"
-                        size="xl"
-                        variant="ghost"
-                      />
-                    }
-                  >
-                    <ChevronsUpDown
-                      aria-hidden="true"
-                      className="size-4 opacity-70"
-                    />
-                  </MenuTrigger>
-                  <MenuPopup align="end" className="min-w-[280px]">
-                    {alternateDownloads.map((link) => (
-                      <MenuLinkItem
-                        className="justify-between py-2.5"
-                        href={link.href}
-                        key={link.key}
-                        rel="noopener noreferrer"
-                        target="_blank"
-                      >
-                        <span className="truncate font-sans">
-                          {t(`links.${link.key}`)}
-                        </span>
-                        {link.size && (
-                          <span className="ms-2 shrink-0 font-sans text-sm text-muted-foreground">
-                            {link.size}
-                          </span>
-                        )}
-                      </MenuLinkItem>
-                    ))}
-                  </MenuPopup>
-                </Menu>
-              )}
-            </div>
-
+      <PageHero
+        actions={
+          <>
+            <PrimaryDownloadSplit t={t} tHero={tHero} />
             <Button
-              className="h-12 w-full shrink-0 border-transparent bg-brand-brown px-5 font-sans font-semibold text-primary-foreground shadow-card hover:opacity-90 sm:h-11 sm:w-auto dark:text-neutral-900"
               render={
                 <a href={WEB_APP_URL} rel="noopener noreferrer" target="_blank" />
               }
-              size="xl"
-            >
-              {t("tryOnWeb")}
-            </Button>
-
-            {/* Tertiary, and last: this only scrolls further down the page, so
-                it takes the outline shell rather than a third solid brown
-                button. It still needs a defined surface of its own to hold
-                against the photograph. */}
-            <Button
-              className="h-12 w-full shrink-0 px-5 font-sans font-semibold sm:h-11 sm:w-auto"
-              onClick={scrollToPlatforms}
-              size="xl"
+              size="cta-lg"
               variant="outline"
             >
-              <span>{t("otherPlatforms")}</span>
-              <DownloadIcon className="size-5 shrink-0" />
+              {t("tryOnWeb")}
+              <ArrowUpRight aria-hidden="true" />
             </Button>
-          </div>
-
-          <ProSurveyCallout className="mt-8 max-w-[760px]" />
-        </div>
-      </section>
-
-      <section
-        id="other-platforms"
-        className="scroll-mt-24 px-5 py-16 md:px-10 md:py-20 lg:px-[60px] lg:py-24"
+            {/* Tertiary: it only scrolls further down this page. */}
+            <Button
+              className="hover:bg-muted"
+              onClick={scrollToPlatforms}
+              size="cta-lg"
+              variant="ghost"
+            >
+              {t("otherPlatforms")}
+              <ArrowDown aria-hidden="true" />
+            </Button>
+          </>
+        }
+        art={<HeroArt />}
+        artClassName="hidden lg:flex"
+        meta={
+          <span className="flex flex-wrap gap-x-5 gap-y-1.5">
+            {stats.map((stat) => (
+              <span className="inline-flex items-center gap-2" key={stat}>
+                <span aria-hidden="true" className="marker" />
+                {stat}
+              </span>
+            ))}
+          </span>
+        }
+        title={`${t("titleLine1")} ${t("titleLine2")}`}
       >
-        <div className="mx-auto w-full max-w-[1200px]">
-          <div className="grid gap-12 md:grid-cols-[6fr_4fr] md:gap-16">
-            <div id="download-desktop">
-              <h2 className="mb-6 font-heading text-2xl font-medium tracking-[-0.015em] text-foreground md:text-[28px]">
-                {t("desktop")}
-              </h2>
-              <div className="border-t border-border">
-                {desktopPlatformGroups.map((group) => (
-                  <PlatformDownloadRow
-                    key={group.key}
-                    platformKey={group.key}
-                    links={group.links}
-                    t={t}
-                  />
-                ))}
-                <CliDownloadRow
-                  label={t("scoopLabel")}
-                  intro={t("scoopIntro")}
-                  commands={[
-                    {
-                      command: "scoop bucket add extras",
-                      copyText: "scoop bucket add extras",
-                    },
-                    {
-                      command: "scoop install extras/altsendme",
-                      copyText: "scoop install extras/altsendme",
-                    },
-                  ]}
-                  copyLabel={t("cli.copyCommand")}
-                  copiedLabel={t("cli.copied")}
-                />
-              </div>
-            </div>
+        <ProSurveyCallout className="mt-8 w-full max-w-[680px]" />
+      </PageHero>
 
-            <div id="download-android">
-              <h2 className="mb-6 font-heading text-2xl font-medium tracking-[-0.015em] text-foreground md:text-[28px]">
-                {t("mobile")}
-              </h2>
-              <div className="border-t border-border">
-                {mobilePlatformGroups.map((group) => (
-                  <PlatformDownloadRow
-                    key={group.key}
-                    platformKey={group.key}
-                    links={group.links}
-                    store={group.store}
-                    t={t}
-                  />
-                ))}
-              </div>
-            </div>
+      <Section id="other-platforms">
+        <div className="grid gap-6 lg:grid-cols-[3fr_2fr]">
+          <PlatformTable
+            id="download-desktop"
+            title={t("desktop")}
+            version={`v${DESKTOP_VERSION}`}
+          >
+            {desktopPlatformGroups.map((group) => (
+              <PlatformDownloadRow
+                key={group.key}
+                links={group.links}
+                platformKey={group.key}
+                t={t}
+              />
+            ))}
+            <CliDownloadRow
+              commands={[
+                {
+                  command: "scoop bucket add extras",
+                  copyText: "scoop bucket add extras",
+                },
+                {
+                  command: "scoop install extras/altsendme",
+                  copyText: "scoop install extras/altsendme",
+                },
+              ]}
+              copiedLabel={copiedLabel}
+              copyLabel={copyLabel}
+              icon={PLATFORM_ICONS.windows}
+              intro={t("scoopIntro")}
+              label={t("scoopLabel")}
+            />
+          </PlatformTable>
 
-            <div id="download-cli" className="md:col-span-2">
-              <h2 className="mb-6 font-heading text-2xl font-medium tracking-[-0.015em] text-foreground md:text-[28px]">
-                {t("cli.title")}
-              </h2>
-              <div className="border-t border-border">
-                <CliDownloadRow
-                  label={t("cli.platforms.bash")}
-                  intro={t("cli.bashIntro")}
-                  commands={[
-                    {
-                      command: "$ curl -fsSL https://iroh.computer/sendme.sh | sh",
-                      copyText: "curl -fsSL https://iroh.computer/sendme.sh | sh",
-                    },
-                  ]}
-                  copyLabel={t("cli.copyCommand")}
-                  copiedLabel={t("cli.copied")}
-                />
-                <CliDownloadRow
-                  label={t("cli.platforms.powershell")}
-                  intro={t("cli.powershellIntro")}
-                  commands={[
-                    {
-                      command: "$ iwr https://www.iroh.computer/sendme.ps1 -useb | iex",
-                      copyText: "iwr https://www.iroh.computer/sendme.ps1 -useb | iex",
-                    },
-                  ]}
-                  copyLabel={t("cli.copyCommand")}
-                  copiedLabel={t("cli.copied")}
-                />
-                <CliNotesRow copyNote={t("cli.copyNote")} runNote={t("cli.runNote")} />
-              </div>
-            </div>
+          <PlatformTable
+            className="self-start"
+            id="download-android"
+            title={t("mobile")}
+            version={ANDROID_VERSION}
+          >
+            {mobilePlatformGroups.map((group) => (
+              <PlatformDownloadRow
+                key={group.key}
+                links={group.links}
+                platformKey={group.key}
+                store={group.store}
+                t={t}
+              />
+            ))}
+          </PlatformTable>
 
-            <DonateCard />
-          </div>
+          <PlatformTable
+            className="lg:col-span-2"
+            id="download-cli"
+            title={t("cli.title")}
+          >
+            <CliDownloadRow
+              commands={[
+                {
+                  command: "$ curl -fsSL https://iroh.computer/sendme.sh | sh",
+                  copyText: "curl -fsSL https://iroh.computer/sendme.sh | sh",
+                },
+              ]}
+              copiedLabel={copiedLabel}
+              copyLabel={copyLabel}
+              intro={t("cli.bashIntro")}
+              label={t("cli.platforms.bash")}
+            />
+            <CliDownloadRow
+              commands={[
+                {
+                  command: "$ iwr https://www.iroh.computer/sendme.ps1 -useb | iex",
+                  copyText: "iwr https://www.iroh.computer/sendme.ps1 -useb | iex",
+                },
+              ]}
+              copiedLabel={copiedLabel}
+              copyLabel={copyLabel}
+              intro={t("cli.powershellIntro")}
+              label={t("cli.platforms.powershell")}
+            />
+            <CliNotesRow copyNote={t("cli.copyNote")} runNote={t("cli.runNote")} />
+          </PlatformTable>
         </div>
-      </section>
+      </Section>
+
+      <DonateCard />
     </div>
   );
 }

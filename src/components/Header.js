@@ -1,10 +1,10 @@
 "use client";
 
+import Image from "next/image";
 import { useLocale, useTranslations } from "next-intl";
 import { useTheme } from "next-themes";
-import { Heart, List } from "@phosphor-icons/react";
+import { Heart, Menu as MenuIcon } from "lucide-react";
 import GithubIcon from "@/components/GithubIcon";
-import AnnouncementBanner from "@/components/AnnouncementBanner";
 import { Link, usePathname, useRouter } from "@/i18n/navigation";
 import LanguageSwitcher from "@/components/LanguageSwitcher";
 import ThemeToggle, { THEME_OPTIONS } from "@/components/ThemeToggle";
@@ -24,6 +24,7 @@ import { LANGUAGES } from "@/constants/languages";
 import { pathForLocale } from "@/content/rivals";
 import { DONATE_OPTIONS } from "@/components/donateOptions";
 import { GITHUB_REPO_URL, GITHUB_STAR_COUNT } from "@/lib/seo";
+import { cn } from "@/lib/utils";
 
 const NAV_LINKS = [
   { key: "footer.howItWorks", href: "/under-the-hood" },
@@ -44,26 +45,35 @@ export default function Header() {
       {/* z-50 matches the portal layer used by select/menu/tooltip popups.
           Anything higher paints the header over its own dropdowns, since
           those portal into the end of <body> and only win the tie on DOM
-          order. It still clears every in-page layer (max z-40). */}
-      <header className="sticky top-0 z-50 w-full border-b border-border bg-background/85 px-3 py-3 backdrop-blur-md sm:px-5 md:px-10 lg:px-[60px]">
-        <div className="mx-auto flex max-w-[1200px] items-center justify-between gap-1.5">
-          <div className="flex min-w-0 items-center gap-2 lg:gap-6">
+          order. It still clears every in-page layer (max z-40). Framed like
+          the sheets below it, and pinned 12px from the top. */}
+      <header className="sheet sticky top-3 z-50 mt-3 flex h-16 items-center py-0 md:h-[72px]">
+        <div className="flex w-full items-center justify-between gap-2">
+          <div className="flex min-w-0 items-center gap-2 xl:gap-6">
             <Link
-              className="min-w-0 shrink transition-opacity hover:opacity-70"
+              className="inline-flex min-w-0 shrink items-center gap-2.5 transition-opacity hover:opacity-70"
               href="/"
             >
-              {/* Steps down below 360px so the brand name never truncates —
-                  the star pill holds its width, and the CTA drops out below sm. */}
-              <span className="block truncate font-sans text-lg font-extrabold tracking-tighter text-primary min-[360px]:text-xl sm:text-2xl lg:text-[28px]">
+              <Image
+                alt=""
+                className="size-6 shrink-0 md:size-[26px]"
+                height={26}
+                priority
+                src="/Altsendmelogo.png"
+                width={26}
+              />
+              <span className="block truncate font-sans text-lg font-semibold tracking-[-0.03em] md:text-[19px]">
                 {t("common.logo")}
               </span>
             </Link>
 
-            {/* Below lg these live in the overflow menu instead. */}
-            <nav className="hidden items-center gap-1 lg:flex">
+            {/* Below xl these live in the overflow menu instead: with the
+                utility cluster beside them, translated labels (German, French,
+                Russian) don't fit any narrower. */}
+            <nav className="hidden items-center gap-5 xl:flex">
               {NAV_LINKS.map(({ key, href }) => (
                 <Link
-                  className="rounded-lg px-2.5 py-1.5 font-sans text-sm font-medium text-muted-foreground whitespace-nowrap transition-colors hover:bg-accent hover:text-foreground"
+                  className="cap whitespace-nowrap text-muted-foreground transition-colors hover:text-foreground"
                   href={href}
                   key={key}
                 >
@@ -78,13 +88,14 @@ export default function Header() {
                 of the utility cluster that earns its space on mobile. */}
             <a
               aria-label={t("header.starsAria", { count: GITHUB_STAR_COUNT })}
-              className="inline-flex h-8 shrink-0 items-center gap-1.5 rounded-lg border border-border px-2 font-sans text-xs font-semibold text-foreground transition-colors hover:bg-accent sm:h-7"
+              className="inline-flex h-10 shrink-0 items-center gap-2.5 border border-sheet-line px-3 font-sans text-xs font-medium tracking-[0.04em] text-secondary-foreground transition-colors hover:border-muted-foreground"
               href={GITHUB_REPO_URL}
               rel="noopener noreferrer"
               target="_blank"
             >
-              <GithubIcon className="shrink-0 opacity-80" size={14} />
-              <span>{GITHUB_STAR_COUNT}</span>
+              <GithubIcon className="shrink-0" size={15} />
+              <span aria-hidden="true" className="hidden h-3.5 w-px bg-sheet-line sm:block" />
+              <span>★ {GITHUB_STAR_COUNT}</span>
             </a>
 
             {/* A quiet ghost control, not a filled button, so it never
@@ -92,20 +103,23 @@ export default function Header() {
                 rather than picking one for the visitor. */}
             <Menu>
               <MenuTrigger
-                className={buttonVariants({
+                aria-label={t("common.donate")}
+                className={cn(buttonVariants({
                   className:
-                    "hidden gap-1.5 font-sans text-sm font-medium text-muted-foreground hover:text-foreground lg:inline-flex",
+                    "cap hidden h-10 gap-1.5 text-muted-foreground hover:text-foreground lg:inline-flex",
                   size: "sm",
                   variant: "ghost",
-                })}
+                }))}
               >
                 <Heart
                   aria-hidden="true"
-                  className="text-[#e5484d]"
+                  className="fill-[#e5484d] text-[#e5484d]"
                   size={14}
-                  weight="fill"
                 />
-                {t("common.donate")}
+                {/* Icon only until there's room for the word. */}
+                <span aria-hidden="true" className="hidden 2xl:inline">
+                  {t("common.donate")}
+                </span>
               </MenuTrigger>
               <MenuPopup align="end" className="w-56 font-sans">
                 {DONATE_OPTIONS.map(({ id, label, href, Icon, iconSize }) => (
@@ -135,9 +149,8 @@ export default function Header() {
             {/* Hidden on phones so the brand name has room; Downloads is
                 still one tap away in the overflow menu. */}
             <Button
-              className="hidden font-sans font-semibold sm:inline-flex"
+              className="cap hidden h-10 px-[18px] sm:inline-flex sm:h-10"
               render={<Link href="/downloads" />}
-              size="sm"
             >
               {t("header.getApp")}
             </Button>
@@ -145,13 +158,12 @@ export default function Header() {
             <Menu>
               <MenuTrigger
                 aria-label={t("header.menu")}
-                className={buttonVariants({
-                  className: "lg:hidden",
-                  size: "icon-sm",
-                  variant: "ghost",
-                })}
+                className={cn(buttonVariants({
+                  className: "size-10 border-sheet-line sm:size-10 xl:hidden",
+                  variant: "outline",
+                }))}
               >
-                <List aria-hidden="true" size={18} weight="bold" />
+                <MenuIcon aria-hidden="true" size={18} strokeWidth={2.25} />
               </MenuTrigger>
               <MenuPopup align="end" className="w-56 font-sans">
                 <MenuGroup>
@@ -168,9 +180,8 @@ export default function Header() {
                   <MenuGroupLabel className="flex items-center gap-1.5">
                     <Heart
                       aria-hidden="true"
-                      className="text-[#e5484d]"
+                      className="fill-[#e5484d] text-[#e5484d]"
                       size={12}
-                      weight="fill"
                     />
                     {t("common.donate")}
                   </MenuGroupLabel>
@@ -254,7 +265,6 @@ export default function Header() {
           </div>
         </div>
       </header>
-      <AnnouncementBanner />
     </>
   );
 }

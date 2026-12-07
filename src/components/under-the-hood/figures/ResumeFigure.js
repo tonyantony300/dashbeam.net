@@ -2,7 +2,18 @@
 
 import { useState } from "react";
 import { Button } from "@/components/ui/button";
-import { FigureChrome } from "@/components/under-the-hood/ArticleParts";
+import {
+  FigureCaption,
+  FigureChrome,
+  FigureControls,
+} from "@/components/under-the-hood/ArticleParts";
+import { cn } from "@/lib/utils";
+
+const FILL = {
+  held: "bg-copper border-copper",
+  missing: "bg-muted border-border",
+  bad: "bg-foreground border-foreground",
+};
 
 export default function ResumeFigure() {
   const [held, setHeld] = useState(18);
@@ -11,16 +22,16 @@ export default function ResumeFigure() {
   const [resumed, setResumed] = useState(false);
 
   const chunks = Array.from({ length: 28 }, (_, i) => {
-    let fill = "var(--muted)";
-    let title = `chunk ${i + 1} – not received`;
     if (i === bad) {
-      fill = "var(--foreground)";
-      title = `chunk ${i + 1} – failed verification against the root`;
-    } else if (i < held) {
-      fill = "color-mix(in srgb, var(--brand-brown) 55%, transparent)";
-      title = `chunk ${i + 1} – held and verified`;
+      return {
+        kind: "bad",
+        title: `chunk ${i + 1} – failed verification against the root`,
+      };
     }
-    return { fill, title };
+    if (i < held) {
+      return { kind: "held", title: `chunk ${i + 1} – held and verified` };
+    }
+    return { kind: "missing", title: `chunk ${i + 1} – not received` };
   });
 
   let caption =
@@ -51,24 +62,24 @@ export default function ResumeFigure() {
       number="6"
       title="The same tree, under load"
     >
-      <div className="flex h-[52px] items-stretch gap-0.5">
+      <div className="flex h-[52px] items-stretch gap-[3px]">
         {chunks.map((c, i) => (
           <div
-            className="flex-1 rounded-sm border border-border transition-colors duration-300"
+            className={cn(
+              "flex-1 border transition-colors duration-300 motion-reduce:transition-none",
+              FILL[c.kind],
+            )}
             key={i}
-            style={{ background: c.fill }}
             title={c.title}
           />
         ))}
       </div>
-      <div className="mt-2 flex justify-between font-sans text-[11.5px] tabular-nums text-muted-foreground">
+      <div className="mt-2.5 flex flex-wrap justify-between gap-x-4 gap-y-1 font-mono text-[12px] text-muted-foreground tabular-nums">
         <span>{heldCount} of 28 chunks held and verified</span>
-        <span>{stateLabel}</span>
+        <span className="text-foreground">{stateLabel}</span>
       </div>
-      <p className="mt-4 mb-0 min-h-11 font-sans text-[14.5px] leading-relaxed text-foreground">
-        {caption}
-      </p>
-      <div className="mt-3 flex flex-wrap gap-2.5 border-t border-border pt-3">
+      <FigureCaption className="min-h-[4.5em]">{caption}</FigureCaption>
+      <FigureControls>
         <Button
           onClick={() => {
             setBad(11);
@@ -118,24 +129,18 @@ export default function ResumeFigure() {
         >
           Reset
         </Button>
-      </div>
-      <div className="mt-3 flex flex-wrap gap-5 font-sans text-[11.5px] text-muted-foreground">
-        <span className="inline-flex items-center gap-1.5">
-          <span
-            className="size-3 rounded-sm border border-border"
-            style={{
-              background:
-                "color-mix(in srgb, var(--brand-brown) 55%, transparent)",
-            }}
-          />
+      </FigureControls>
+      <div className="mt-4 flex flex-wrap gap-x-5 gap-y-2 font-sans text-[12.5px] text-muted-foreground">
+        <span className="inline-flex items-center gap-2">
+          <span className={cn("size-3 border", FILL.held)} />
           held & verified
         </span>
-        <span className="inline-flex items-center gap-1.5">
-          <span className="size-3 rounded-sm border border-border bg-muted" />
+        <span className="inline-flex items-center gap-2">
+          <span className={cn("size-3 border", FILL.missing)} />
           not yet received
         </span>
-        <span className="inline-flex items-center gap-1.5">
-          <span className="size-3 rounded-sm border border-border bg-foreground" />
+        <span className="inline-flex items-center gap-2">
+          <span className={cn("size-3 border", FILL.bad)} />
           failed verification
         </span>
       </div>

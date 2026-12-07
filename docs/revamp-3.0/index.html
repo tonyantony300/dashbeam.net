@@ -1,0 +1,980 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DashBeam: framed redesign</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
+<script>
+  (function () {
+    var r = document.documentElement, v = r.getAttribute("data-theme"), s = null;
+    try { s = localStorage.getItem("db2-theme"); } catch (e) {}
+    var dark = v ? v === "dark" : s ? s === "dark" : matchMedia("(prefers-color-scheme: dark)").matches;
+    r.classList.toggle("dark", dark);
+  })();
+</script>
+<style>
+/*
+  VOICE   a spec sheet for a utility: calm, exact, nothing decorative
+  IDEA    the page is a stack of framed sheets, like a datasheet binder
+  PICTURE the real DashBeam app, shot on white, plus interactive proof
+  COLOUR  ink on white, warm greys, copper from the logo in small doses
+  TYPE    one grotesk at 500 with tight tracking, mono only for data
+  LAYOUT  1296px framed sheets, 32px apart, ticket-alphabet texture in the margins
+*/
+:root {
+  --page: #FFFFFF;
+  --sheet: #FFFFFF;
+  --panel: #F5F5F4;
+  --panel-2: #ECECEA;
+  --ink: #0A0A0A;
+  --ink-2: #27272A;
+  --muted: #5F5F66;
+  --muted-2: #8A8A90;
+  --line: #E6E6E3;
+  --frame: #D2D2CE;
+  --tex: #CBCBC6;
+  --accent: #B8622B;
+  --accent-soft: #F4E3D4;
+  --btn: #0A0A0A;
+  --btn-ink: #FFFFFF;
+  --ok: #2F7D4A;
+  --shot: 0 1px 2px rgb(10 10 10 / .04), 0 16px 40px rgb(10 10 10 / .10);
+
+  --f: "Hanken Grotesk", "General Sans", ui-sans-serif, system-ui, sans-serif;
+  --mono: "Geist Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+  --pad: clamp(20px, 3.2vw, 46px);
+  --max: 1296px;
+  --gut: clamp(12px, 5vw, 72px);
+}
+.dark {
+  --page: #0A0A09;
+  --sheet: #111110;
+  --panel: #181816;
+  --panel-2: #1F1F1D;
+  --ink: #EDEDEA;
+  --ink-2: #D2D2CE;
+  --muted: #9A9A9F;
+  --muted-2: #74747A;
+  --line: #252523;
+  --frame: #34342F;
+  --tex: #2A2A27;
+  --accent: #E08B4F;
+  --accent-soft: #3A2919;
+  --btn: #EDEDEA;
+  --btn-ink: #0A0A0A;
+  --ok: #5DBB7E;
+  --shot: 0 1px 0 rgb(255 255 255 / .04) inset, 0 20px 48px rgb(0 0 0 / .6);
+}
+
+*, *::before, *::after { box-sizing: border-box; min-width: 0; }
+html { -webkit-text-size-adjust: 100%; scroll-padding-top: 100px; }
+body {
+  margin: 0; background: var(--page); color: var(--ink); position: relative; overflow-x: clip;
+  font: 400 16px/1.55 var(--f); -webkit-font-smoothing: antialiased;
+}
+img, svg { display: block; max-width: 100%; }
+a { color: inherit; text-decoration: none; }
+button { font: inherit; color: inherit; background: none; border: 0; padding: 0; cursor: pointer; border-radius: 0; }
+h1, h2, h3, h4, p { margin: 0; }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+::selection { background: var(--ink); color: var(--sheet); }
+
+/* ------------------------------------------------------------- sheets */
+.sheet {
+  width: min(var(--max), calc(100% - var(--gut) * 2)); margin: 32px auto 0; position: relative; z-index: 1;
+  background: var(--sheet); border: 1px solid var(--frame); padding: var(--pad);
+}
+.sheet.flush { padding: 0; }
+.cell { border: 1px solid var(--line); background: var(--sheet); }
+
+/* margin texture: our own, built from the ticket alphabet */
+.tex { position: absolute; top: 0; bottom: 0; z-index: 0; overflow: hidden; pointer-events: none;
+  font: 11px/11.55px var(--mono); color: var(--tex); white-space: pre; user-select: none; }
+.tex.l { left: 0; } .tex.r { right: 0; text-align: right; }
+
+/* -------------------------------------------------------------- type */
+.h1 { font: 500 clamp(44px, 5.6vw, 82px)/1.02 var(--f); letter-spacing: -.042em; text-wrap: balance; }
+.h2 { font: 500 clamp(36px, 4.3vw, 62px)/1.06 var(--f); letter-spacing: -.04em; text-wrap: balance; }
+.h2.sm { font-size: clamp(32px, 3.4vw, 48px); letter-spacing: -.035em; }
+.h3 { font: 500 20px/1.25 var(--f); letter-spacing: -.025em; }
+.lede { font-size: clamp(17px, 1.5vw, 20px); line-height: 1.5; color: var(--muted); max-width: 46ch; letter-spacing: -.005em; }
+.txt { color: var(--muted); font-size: 15px; line-height: 1.6; text-wrap: pretty; }
+.cap { font: 500 12px/1 var(--f); letter-spacing: .06em; text-transform: uppercase; color: var(--muted); }
+.mono { font-family: var(--mono); }
+.sq { display: inline-block; width: 7px; height: 7px; background: var(--accent); flex: none; }
+.center { text-align: center; }
+.sh { text-align: center; margin: 22px auto 0; }
+.sh + .lede { margin: 16px auto 0; text-align: center; }
+.sec-body { margin-top: clamp(36px, 4vw, 56px); }
+
+/* ----------------------------------------------------------- buttons */
+.btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: 10px;
+  height: 48px; padding: 0 22px; background: var(--btn); color: var(--btn-ink);
+  font: 500 15.5px/1 var(--f); letter-spacing: -.01em; white-space: nowrap; transition: opacity .15s;
+}
+.btn:hover { opacity: .86; }
+.btn.lg { height: 52px; padding: 0 22px; font-size: 16px; }
+.btn.sm { height: 40px; padding: 0 18px; font-size: 12px; letter-spacing: .06em; text-transform: uppercase; }
+.btn.o { background: var(--sheet); color: var(--ink); border: 1px solid var(--frame); }
+.btn.o:hover { opacity: 1; border-color: var(--muted-2); }
+.btn .ar { font-size: 1.05em; }
+.btn img.os { width: 16px; height: 16px; filter: invert(1); }
+.dark .btn img.os { filter: none; }
+.btn.o img.os { filter: none; }
+.dark .btn.o img.os { filter: invert(1); }
+.row-btns { display: flex; flex-wrap: wrap; gap: 10px; }
+.mid { display: flex; justify-content: center; margin-top: 36px; }
+
+/* --------------------------------------------------------------- nav */
+.nav {
+  position: sticky; top: 12px; z-index: 50; width: min(var(--max), calc(100% - var(--gut) * 2)); margin: 12px auto 0;
+  background: var(--sheet); border: 1px solid var(--frame); height: 72px; padding: 0 var(--pad);
+  display: flex; align-items: center; gap: 36px;
+}
+.brand { display: inline-flex; align-items: center; gap: 10px; font: 600 19px/1 var(--f); letter-spacing: -.03em; }
+.brand img { width: 26px; height: 26px; }
+.links { display: none; gap: 28px; }
+.links a { font: 500 12px/1 var(--f); letter-spacing: .06em; text-transform: uppercase; color: var(--muted); }
+.links a:hover { color: var(--ink); }
+.nav-r { margin-left: auto; display: flex; gap: 8px; align-items: center; }
+.ncell { height: 40px; display: none; align-items: center; gap: 10px; padding: 0 14px; border: 1px solid var(--frame); font: 500 12px/1 var(--f); letter-spacing: .04em; color: var(--ink-2); }
+.ncell svg { width: 16px; height: 16px; }
+.ncell i { width: 1px; height: 14px; background: var(--frame); }
+.ncell:hover { border-color: var(--muted-2); }
+.tbtn { width: 40px; height: 40px; display: grid; place-items: center; border: 1px solid var(--frame); color: var(--muted); }
+.tbtn:hover { color: var(--ink); border-color: var(--muted-2); }
+.tbtn svg { width: 16px; height: 16px; }
+@media (min-width: 900px) { .links, .ncell { display: flex; } }
+
+/* -------------------------------------------------------------- hero */
+.hero { display: grid; gap: 48px; align-items: center; padding-block: clamp(28px, 4.5vw, 72px) clamp(36px, 4.5vw, 64px); }
+@media (min-width: 1020px) { .hero { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 40px; } }
+.chip { display: inline-flex; align-items: center; gap: 8px; padding: 7px 10px; background: var(--panel); font-size: 14px; color: var(--ink-2); }
+.chip svg { width: 15px; height: 15px; }
+.chip b { background: var(--accent); color: #fff; font: 600 11px/1 var(--f); padding: 4px 5px; }
+.hero .h1 { margin-top: 26px; max-width: 14ch; }
+.hero .lede { margin-top: 26px; }
+.hero .aside { margin-top: 10px; font-size: 15px; color: var(--muted-2); }
+.hero .row-btns { margin-top: 34px; }
+.split { position: relative; display: inline-flex; background: var(--btn); color: var(--btn-ink); }
+.split > a, .split > button { height: 52px; display: inline-flex; align-items: center; gap: 10px; padding: 0 20px; font-weight: 500; font-size: 16px; letter-spacing: -.01em; }
+.split > button { padding: 0 14px; border-left: 1px solid color-mix(in srgb, var(--btn-ink) 22%, transparent); }
+.split > a:hover, .split > button:hover { background: color-mix(in srgb, var(--btn-ink) 10%, transparent); }
+.split img.os { width: 16px; height: 16px; filter: invert(1); } .dark .split img.os { filter: none; }
+.split .st { display: flex; flex-direction: column; line-height: 1.15; }
+.split small { font-size: 12px; opacity: .6; font-weight: 400; }
+.menu { position: absolute; left: 0; top: calc(100% + 6px); z-index: 60; min-width: 320px; background: var(--sheet); color: var(--ink); border: 1px solid var(--frame); box-shadow: var(--shot); display: none; }
+.menu.open { display: block; }
+.menu a { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 13px 16px; font-size: 14.5px; border-top: 1px solid var(--line); }
+.menu a:first-child { border-top: 0; }
+.menu a:hover { background: var(--panel); }
+.menu a span:first-child { display: flex; align-items: center; gap: 10px; }
+.menu img { width: 17px; height: 17px; } .dark .menu img { filter: invert(1); }
+.menu .sz { font: 12px/1 var(--mono); color: var(--muted); }
+
+/* product shot: the real app on white */
+.shot { position: relative; aspect-ratio: 1.12; }
+.app {
+  position: absolute; left: 0; top: 6%; width: 76%; background: #fff; color: #18181B;
+  border: 1px solid #E4E4E7; border-radius: 12px; box-shadow: var(--shot); overflow: hidden;
+  font-size: clamp(10px, 1.05vw, 14px);
+}
+.dark .app, .dark .phone { background: #18181B; color: #F4F4F5; border-color: #2E2E33; }
+.app .bar { display: flex; align-items: center; gap: .5em; padding: .85em 1em; border-bottom: 1px solid #EEEEF0; }
+.dark .app .bar { border-color: #27272A; }
+.app .bar i { width: .75em; height: .75em; border-radius: 50%; background: #E4E4E7; }
+.dark .app .bar i { background: #3F3F46; }
+.app .bar span { margin-left: auto; margin-right: auto; font-size: .85em; color: #71717A; }
+.app .bd { padding: 1.6em 2em 1.8em; }
+.seg { display: grid; grid-template-columns: 1fr 1fr; background: #F4F4F5; border-radius: .6em; padding: .28em; font-size: .9em; }
+.dark .seg { background: #27272A; }
+.seg span { text-align: center; padding: .45em; border-radius: .45em; color: #71717A; }
+.seg span.on { background: #fff; color: #18181B; box-shadow: 0 1px 2px rgb(0 0 0 / .08); font-weight: 500; }
+.dark .seg span.on { background: #3F3F46; color: #fff; }
+.app h4 { margin-top: 1.4em; text-align: center; font-weight: 600; font-size: 1.15em; }
+.app .sub { text-align: center; color: #71717A; font-size: .85em; margin-top: .3em; }
+.fl { margin-top: 1.3em; border: 1px solid #E4E4E7; border-radius: .7em; padding: 1em 1.1em; }
+.dark .fl { border-color: #3F3F46; }
+.fl .top { display: flex; align-items: center; gap: .8em; }
+.fi { width: 2.3em; height: 2.3em; border-radius: .5em; background: #F4F4F5; display: grid; place-items: center; color: #3F3F46; flex: none; }
+.dark .fi { background: #27272A; color: #D4D4D8; }
+.fi svg { width: 1.2em; height: 1.2em; }
+.fn { font-weight: 500; line-height: 1.25; }
+.fs { color: #71717A; font-size: .86em; }
+.pbar { margin-top: 1em; height: .4em; background: #F4F4F5; border-radius: 9px; overflow: hidden; }
+.dark .pbar { background: #27272A; }
+.pbar i { display: block; height: 100%; width: 0; background: #18181B; border-radius: 9px; }
+.dark .pbar i { background: #F4F4F5; }
+.pst { margin-top: .75em; display: flex; justify-content: space-between; gap: 1em; font-size: .84em; color: #71717A; }
+.pst .ok { display: none; color: var(--ok); }
+.done .pst .ok { display: inline; } .done .pst .live { display: none; }
+.app .btns { display: flex; justify-content: center; margin-top: 1.4em; }
+.app .btns span { background: #18181B; color: #fff; font-size: .82em; padding: .65em 1.1em; }
+.app .btns span:first-child { border-radius: .45em 0 0 .45em; border-right: 1px solid #3F3F46; }
+.app .btns span:last-child { border-radius: 0 .45em .45em 0; }
+.dark .app .btns span { background: #F4F4F5; color: #18181B; border-color: #D4D4D8; }
+.app .ft { display: flex; justify-content: space-between; padding: .7em 1em; border-top: 1px solid #EEEEF0; font-size: .78em; color: #A1A1AA; }
+.dark .app .ft { border-color: #27272A; }
+.phone {
+  position: absolute; right: 0; bottom: 0; width: 31%; aspect-ratio: 9/18.5; background: #fff; color: #18181B;
+  border: 1px solid #D4D4D8; border-radius: 2.2em; box-shadow: var(--shot); padding: 2.4em .9em .9em;
+  font-size: clamp(8px, .8vw, 11.5px);
+}
+.phone::before { content: ""; position: absolute; top: 1em; left: 50%; translate: -50% 0; width: 30%; height: .6em; background: #E4E4E7; border-radius: 9px; }
+.dark .phone::before { background: #3F3F46; }
+.phone h4 { margin-top: 1.3em; text-align: center; font-weight: 600; font-size: 1.1em; }
+.phone .fl { padding: .8em; }
+.phone .saved { margin-top: 1em; text-align: center; font-size: .9em; color: #71717A; opacity: 0; transition: opacity .4s; }
+.done .phone .saved { opacity: 1; }
+
+/* logo strip inside the hero sheet */
+.strip { border-top: 1px solid var(--line); margin: 0 calc(var(--pad) * -1); padding: 26px var(--pad) 0;
+  display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 22px 40px; }
+.strip .grp { display: flex; align-items: center; gap: 36px; flex-wrap: wrap; }
+.strip img { height: 26px; width: auto; opacity: .62; filter: grayscale(1); }
+.strip a:hover img { opacity: 1; }
+.strip .tm-d { display: none; } .dark .strip .tm-l { display: none; } .dark .strip .tm-d { display: block; }
+.dark .strip .vc { filter: invert(1) grayscale(1); }
+.strip .press { font: 600 23px/1 var(--f); letter-spacing: -.035em; color: var(--muted-2); }
+.strip .press:hover { color: var(--ink); }
+.strip .vr { width: 1px; height: 30px; background: var(--line); }
+.strip .cap { color: var(--muted-2); }
+
+/* ------------------------------------------------- free / any size */
+.split2 { display: grid; gap: 40px; align-items: center; }
+@media (min-width: 1000px) { .split2 { grid-template-columns: 5fr 6fr; gap: 64px; } }
+.frame-box { border: 1px solid var(--line); background: var(--panel); position: relative; display: grid; place-items: center; padding: 48px 24px 0; min-height: 440px; overflow: hidden; }
+.crop::before, .crop::after, .crop > .c1, .crop > .c2 { content: ""; position: absolute; width: 5px; height: 5px; background: var(--ink-2); }
+.crop::before { left: 6px; top: 6px; } .crop::after { right: 6px; top: 6px; }
+.crop > .c1 { left: 6px; bottom: 6px; } .crop > .c2 { right: 6px; bottom: 6px; }
+.frame-box .phone { position: relative; right: auto; bottom: auto; width: min(240px, 62%); border-bottom-left-radius: 0; border-bottom-right-radius: 0; border-bottom: 0; align-self: end; aspect-ratio: 9/15; font-size: 11px; }
+.facts3 { display: grid; gap: 10px; margin-top: 30px; }
+@media (min-width: 640px) { .facts3 { grid-template-columns: repeat(3, 1fr); } }
+.facts3 .cell { padding: 16px 18px; }
+.facts3 .t { display: flex; align-items: center; gap: 10px; font-weight: 500; letter-spacing: -.015em; }
+.facts3 .txt { margin-top: 6px; font-size: 14px; }
+
+/* ----------------------------------------------------- ways to send */
+.ways { display: grid; gap: 16px; }
+@media (min-width: 1000px) { .ways { grid-template-columns: 7fr 5fr; } }
+.viewer { border: 1px solid var(--line); display: flex; flex-direction: column; }
+.viewer .tb { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 12px 12px 12px 16px; border-bottom: 1px solid var(--line); font-weight: 500; font-size: 15px; letter-spacing: -.01em; }
+.viewer .tb .btn { height: 36px; padding: 0 14px; font-size: 14px; }
+.stage { flex: 1; min-height: 420px; display: grid; place-items: center; padding: 32px; position: relative; overflow: hidden; }
+.view { display: none; width: 100%; max-width: 440px; }
+.view.on { display: block; animation: fade .25s ease-out; }
+@keyframes fade { from { opacity: 0; } }
+.radar { position: relative; aspect-ratio: 1.25; }
+.radar .ring { position: absolute; left: 50%; top: 50%; translate: -50% -50%; border: 1px dashed var(--frame); border-radius: 50%; aspect-ratio: 1; }
+.radar .me { position: absolute; left: 50%; top: 50%; translate: -50% -50%; text-align: center; font-size: 13px; color: var(--muted); }
+.radar .me img { width: 40px; height: 40px; margin: 0 auto 8px; }
+.dev { position: absolute; display: flex; align-items: center; gap: 8px; padding: 8px 12px 8px 9px; background: var(--sheet); border: 1px solid var(--frame); font-size: 13.5px; white-space: nowrap; }
+.dev svg { width: 15px; height: 15px; color: var(--muted); }
+.dev.pick { border-color: var(--ink); }
+.dev.pick .sq { margin-left: 2px; }
+.confirm { position: absolute; left: 50%; bottom: 0; translate: -50% 0; display: flex; gap: 12px; align-items: center; padding: 10px 14px; background: var(--sheet); border: 1px solid var(--frame); font-size: 13.5px; color: var(--muted); white-space: nowrap; }
+.confirm .mono { color: var(--ink); font-size: 15px; letter-spacing: .1em; }
+.plist { border: 1px solid var(--frame); background: var(--sheet); }
+.plist .hd { padding: 12px 14px; border-bottom: 1px solid var(--line); }
+.plist .r { display: flex; align-items: center; gap: 12px; padding: 14px; }
+.plist .r + .r { border-top: 1px solid var(--line); }
+.plist .ic { width: 36px; height: 36px; display: grid; place-items: center; background: var(--panel); color: var(--muted); flex: none; }
+.plist .ic svg { width: 17px; height: 17px; }
+.plist .nm { font-weight: 500; }
+.plist .s { font-size: 13px; color: var(--muted); display: flex; align-items: center; gap: 7px; }
+.dot { width: 7px; height: 7px; background: var(--ok); } .dot.off { background: var(--frame); }
+.plist .btn { margin-left: auto; height: 34px; padding: 0 14px; font-size: 13.5px; }
+.ticket { border: 1px solid var(--frame); background: var(--sheet); }
+.ticket .t { display: flex; align-items: center; gap: 10px; padding: 12px 12px 12px 14px; border-bottom: 1px solid var(--line); }
+.ticket code { flex: 1; font: 12.5px/1.4 var(--mono); color: var(--ink-2); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.ticket .t .btn { height: 32px; padding: 0 12px; font-size: 13px; }
+.ticket .q { display: flex; gap: 18px; align-items: center; padding: 16px 14px; }
+.qr { width: 116px; height: 116px; padding: 7px; background: #fff; border: 1px solid var(--line); flex: none; }
+.ticket .q p { font-size: 14px; color: var(--muted); }
+.ticket .q b { display: block; color: var(--ink); font-weight: 500; margin-bottom: 4px; }
+.ticket .q .u { display: block; margin-top: 8px; font: 12px/1.4 var(--mono); color: var(--accent); }
+.spec { border: 1px solid var(--line); display: flex; flex-direction: column; }
+.spec .it + .it { border-top: 1px solid var(--line); }
+.spec button { width: 100%; text-align: left; display: grid; grid-template-columns: 1fr auto; align-items: center; gap: 6px 16px; padding: 20px; transition: background-color .15s; }
+.spec button:hover { background: var(--panel); }
+.spec button[aria-selected="true"] { background: var(--panel); }
+.spec .nm { font: 500 21px/1.2 var(--f); letter-spacing: -.03em; display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+.spec .pm { color: var(--muted-2); font-size: 20px; line-height: 1; }
+.spec .d { grid-column: 1 / -1; display: grid; grid-template-rows: 0fr; transition: grid-template-rows .25s; }
+.spec .d > span { overflow: hidden; color: var(--muted); font-size: 15px; line-height: 1.6; }
+.spec button[aria-selected="true"] .d { grid-template-rows: 1fr; }
+.spec button[aria-selected="true"] .pm { color: var(--ink); }
+.tag { font: 500 11px/1 var(--f); letter-spacing: .06em; text-transform: uppercase; padding: 5px 7px; background: var(--accent-soft); color: var(--accent); }
+.spec .foot { margin-top: auto; border-top: 1px solid var(--line); padding: 16px 20px; display: flex; gap: 18px; flex-wrap: wrap; font-size: 14px; color: var(--muted); }
+.spec .foot span { display: inline-flex; align-items: center; gap: 8px; }
+
+/* -------------------------------------------------------- platforms */
+.plats { display: grid; gap: 16px; }
+@media (min-width: 760px) { .plats { grid-template-columns: repeat(2, 1fr); } }
+@media (min-width: 1160px) { .plats { grid-template-columns: repeat(4, 1fr); } }
+.plat { border: 1px solid var(--line); display: flex; flex-direction: column; }
+.plat .v { position: relative; height: 250px; background: var(--panel); border-bottom: 1px solid var(--line); display: grid; place-items: end center; padding: 28px 22px 0; overflow: hidden; }
+.plat .b { padding: 20px; display: flex; flex-direction: column; gap: 10px; flex: 1; }
+.plat .lbl { align-self: flex-start; font: 500 11px/1 var(--f); letter-spacing: .06em; text-transform: uppercase; color: var(--muted); border: 1px solid var(--line); padding: 5px 7px; background: var(--panel); }
+.plat .txt { font-size: 14.5px; }
+.plat .go { margin-top: auto; padding-top: 8px; display: flex; justify-content: space-between; align-items: center; font-size: 14px; }
+.plat .go a { font-weight: 500; } .plat .go a:hover { color: var(--accent); }
+.plat .go .muted { color: var(--muted-2); }
+.mini { width: 100%; background: #fff; color: #18181B; border: 1px solid #E4E4E7; border-bottom: 0; border-radius: 9px 9px 0 0; font-size: 10px; box-shadow: var(--shot); }
+.dark .mini { background: #18181B; color: #F4F4F5; border-color: #2E2E33; }
+.mini .bar { display: flex; gap: 4px; padding: 8px 10px; border-bottom: 1px solid #EEEEF0; } .dark .mini .bar { border-color: #27272A; }
+.mini .bar i { width: 7px; height: 7px; border-radius: 50%; background: #E4E4E7; } .dark .mini .bar i { background: #3F3F46; }
+.mini .bd { padding: 14px; }
+.drop { margin-top: 10px; border: 1.5px dashed #D4D4D8; border-radius: 6px; padding: 18px 8px; text-align: center; color: #71717A; }
+.dark .drop { border-color: #3F3F46; }
+.drop svg { width: 16px; height: 16px; margin: 0 auto 6px; color: #3F3F46; } .dark .drop svg { color: #D4D4D8; }
+.drop b { display: block; color: inherit; font-weight: 500; font-size: 11px; }
+.mphone { width: 58%; aspect-ratio: 9/14; background: #fff; color: #18181B; border: 1px solid #D4D4D8; border-bottom: 0; border-radius: 22px 22px 0 0; padding: 26px 9px 0; position: relative; font-size: 9px; box-shadow: var(--shot); }
+.dark .mphone { background: #18181B; color: #F4F4F5; border-color: #2E2E33; }
+.mphone::before { content: ""; position: absolute; top: 10px; left: 50%; translate: -50% 0; width: 30%; height: 5px; border-radius: 9px; background: #E4E4E7; }
+.mphone .full { display: block; text-align: center; background: #18181B; color: #fff; border-radius: 5px; padding: 6px; margin-top: 6px; }
+.dark .mphone .full { background: #F4F4F5; color: #18181B; }
+.term { width: 100%; background: #0A0A0A; color: #D4D4D0; border-radius: 9px 9px 0 0; font: 10.5px/1.75 var(--mono); padding: 12px 12px 16px; box-shadow: var(--shot); }
+.dark .term { border: 1px solid #2E2E33; border-bottom: 0; }
+.term .p { color: #E08B4F; } .term .c { color: #8A8A90; }
+.term .cmd { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+.copy { font: 500 10.5px/1 var(--f); color: #D4D4D0; border: 1px solid #3F3F46; padding: 5px 7px; }
+.copy:hover { border-color: #8A8A90; color: #fff; }
+.mini .addr { flex: 1; margin-left: 8px; background: #F4F4F5; border-radius: 4px; padding: 2px 8px; font: 9.5px/1.6 var(--mono); color: #71717A; }
+.dark .mini .addr { background: #27272A; }
+
+/* ------------------------------------------------------------ video */
+.video { display: grid; gap: 16px; }
+@media (min-width: 1000px) { .video { grid-template-columns: 8fr 4fr; } }
+.player { position: relative; aspect-ratio: 16/9; background: #000; border: 1px solid var(--line); overflow: hidden; }
+.player img { width: 100%; height: 100%; object-fit: cover; }
+.play { position: absolute; left: 50%; top: 50%; translate: -50% -50%; display: inline-flex; align-items: center; gap: 10px; height: 52px; padding: 0 22px; background: #0A0A0A; color: #fff; font-weight: 500; }
+.play:hover { background: #27272A; }
+.play svg { width: 14px; height: 14px; }
+.chap { border: 1px solid var(--line); list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; }
+.chap li + li { border-top: 1px solid var(--line); }
+.chap a { display: grid; grid-template-columns: 48px 1fr; gap: 2px 10px; padding: 13px 16px; }
+.chap a:hover { background: var(--panel); }
+.chap .tm { font: 12.5px/1.5 var(--mono); color: var(--muted-2); }
+.chap b { font-weight: 500; letter-spacing: -.01em; }
+.chap .d { grid-column: 2; font-size: 13.5px; color: var(--muted); line-height: 1.5; }
+.credit { margin-top: 14px; display: flex; gap: 18px; flex-wrap: wrap; font-size: 14px; color: var(--muted); }
+.credit a { color: var(--ink); text-decoration: underline; text-underline-offset: 3px; text-decoration-color: var(--frame); }
+.meta { display: flex; justify-content: center; }
+.meta span { display: inline-flex; align-items: center; gap: 8px; padding: 6px 10px; background: var(--panel); font-size: 13.5px; color: var(--ink-2); }
+.meta span .mono { font-size: 12px; color: var(--muted); }
+
+/* --------------------------------------------------------- features */
+.feats { display: grid; gap: 16px; }
+@media (min-width: 900px) { .feats { grid-template-columns: repeat(3, 1fr); } }
+.fcol { border: 1px solid var(--line); }
+.fcol .hd { display: flex; align-items: center; gap: 10px; padding: 14px 18px; border-bottom: 1px solid var(--line); background: var(--panel); }
+.fcol .it { padding: 18px; }
+.fcol .it + .it { border-top: 1px solid var(--line); }
+.fcol h3 { font: 500 18.5px/1.3 var(--f); letter-spacing: -.02em; }
+.fcol .txt { margin-top: 6px; font-size: 14.5px; }
+
+/* ---------------------------------------------------------- compare */
+.tw { border: 1px solid var(--line); overflow-x: auto; -webkit-overflow-scrolling: touch; }
+table { width: 100%; min-width: 900px; border-collapse: separate; border-spacing: 0; font-size: 14px; }
+th, td { padding: 14px 16px; text-align: left; vertical-align: top; border-bottom: 1px solid var(--line); }
+th + th, td, th + td { border-left: 1px solid var(--line); }
+thead th { font: 500 15px/1.2 var(--f); letter-spacing: -.015em; background: var(--sheet); }
+thead th.db { background: var(--btn); color: var(--btn-ink); }
+tbody th { font-weight: 400; color: var(--ink-2); width: 24%; }
+th:first-child { position: sticky; left: 0; z-index: 1; background: var(--sheet); }
+td.db { background: var(--panel); }
+tr.sect th { background: var(--panel-2); padding: 10px 16px; }
+tr:last-child > * { border-bottom: 0; }
+.y { display: inline-flex; gap: 8px; align-items: baseline; }
+.y::before { content: ""; width: 7px; height: 7px; background: var(--ink); flex: none; transform: translateY(-1px); }
+td.db .y::before { background: var(--accent); }
+.n { color: var(--muted-2); }
+.n::before { content: "–  "; }
+.p { color: var(--accent); }
+.note { color: var(--muted); font-size: 13px; }
+td.tx { color: var(--muted); }
+@media (max-width: 600px) { tbody th, thead th:first-child { width: auto; min-width: 136px; max-width: 150px; } th, td { padding: 12px; } }
+
+/* -------------------------------------------------------- community */
+.stats { display: flex; justify-content: center; flex-wrap: wrap; gap: 12px; margin-top: 36px; }
+.stats .cell { min-width: 150px; padding: 16px 22px; text-align: center; }
+.stats b { display: block; font: 500 26px/1.1 var(--f); letter-spacing: -.03em; }
+.stats span { font-size: 13.5px; color: var(--muted); }
+.duo { display: grid; gap: 16px; margin-top: 40px; }
+@media (min-width: 960px) { .duo { grid-template-columns: 1fr 1fr; } }
+.duo .cell { padding: 26px; display: flex; flex-direction: column; gap: 14px; }
+.duo .head { display: flex; justify-content: space-between; align-items: center; gap: 12px; }
+.avs { display: flex; align-items: center; }
+.avs img { width: 36px; height: 36px; border-radius: 50%; border: 2px solid var(--sheet); margin-left: -8px; object-fit: cover; }
+.avs img:first-child { margin-left: 0; }
+.avs span { margin-left: 12px; font-size: 14px; color: var(--muted); }
+.duo .row-btns { margin-top: auto; padding-top: 6px; }
+.badge { align-self: flex-start; display: inline-flex; align-items: center; gap: 8px; font-size: 13px; color: var(--ink-2); padding: 6px 9px; background: var(--panel); }
+.bmc { width: 9px; height: 9px; background: #FFDD00; box-shadow: 0 0 0 1px rgb(0 0 0 / .15); }
+.kofi { width: 9px; height: 9px; background: #FF5E5B; }
+.ghs { width: 13px; height: 13px; color: #DB61A2; }
+
+/* -------------------------------------------------------------- faq */
+.faq { display: grid; gap: 10px; }
+@media (min-width: 900px) { .faq { grid-template-columns: 1fr 1fr; align-items: start; } }
+details { border: 1px solid var(--line); background: var(--sheet); }
+summary { list-style: none; display: flex; justify-content: space-between; gap: 18px; padding: 20px; cursor: pointer; font-weight: 500; letter-spacing: -.01em; }
+summary::-webkit-details-marker { display: none; }
+summary::after { content: "+"; color: var(--muted-2); font-size: 20px; line-height: 1; flex: none; }
+details[open] summary::after { content: "−"; color: var(--ink); }
+summary:hover { background: var(--panel); }
+details .a { padding: 0 20px 20px; color: var(--muted); font-size: 15px; }
+details .a a { color: var(--ink); text-decoration: underline; text-underline-offset: 3px; text-decoration-color: var(--frame); }
+.extra { display: none; } .extra.open { display: contents; }
+.faq-foot { display: grid; gap: 10px; margin-top: 10px; }
+@media (min-width: 700px) { .faq-foot { grid-template-columns: 1fr auto; } }
+.faq-foot .cell { display: flex; align-items: center; padding: 0 18px; min-height: 52px; color: var(--muted); font-size: 15px; }
+
+/* -------------------------------------------------------- final cta */
+.final { display: grid; gap: 40px; align-items: center; padding-block: clamp(24px, 4vw, 48px); }
+@media (min-width: 1000px) { .final { grid-template-columns: 1fr 1fr; } }
+.final .q { margin-top: 18px; }
+.final .row-btns { margin-top: 30px; }
+.final .shot { aspect-ratio: 1.35; }
+.final .app { width: 78%; top: 0; }
+.final .phone { width: 30%; }
+
+/* ----------------------------------------------------------- footer */
+footer.sheet { padding-bottom: 0; overflow: hidden; margin-bottom: 32px; }
+.fgrid { display: grid; gap: 36px 20px; grid-template-columns: 1fr 1fr; }
+.fbrand { grid-column: 1 / -1; }
+@media (min-width: 900px) { .fbrand { grid-column: auto; } }
+@media (min-width: 900px) { .fgrid { grid-template-columns: 2fr 1fr 1fr 1fr 1fr; } }
+.fbrand { display: grid; gap: 14px; align-content: start; }
+.fbrand .q { color: var(--muted); max-width: 34ch; }
+.fbrand .s { font-size: 13.5px; color: var(--muted-2); }
+.fbrand .s a { color: var(--ink-2); text-decoration: underline; text-underline-offset: 3px; text-decoration-color: var(--frame); }
+.soc { display: flex; gap: 6px; }
+.soc a { width: 34px; height: 34px; display: grid; place-items: center; border: 1px solid var(--line); color: var(--muted); }
+.soc a:hover { color: var(--ink); border-color: var(--frame); }
+.soc svg { width: 15px; height: 15px; }
+.fcolx h4 { margin-bottom: 14px; color: var(--ink); }
+.fcolx ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 9px; font-size: 14.5px; color: var(--muted); }
+.fcolx a:hover { color: var(--ink); }
+.legal { margin-top: 48px; padding-top: 20px; border-top: 1px solid var(--line); display: flex; flex-wrap: wrap; justify-content: space-between; gap: 10px 24px; font-size: 13px; color: var(--muted-2); }
+.legal a:hover { color: var(--ink); }
+.band { margin: 22px calc(var(--pad) * -1) 0; height: 92px; overflow: hidden; font: 11px/11.55px var(--mono); color: var(--tex); white-space: pre; user-select: none; }
+
+@media (max-width: 899px) {
+  .strip .vr { display: none; }
+  .strip .press { font-size: 19px; }
+  .strip .grp { gap: 20px 26px; }
+}
+@media (max-width: 600px) {
+  .stage { min-height: 340px; padding: 20px 14px; }
+  .radar { aspect-ratio: .9; }
+  .dev { font-size: 12px; padding: 6px 9px 6px 7px; }
+  .radar .me { font-size: 12px; }
+  .radar .me img { width: 32px; height: 32px; }
+  .confirm { font-size: 12.5px; padding: 8px 10px; }
+  .spec .nm { font-size: 19px; }
+}
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation-duration: .001ms !important; transition-duration: .001ms !important; } }
+</style>
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="gh" viewBox="0 0 16 16"><path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8"/></symbol>
+  <symbol id="discord" viewBox="0 0 24 24"><path fill="currentColor" d="M20.3 4.4A19.6 19.6 0 0 0 15.4 3l-.6 1.3a18 18 0 0 0-5.6 0L8.6 3a19.5 19.5 0 0 0-4.9 1.5C.6 9.1-.3 13.6.2 18.1a19.7 19.7 0 0 0 6 3l1.3-2a12.8 12.8 0 0 1-2-1l.5-.4a14 14 0 0 0 12 0l.5.4-2 1 1.3 2a19.6 19.6 0 0 0 6-3c.5-5.2-.9-9.7-3.5-13.7ZM8 15.4c-1.2 0-2.1-1.1-2.1-2.4S6.8 10.6 8 10.6s2.2 1.1 2.1 2.4c0 1.3-.9 2.4-2.1 2.4Zm8 0c-1.2 0-2.1-1.1-2.1-2.4s.9-2.4 2.1-2.4 2.2 1.1 2.1 2.4c0 1.3-.9 2.4-2.1 2.4Z"/></symbol>
+  <symbol id="chev" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square" d="m7 15 5 5 5-5M7 9l5-5 5 5"/></symbol>
+  <symbol id="film" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="4" width="18" height="16" rx="2.5"/><path d="M7 4v16M17 4v16M3 9h4m10 0h4M3 15h4m10 0h4"/></g></symbol>
+  <symbol id="upload" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M12 15V4m-4.5 4.5L12 4l4.5 4.5M4 15v3.5A1.5 1.5 0 0 0 5.5 20h13a1.5 1.5 0 0 0 1.5-1.5V15"/></symbol>
+  <symbol id="laptop" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8"><rect x="4" y="5" width="16" height="11" rx="1"/><path d="M2 19h20"/></g></symbol>
+  <symbol id="phone" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8"><rect x="6.5" y="2.5" width="11" height="19" rx="2"/><path d="M11 18.5h2"/></g></symbol>
+  <symbol id="desk" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="4" width="18" height="12" rx="1"/><path d="M9 20h6m-3-4v4"/></g></symbol>
+  <symbol id="play" viewBox="0 0 24 24"><path fill="currentColor" d="M6 3.5v17l15-8.5z"/></symbol>
+  <symbol id="sun" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.9 4.9l1.4 1.4m11.4 11.4 1.4 1.4M2 12h2m16 0h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></g></symbol>
+  <symbol id="moon" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5"/></symbol>
+  <symbol id="heart" viewBox="0 0 24 24"><path fill="currentColor" d="M12 20.5s-8-4.7-8-10.6A4.4 4.4 0 0 1 12 7a4.4 4.4 0 0 1 8 2.9c0 5.9-8 10.6-8 10.6"/></symbol>
+  <symbol id="clock" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></g></symbol>
+</svg>
+
+<div class="tex l" id="texL" aria-hidden="true"></div>
+<div class="tex r" id="texR" aria-hidden="true"></div>
+
+<header class="nav" id="nav">
+  <a class="brand" href="#"><img src="assets/Altsendmelogo.png" alt="">DashBeam</a>
+  <nav class="links" aria-label="Main">
+    <a href="#">How it works</a><a href="#compare">Compare</a><a href="#">Downloads</a><a href="#">Contact Us</a>
+  </nav>
+  <div class="nav-r">
+    <a class="ncell" href="https://github.com/tonyantony300/dashbeam" aria-label="10.3K stars on GitHub"><svg><use href="#gh"/></svg><i></i>★ 10.3K</a>
+    <button class="tbtn" id="theme" aria-label="Toggle theme"><svg><use href="#moon"/></svg></button>
+    <a class="btn sm" href="#">Get the app</a>
+  </div>
+</header>
+
+<main>
+<!-- HERO -->
+<section class="sheet">
+  <div class="hero">
+    <div>
+      <a class="chip" href="https://github.com/tonyantony300/dashbeam"><svg><use href="#gh"/></svg>Free | Open Source</a>
+      <h1 class="h1">The fastest, smoothest way to transfer files to anyone, anywhere.</h1>
+      <p class="lede">Your files go straight from device to device - encrypted, with no accounts, tracking, ads, or cloud storage in between.</p>
+      <p class="aside">Think of it like AirDrop for any device, any network.</p>
+      <div class="row-btns">
+        <div class="split">
+          <a href="#"><img class="os" src="assets/applelogo.svg" alt=""><span class="st">Download for Mac<small>Apple Silicon · .dmg</small></span></a>
+          <button id="dlb" aria-label="More download options" aria-expanded="false"><svg width="16" height="16"><use href="#chev"/></svg></button>
+          <div class="menu" id="dlm">
+            <a href="#"><span><img src="assets/applelogo.svg" alt="">Download for Mac</span><span class="sz">.dmg</span></a>
+            <a href="#"><span><img src="assets/windows.svg" alt="">Download for Windows</span><span class="sz">.exe .msi</span></a>
+            <a href="#"><span><img src="assets/linuxlogo.svg" alt="">Download for Linux</span><span class="sz">.deb .rpm</span></a>
+            <a href="#"><span><img src="assets/linuxlogo.svg" alt="">Download for Linux (AppImage)</span><span class="sz">.AppImage</span></a>
+            <a href="#"><span><img src="assets/androidlogo.svg" alt="">Download for Android</span><span class="sz">.apk</span></a>
+          </div>
+        </div>
+        <a class="btn lg o" href="https://app.dashbeam.net">Send now <span class="ar">→</span></a>
+      </div>
+    </div>
+
+    <div class="shot" id="shot" aria-label="The DashBeam desktop app sending a file to a phone">
+      <div class="app">
+        <div class="bar"><i></i><i></i><i></i><span>DashBeam</span></div>
+        <div class="bd">
+          <div class="seg"><span class="on">Send</span><span>Receive</span></div>
+          <h4>Send</h4>
+          <p class="sub">Share files or folders via encrypted peer-to-peer connections.</p>
+          <div class="fl">
+            <div class="top"><span class="fi"><svg><use href="#film"/></svg></span><div><div class="fn">wedding-film-final.mov</div><div class="fs"><span class="js-sent">0.0</span> of 18.4 GB</div></div></div>
+            <div class="pbar"><i class="js-bar"></i></div>
+            <div class="pst"><span class="live">Sending directly to Pixel 8</span><span class="ok">Verified · BLAKE3</span><span class="js-pct">0%</span></div>
+          </div>
+          <div class="btns"><span>Browse File</span><span>Browse Folder</span></div>
+        </div>
+        <div class="ft"><span>v0.3.6</span><span>Settings</span></div>
+      </div>
+      <div class="phone">
+        <div class="seg"><span>Send</span><span class="on">Receive</span></div>
+        <h4>Receive</h4>
+        <div class="fl">
+          <div class="top"><span class="fi"><svg><use href="#film"/></svg></span><div><div class="fn">wedding-film…</div><div class="fs">18.4 GB</div></div></div>
+          <div class="pbar"><i class="js-bar"></i></div>
+        </div>
+        <p class="saved">Saved to Downloads</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="strip">
+    <div class="grp">
+      <span class="cap">Partners</span>
+      <a href="#" aria-label="TestMu AI, formerly LambdaTest"><img class="tm-l" src="assets/testmu-dark.svg" alt="TestMu AI, formerly LambdaTest"><img class="tm-d" src="assets/testmu-light.svg" alt=""></a>
+      <a href="#" aria-label="Vercel OSS Program"><img class="vc" src="assets/vercel-oss.svg" alt="Vercel OSS Program" style="height:18px"></a>
+    </div>
+    <span class="vr"></span>
+    <div class="grp">
+      <span class="cap">As seen in</span>
+      <a class="press" href="#">Softpedia</a><a class="press" href="#">Neowin</a><a class="press" href="#">XDA Developers</a>
+    </div>
+  </div>
+</section>
+
+<!-- ANY SIZE -->
+<section class="sheet">
+  <div class="split2">
+    <div class="frame-box crop"><span class="c1"></span><span class="c2"></span>
+      <div class="phone">
+        <div class="seg"><span class="on">Send</span><span>Receive</span></div>
+        <h4>Send</h4>
+        <div class="drop" style="padding:44px 8px"><svg><use href="#upload"/></svg>or browse to select files or folders</div>
+      </div>
+    </div>
+    <div>
+      <h2 class="h2 sm">Free, for files &amp; folders of any size</h2>
+      <p class="lede" style="margin-top:20px;max-width:54ch">DashBeam works by connecting sender and receiver directly, so there's no need to upload to a server, which means your transfers are truly private.</p>
+      <div class="facts3">
+        <div class="cell"><p class="t"><span class="sq"></span>Fast</p><p class="txt">DashBeam can saturate a 4Gbps connection.</p></div>
+        <div class="cell"><p class="t"><span class="sq"></span>Resumable fetching</p><p class="txt">Interrupted downloads pick up where they left off.</p></div>
+        <div class="cell"><p class="t"><span class="sq"></span>Integrity checks</p><p class="txt">Data is automatically verified for correctness on both send and receive.</p></div>
+      </div>
+      <div class="row-btns" style="margin-top:30px"><a class="btn" href="https://app.dashbeam.net">Send now <span class="ar">→</span></a></div>
+    </div>
+  </div>
+</section>
+
+<!-- WAYS TO SEND -->
+<section class="sheet">
+  <h2 class="h2 sh">Pick a device. Or send a link.</h2>
+  <p class="lede">Three ways to send a file, and no account on either end.</p>
+  <div class="ways sec-body">
+    <div class="viewer">
+      <div class="tb"><span id="vt">Nearby devices</span><button class="btn o" id="next">Next <span class="ar">→</span></button></div>
+      <div class="stage">
+        <div class="view on" id="v0">
+          <div class="radar">
+            <span class="ring" style="width:30%"></span><span class="ring" style="width:58%"></span><span class="ring" style="width:88%"></span>
+            <div class="me"><img src="assets/Altsendmelogo.png" alt="">This MacBook</div>
+            <div class="dev pick" style="left:2%;top:6%"><svg><use href="#phone"/></svg>Pixel 8<span class="sq"></span></div>
+            <div class="dev" style="right:0;top:20%"><svg><use href="#desk"/></svg>Studio PC</div>
+            <div class="dev" style="right:6%;bottom:24%"><svg><use href="#laptop"/></svg>ThinkPad</div>
+            <div class="confirm">Confirm on Pixel 8 <span class="mono">482 913</span></div>
+          </div>
+        </div>
+        <div class="view" id="v1">
+          <div class="plist">
+            <div class="hd cap">Paired devices</div>
+            <div class="r"><span class="ic"><svg><use href="#phone"/></svg></span><div><div class="nm">Pixel 8</div><div class="s"><span class="dot"></span>Online, over the internet</div></div><a class="btn" href="#">Send</a></div>
+            <div class="r"><span class="ic"><svg><use href="#desk"/></svg></span><div><div class="nm">Studio PC</div><div class="s"><span class="dot"></span>Online, same network</div></div><a class="btn o" href="#">Send</a></div>
+            <div class="r"><span class="ic"><svg><use href="#laptop"/></svg></span><div><div class="nm">ThinkPad</div><div class="s"><span class="dot off"></span>Last seen 2 days ago</div></div></div>
+          </div>
+        </div>
+        <div class="view" id="v2">
+          <div class="ticket">
+            <div class="t"><code>blobaba3k7izs2bomdrckxzhx2dbe6ftr32jugkxnce43zbirpxhtpjliajpnb2hi4d</code><button class="btn o js-copy" data-copy="blobaba3k7izs2bomdrckxzhx2dbe6ftr32jugkxnce43zbirpxhtpjliajpnb2hi4d">Copy</button></div>
+            <div class="q"><svg class="qr" id="qr" viewBox="0 0 25 25" shape-rendering="crispEdges" aria-hidden="true"></svg><p><b>Scan, or open the link</b>Nothing to install on their side.<span class="u">app.dashbeam.net/#blobaba3k7…</span></p></div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="spec" role="tablist" aria-label="Ways to send">
+      <div class="it"><button role="tab" aria-selected="true" aria-controls="v0"><span class="nm">Nearby devices <span class="tag">Recommended</span></span><span class="pm">+</span><span class="d"><span>On the same Wi-Fi, your devices just appear. Pick one, confirm a code the first time, and it’s already sending.</span></span></button></div>
+      <div class="it"><button role="tab" aria-selected="false" aria-controls="v1"><span class="nm">Paired devices</span><span class="pm">+</span><span class="d"><span>Pair once with a short code and they stay paired. Works over the internet, not just the same network. After that it’s one click.</span></span></button></div>
+      <div class="it"><button role="tab" aria-selected="false" aria-controls="v2"><span class="nm">Ticket, link or QR</span><span class="pm">+</span><span class="d"><span>For anyone else: a one-time link, code, or QR. They install nothing. It opens in their browser.</span></span></button></div>
+    </div>
+  </div>
+</section>
+
+<!-- PLATFORMS -->
+<section class="sheet">
+  <h2 class="h2 sh">One Experience. Multiple Platforms.</h2>
+  <p class="lede">Native apps, a terminal client, and a browser build, all speaking the same protocol.</p>
+  <div class="plats sec-body">
+    <article class="plat">
+      <div class="v crop"><span class="c1"></span><span class="c2"></span>
+        <div class="mini"><div class="bar"><i></i><i></i><i></i></div><div class="bd"><div class="seg"><span class="on">Send</span><span>Receive</span></div><div class="drop"><svg><use href="#upload"/></svg><b>Drag &amp; drop</b>or browse to select files or folders</div></div></div>
+      </div>
+      <div class="b"><span class="lbl">Windows · macOS · Linux</span><h3 class="h3">Desktop Applications</h3><p class="txt">Native apps for Windows, macOS, and Linux. Drag, drop, and share files instantly with a full desktop experience.</p><p class="go"><a href="#">Download →</a></p></div>
+    </article>
+    <article class="plat">
+      <div class="v crop"><span class="c1"></span><span class="c2"></span>
+        <div class="mphone"><div class="seg"><span class="on">Send</span><span>Receive</span></div><div class="drop"><svg><use href="#upload"/></svg>or browse to select files or folders</div><span class="full">Browse File</span><span class="full">Browse Folder</span></div>
+      </div>
+      <div class="b"><span class="lbl">Android</span><h3 class="h3">Android Application</h3><p class="txt">Send and receive files on the go from your Android device with a minimalistic interface.</p><p class="go"><a href="#">Download →</a><span class="muted">iOS coming soon</span></p></div>
+    </article>
+    <article class="plat">
+      <div class="v crop"><span class="c1"></span><span class="c2"></span>
+        <div class="term"><div class="cmd"><span><span class="p">❯</span> sendme send demo.gif</span><button class="copy js-copy" data-copy="sendme send demo.gif">Copy</button></div><div class="c">imported demo.gif, 736.28 KiB</div><div class="c">to get this data, use</div><div>sendme receive blobaba3k7iz…</div></div>
+      </div>
+      <div class="b"><span class="lbl">Terminal</span><h3 class="h3">Command Line Interface</h3><p class="txt">Generate tickets in the terminal and share with the desktop app or mobile</p><p class="go"><a href="#">Download →</a></p></div>
+    </article>
+    <article class="plat">
+      <div class="v crop"><span class="c1"></span><span class="c2"></span>
+        <div class="mini"><div class="bar"><i></i><i></i><i></i><span class="addr">app.dashbeam.net</span></div><div class="bd"><div class="drop"><svg><use href="#upload"/></svg><b>Drag &amp; drop</b>or browse</div></div></div>
+      </div>
+      <div class="b"><span class="lbl">Browser</span><h3 class="h3">Web</h3><p class="txt">Transfer files and folders without installing anything. Share with Desktop, Mobile or CLI</p><p class="go"><a href="https://app.dashbeam.net">Open app →</a></p></div>
+    </article>
+  </div>
+</section>
+
+<!-- VIDEO -->
+<section class="sheet">
+  <div class="meta"><span><svg width="14" height="14"><use href="#clock"/></svg>Explained in 6 minutes</span></div>
+  <h2 class="h2 sh">How DashBeam moves files without the cloud</h2>
+  <p class="lede">An independent walkthrough of what happens under the hood.</p>
+  <div class="video sec-body">
+    <div>
+      <div class="player"><img src="assets/alex-hitt-dashbeam-explainer-poster.jpg" alt=""><a class="play" href="https://www.youtube.com/watch?v=K6tHvd79cIw"><svg><use href="#play"/></svg>Play video</a></div>
+      <p class="credit"><span>Video by <a href="https://www.youtube.com/@alexander-hitt">Alex Hitt</a></span><a href="https://www.youtube.com/watch?v=K6tHvd79cIw">Watch on YouTube</a></p>
+    </div>
+    <ol class="chap" id="chap"></ol>
+  </div>
+</section>
+
+<!-- FEATURES -->
+<section class="sheet">
+  <h2 class="h2 sh">Built for everyday file sharing.</h2>
+  <p class="lede">No accounts, no quotas, no ceiling. These are the guarantees behind every transfer.</p>
+  <div class="feats sec-body" id="feats"></div>
+</section>
+
+<!-- COMPARE -->
+<section class="sheet" id="compare">
+  <h2 class="h2 sh">How DashBeam compares</h2>
+  <p class="lede">DashBeam is an open-source alternative to Blip (blip.net) and a LocalSend alternative for the internet, powered by Iroh.</p>
+  <div class="tw sec-body">
+    <table id="cmp">
+      <thead><tr><th scope="col"><span class="cap">The comparison</span></th><th scope="col" class="db">DashBeam</th><th scope="col">Blip</th><th scope="col">LocalSend</th><th scope="col">Magic Wormhole</th><th scope="col">PairDrop</th></tr></thead>
+      <tbody></tbody>
+    </table>
+  </div>
+  <div class="mid"><a class="btn" href="#">All comparisons <span class="ar">→</span></a></div>
+</section>
+
+<!-- COMMUNITY -->
+<section class="sheet">
+  <h2 class="h2 sh">Built To Outlive Us.</h2>
+  <p class="lede" style="max-width:60ch">DashBeam is built in public by contributors around the world. Every line of code is public. Every improvement is shared. Together, we're building a faster, more private way to send files directly between people.</p>
+  <div class="stats">
+    <div class="cell"><b>10.3K</b><span>GitHub stars</span></div>
+    <div class="cell"><b>AGPL-3.0</b><span>Open Source &amp; Community Driven</span></div>
+    <div class="cell"><b>9</b><span>Languages</span></div>
+  </div>
+  <div class="duo">
+    <div class="cell">
+      <div class="head"><h3 class="h3">Join our Community</h3></div>
+      <div class="avs"><img src="assets/dp-one.png" alt=""><img src="assets/dp-two.png" alt=""><img src="assets/dp-three.jpeg" alt=""><img src="assets/dp-four.jpeg" alt=""><img src="assets/dp-five.png" alt=""><img src="assets/dp-six.png" alt=""><span>+ 65 Others</span></div>
+      <p class="txt">Open source is our way of giving back to the community and making sure what we're building outlives us.</p>
+      <p class="txt">Interact with us directly, suggest features, report bugs, get updates early, and help shape the future of file sharing.</p>
+      <div class="row-btns"><a class="btn" href="https://discord.gg/xwb7z22Eve"><svg width="16" height="16"><use href="#discord"/></svg>Join us on Discord</a><a class="btn o" href="https://github.com/tonyantony300/dashbeam"><svg width="15" height="15"><use href="#gh"/></svg>10.3k stars</a></div>
+    </div>
+    <div class="cell">
+      <div class="head"><h3 class="h3">Support Free &amp; Open Source Software</h3></div>
+      <span class="badge"><span class="sq"></span>AGPL 3.0 · No ads · No tracking</span>
+      <p class="txt">DashBeam is 100% free, open source, and built without ads or paywalls. If you find it useful, consider supporting its development. Every donation helps keep the project free, independent, and actively maintained.</p>
+      <div class="row-btns"><a class="btn o" href="#"><span class="bmc"></span>Buy Me a Coffee</a><a class="btn o" href="#"><svg class="ghs"><use href="#heart"/></svg>GitHub Sponsors</a><a class="btn o" href="#"><span class="kofi"></span>Ko-fi</a></div>
+    </div>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section class="sheet">
+  <h2 class="h2 sh">Frequently Asked Questions</h2>
+  <p class="lede">How transfers work, what they cost, and what leaves your machine.</p>
+  <div class="sec-body">
+    <div class="faq" id="faq"></div>
+    <div class="faq-foot"><div class="cell">Still stuck? Contact us</div><a class="btn lg" href="#">Contact Us <span class="ar">↗</span></a></div>
+    <div class="mid"><button class="btn" id="more" aria-expanded="false">View more questions <span class="ar">+</span></button></div>
+  </div>
+</section>
+
+<!-- FINAL -->
+<section class="sheet">
+  <div class="final">
+    <div>
+      <h2 class="h2">Send files directly to anyone, anywhere.</h2>
+      <p class="lede q">It's like a private, one-time AirDrop link for anyone, anywhere.</p>
+      <div class="row-btns"><a class="btn lg" href="#"><img class="os" src="assets/applelogo.svg" alt="">Download for Mac</a><a class="btn lg o" href="https://app.dashbeam.net">Send now <span class="ar">→</span></a></div>
+    </div>
+    <div class="shot done">
+      <div class="app">
+        <div class="bar"><i></i><i></i><i></i><span>DashBeam</span></div>
+        <div class="bd">
+          <div class="seg"><span>Send</span><span class="on">Receive</span></div>
+          <h4>Receive</h4>
+          <div class="fl"><div class="top"><span class="fi"><svg><use href="#film"/></svg></span><div><div class="fn">wedding-film-final.mov</div><div class="fs">18.4 of 18.4 GB</div></div></div><div class="pbar"><i style="width:100%"></i></div><div class="pst"><span class="ok">Verified · BLAKE3</span><span>100%</span></div></div>
+        </div>
+      </div>
+      <div class="phone"><div class="seg"><span class="on">Send</span><span>Receive</span></div><h4>Sent</h4><div class="fl"><div class="top"><span class="fi"><svg><use href="#film"/></svg></span><div><div class="fn">wedding-film…</div><div class="fs">18.4 GB</div></div></div><div class="pbar"><i style="width:100%"></i></div></div></div>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer class="sheet">
+  <div class="fgrid">
+    <div class="fbrand">
+      <a class="brand" href="#"><img src="assets/Altsendmelogo.png" alt="">DashBeam</a>
+      <p class="q">Send files directly to anyone, anywhere.</p>
+      <p class="s">Built on <a href="https://www.iroh.computer">iroh</a></p>
+      <p class="s">Formerly known as AltSendme (Alt Send Me, alt-sendme)</p>
+      <div class="soc"><a href="https://github.com/tonyantony300/dashbeam" aria-label="Source Code"><svg><use href="#gh"/></svg></a><a href="https://discord.gg/xwb7z22Eve" aria-label="Discord"><svg><use href="#discord"/></svg></a></div>
+    </div>
+    <div class="fcolx"><h4 class="cap">Product</h4><ul><li><a href="#">How it works</a></li><li><a href="#">Downloads</a></li><li><a href="#">Compare</a></li><li><a href="#">Report Issue</a></li></ul></div>
+    <div class="fcolx"><h4 class="cap">Compare</h4><ul><li><a href="#">vs LocalSend</a></li><li><a href="#">vs Blip</a></li><li><a href="#">vs Magic Wormhole</a></li><li><a href="#">vs PairDrop</a></li><li><a href="#">vs WeTransfer</a></li><li><a href="#">vs AirDrop</a></li></ul></div>
+    <div class="fcolx"><h4 class="cap">Community</h4><ul><li><a href="#">Source Code</a></li><li><a href="#">Discord</a></li><li><a href="#">Contact Us</a></li></ul></div>
+    <div class="fcolx"><h4 class="cap">Support</h4><ul><li><a href="#">Buy Me a Coffee</a></li><li><a href="#">GitHub Sponsors</a></li><li><a href="#">Ko-fi</a></li></ul></div>
+  </div>
+  <div class="legal"><span>©GNU Affero General Public License v3.0</span><span><a href="#">Privacy Policy</a></span><span>Website designed by <a href="#">ShravanKumar PS</a></span></div>
+  <div class="band" id="band" aria-hidden="true"></div>
+</footer>
+
+<script>
+{
+  const root = document.documentElement;
+
+  /* theme */
+  const tb = document.getElementById("theme");
+  const paint = () => tb.querySelector("use").setAttribute("href", root.classList.contains("dark") ? "#sun" : "#moon");
+  paint();
+  tb.addEventListener("click", () => {
+    root.classList.toggle("dark");
+    try { localStorage.setItem("db2-theme", root.classList.contains("dark") ? "dark" : "light"); } catch (e) {}
+    paint();
+  });
+
+  /* download menu */
+  const dlb = document.getElementById("dlb"), dlm = document.getElementById("dlm");
+  dlb.addEventListener("click", e => { e.stopPropagation(); dlb.setAttribute("aria-expanded", dlm.classList.toggle("open")); });
+  document.addEventListener("click", () => { dlm.classList.remove("open"); dlb.setAttribute("aria-expanded", "false"); });
+  document.addEventListener("keydown", e => { if (e.key === "Escape") dlm.classList.remove("open"); });
+
+  /* hero: one transfer, played once */
+  const shot = document.getElementById("shot");
+  const bars = shot.querySelectorAll(".js-bar"), sent = shot.querySelector(".js-sent"), pct = shot.querySelector(".js-pct");
+  const render = p => { bars.forEach(b => b.style.width = (p * 100) + "%"); sent.textContent = (18.4 * p).toFixed(1); pct.textContent = Math.round(p * 100) + "%"; };
+  if (matchMedia("(prefers-reduced-motion: reduce)").matches) { render(1); shot.classList.add("done"); }
+  else {
+    const t0 = performance.now() + 600, D = 4200;
+    const tick = now => {
+      const t = Math.min(1, Math.max(0, (now - t0) / D));
+      render(t < .5 ? 2 * t * t : 1 - Math.pow(-2 * t + 2, 2) / 2);
+      if (t < 1) requestAnimationFrame(tick); else shot.classList.add("done");
+    };
+    requestAnimationFrame(tick);
+  }
+
+  /* ways to send: spec rows drive the viewer */
+  const tabs = [...document.querySelectorAll('.spec [role="tab"]')];
+  const vt = document.getElementById("vt");
+  const names = ["Nearby devices", "Paired devices", "Ticket, link or QR"];
+  let cur = 0;
+  const select = (i, focus) => {
+    cur = i;
+    tabs.forEach((t, j) => {
+      t.setAttribute("aria-selected", i === j); t.tabIndex = i === j ? 0 : -1;
+      document.getElementById(t.getAttribute("aria-controls")).classList.toggle("on", i === j);
+    });
+    vt.textContent = names[i];
+    if (focus) tabs[i].focus();
+  };
+  tabs.forEach((t, i) => {
+    t.addEventListener("click", () => select(i));
+    t.addEventListener("keydown", e => {
+      if (e.key === "ArrowDown") { e.preventDefault(); select((i + 1) % 3, true); }
+      if (e.key === "ArrowUp") { e.preventDefault(); select((i + 2) % 3, true); }
+    });
+  });
+  document.getElementById("next").addEventListener("click", () => select((cur + 1) % 3));
+  select(0);
+
+  /* decorative QR */
+  { const svg = document.getElementById("qr"); let s = 11, o = "";
+    const rnd = () => (s = (s * 9301 + 49297) % 233280) / 233280;
+    const inF = (x, y) => (x < 8 && y < 8) || (x > 16 && y < 8) || (x < 8 && y > 16);
+    for (let y = 0; y < 25; y++) for (let x = 0; x < 25; x++) if (!inF(x, y) && rnd() > .52) o += `<rect x="${x}" y="${y}" width="1" height="1" fill="#0A0A0A"/>`;
+    for (const [x, y] of [[0, 0], [18, 0], [0, 18]]) o += `<rect x="${x}" y="${y}" width="7" height="7" fill="#0A0A0A"/><rect x="${x + 1}" y="${y + 1}" width="5" height="5" fill="#fff"/><rect x="${x + 2}" y="${y + 2}" width="3" height="3" fill="#0A0A0A"/>`;
+    svg.innerHTML = o; }
+
+  /* copy */
+  document.querySelectorAll(".js-copy").forEach(b => b.addEventListener("click", async () => {
+    try { await navigator.clipboard.writeText(b.dataset.copy); } catch (e) {}
+    const w = b.textContent; b.textContent = "Copied"; setTimeout(() => b.textContent = w, 1400);
+  }));
+
+  /* video chapters (link out: the viewer blocks embedded players) */
+  const chapters = [
+    [18, "0:18", "No cloud, no size cap", "Device to device. Nothing ever sits on a server."],
+    [74, "1:14", "Finds devices on your Wi-Fi", "Nearby devices just appear. No codes to copy."],
+    [98, "1:38", "Every chunk is verified", "BLAKE3 checks every piece, so nothing arrives corrupted."],
+    [142, "2:22", "Works across the internet", "Send a link or QR. An encrypted relay gets past firewalls."],
+    [162, "2:42", "Switch networks mid-transfer", "Go from Wi-Fi to 5G and the transfer keeps going."],
+    [221, "3:41", "Your own devices skip the prompt", "Pair once. After that, files land straight in a folder."],
+  ];
+  document.getElementById("chap").innerHTML = chapters.map(([t, ts, h, d]) =>
+    `<li><a href="https://www.youtube.com/watch?v=K6tHvd79cIw&amp;t=${t}s"><span class="tm">${ts}</span><b>${h}</b><span class="d">${d}</span></a></li>`).join("");
+
+  /* features */
+  const groups = [
+    ["Performance", [["Any File, Any Size.", "Send files or whole folders of any size, verified end-to-end with BLAKE3 integrity checks."], ["Multi-Gigabit Speeds.", "Saturates fast local and remote connections for lightning-quick transfers."], ["Resumable &amp; Multi-Peer.", "Interrupted transfers pick up where they left off, and one send can reach many peers at once."]]],
+    ["Connectivity", [["Dial by Key.", "Connect using a device's identity, not its IP address."], ["Roaming.", "Switch Wi-Fi, cellular, or networks mid-transfer without dropping the connection."], ["Self-Host Relays.", "Run your own relay for unthrottled remote transfers (Settings → Infra)."]]],
+    ["Other", [["Preview &amp; History.", "See what's inside before you download, and keep a local log of every transfer."], ["Advanced Debug Mode.", "Opt-in diagnostics show exactly what's happening under the hood."], ["Lightweight &amp; Free.", "Small installs, open source, and no limits."]]],
+  ];
+  document.getElementById("feats").innerHTML = groups.map(([g, items]) =>
+    `<div class="fcol"><div class="hd"><span class="sq"></span><span class="cap">${g}</span></div>${items.map(([h, d]) => `<div class="it"><h3>${h}</h3><p class="txt">${d}</p></div>`).join("")}</div>`).join("");
+
+  /* comparison */
+  const Y = n => ({ k: "y", n }), N = n => ({ k: "n", n }), T = s => ({ k: "t", s }), P = n => ({ k: "p", n });
+  const rows = [
+    ["Connectivity"],
+    ["Networking stack", T("QUIC via Iroh"), T("Unknown"), T("HTTPS/REST over TCP"), T("encrypted TCP"), T("WebRTC/DTLS (SCTP)")],
+    ["Works over the internet", Y(), Y(), P("LAN only"), Y(), Y()],
+    ["Saturates gigabit connections", Y(), Y(), Y("LAN only"), Y("when direct"), N("SCTP/browser ceiling")],
+    ["Discover devices on LAN", Y(), N(), Y(), N(), Y("same public IP, via its server")],
+    ["Persistent paired devices", Y(), Y("account"), N(), N(), Y()],
+    ["Features and limits"],
+    ["Open source", Y(), N(), Y(), Y(), Y()],
+    ["No account required", Y(), N(), Y(), Y(), Y()],
+    ["End-to-end encryption", Y(), Y(), Y(), Y(), Y()],
+    ["Send folders", Y(), Y(), Y(), Y(), Y("CLI only, not in browser")],
+    ["Resumable transfers", Y(), Y(), N("open feature request, unshipped"), N(), N()],
+    ["Roaming mid-transfer", Y(), N(), N(), N(), N()],
+    ["Send to multiple receivers", Y("broadcast"), N(), Y(), Y(), N()],
+    ["Unlimited file size", Y(), Y(), Y(), Y(), P("Limited by browser memory")],
+    ["Platforms", T("CLI + desktop + mobile + web"), T("Desktop + mobile (no web/CLI)"), T("Desktop + mobile (no web/CLI)"), T("CLI only"), T("Web")],
+    ["The catch"],
+    ["", T("WIP"), T("Closed source; data handling cannot be audited"), T("Same-network only, no resume"), T("CLI-only; GUI front-ends are separate, community-maintained"), T("WebRTC/SCTP throughput ceiling; browser memory limits")],
+  ];
+  const cell = (v, i) => {
+    const db = i === 0 ? "db " : "";
+    if (v.k === "t") return `<td class="${db}tx">${v.s}</td>`;
+    if (v.k === "y") return `<td class="${db}"><span class="y"><span>Yes${v.n ? ` <span class="note">(${v.n})</span>` : ""}</span></span></td>`;
+    if (v.k === "n") return `<td class="${db}"><span class="n">No${v.n ? ` <span class="note">(${v.n})</span>` : ""}</span></td>`;
+    return `<td class="${db}"><span class="p">${v.n}</span></td>`;
+  };
+  document.querySelector("#cmp tbody").innerHTML = rows.map(r => r.length === 1
+    ? `<tr class="sect"><th colspan="6" scope="colgroup"><span class="cap">${r[0]}</span></th></tr>`
+    : `<tr><th scope="row">${r[0]}</th>${r.slice(1).map(cell).join("")}</tr>`).join("");
+
+  /* faq */
+  const faqs = [
+    ["What is DashBeam and how does it work?", 'DashBeam is an open-source peer-to-peer file transfer app for desktop, Android, web, and CLI. It lets you send files and folders anywhere in the world with no accounts and no cloud storage. It is built on the <a href="https://www.iroh.computer">Iroh networking stack</a> and uses ticket-based sharing with NAT hole punching and encrypted relay fallback.'],
+    ["Is DashBeam free to use?", "Yes. DashBeam is free and open source (AGPL-3.0) with no file size limits, no upload quotas, and no accounts. If you benefit from this work, consider supporting development through Buy Me a Coffee or GitHub Sponsors."],
+    ["What file types can I transfer with DashBeam?", "You can transfer anything: images, videos, documents, folders, and more. Integrity checks use BLAKE3 on both ends, so files are verified during send and receive. Transfers are resumable if interrupted."],
+    ["How secure is my data when using DashBeam?", "DashBeam uses end-to-end encryption with QUIC + TLS 1.3. Files go directly between devices and are not stored on a cloud server. Relays only see encrypted traffic. Tickets authenticate the intended sender before a transfer starts."],
+    ["How does DashBeam compare to FilePizza, Wormhole, and PairDrop?", 'Unlike browser-only WebRTC tools, DashBeam is a native app (plus Android, web, and CLI) built on Iroh/QUIC. You can send large files and full folders with pause/resume, fewer browser limits, and BLAKE3-verified streaming. See our <a href="#compare">full comparison</a> for details.'],
+    ["Do I need an internet connection to use DashBeam?", "A network connection is required so devices can reach each other. On the same LAN/Wi-Fi, full internet is not required. Across different networks, internet is used for hole punching or encrypted relay fallback, so DashBeam works over the internet, not only on local Wi-Fi."],
+    ["Is DashBeam a LocalSend alternative for the internet?", 'Yes. LocalSend is excellent for nearby devices on the same local network. DashBeam is built for the same frictionless feel across any network, local or across the internet, using Iroh tickets, QUIC encryption, and optional relays. Compare them on our <a href="#">LocalSend comparison page</a>.'],
+    ["Is DashBeam an open-source Blip (blip.net) alternative?", 'Yes. DashBeam is a free, open-source alternative to Blip (blip.net): unlimited file size, no accounts, end-to-end encrypted peer-to-peer transfers, and apps for Windows, macOS, Linux, Android, and the web. See <a href="#">DashBeam vs Blip</a>.'],
+    ["Is DashBeam the same as AltSendme / Alt Send Me / alt-sendme?", "Yes. DashBeam is the new name for AltSendme (also known as Alt Send Me, alt-sendme, and Altsendme). It is the same open-source project, the same GitHub repository, and the same peer-to-peer file transfer product."],
+  ];
+  const fq = ([q, a]) => `<details><summary>${q}</summary><div class="a">${a}</div></details>`;
+  document.getElementById("faq").innerHTML = faqs.slice(0, 6).map(fq).join("") + `<div class="extra" id="extra">${faqs.slice(6).map(fq).join("")}</div>`;
+  const more = document.getElementById("more"), extra = document.getElementById("extra");
+  more.addEventListener("click", () => {
+    const o = extra.classList.toggle("open");
+    more.setAttribute("aria-expanded", o);
+    more.innerHTML = o ? 'View fewer questions <span class="ar">−</span>' : 'View more questions <span class="ar">+</span>';
+    texture();
+  });
+
+  /* margin texture: characters from the ticket alphabet, in drifting bands */
+  const ALPHA = "abcdefghijklmnopqrstuvwxyz234567";
+  const gen = (cols, lines, seed, flip) => {
+    let s = seed; const rnd = () => (s = (s * 16807) % 2147483647) / 2147483647;
+    let out = "";
+    for (let y = 0; y < lines; y++) {
+      let line = "";
+      const band = Math.max(0, .45 + .55 * Math.sin(y / 23 + seed) * Math.cos(y / 61 - seed * .3));
+      for (let x = 0; x < cols; x++) {
+        const xx = flip ? cols - x : x;
+        const d = band * (.35 + .65 * Math.max(0, Math.sin(xx / 5.5 + y / 17 + seed)));
+        const r = rnd();
+        line += r < d * .9 ? ALPHA[Math.floor(rnd() * 32)] : r < d * 1.1 ? "·" : " ";
+      }
+      out += line + "\n";
+    }
+    return out;
+  };
+  const texL = document.getElementById("texL"), texR = document.getElementById("texR"), band = document.getElementById("band");
+  const texture = () => {
+    const sheet = document.querySelector(".sheet").getBoundingClientRect();
+    const gw = Math.floor(sheet.left - 8);
+    const H = document.documentElement.scrollHeight, lines = Math.ceil(H / 11.55);
+    if (gw > 20) {
+      const cols = Math.floor(gw / 6.62);
+      texL.style.width = texR.style.width = gw + "px";
+      texL.textContent = gen(cols, lines, 7, false);
+      texR.textContent = gen(cols, lines, 13, true);
+    } else { texL.textContent = texR.textContent = ""; }
+    band.textContent = gen(Math.ceil(band.clientWidth / 6.62) + 2, 8, 29, false);
+  };
+  let rt; addEventListener("resize", () => { clearTimeout(rt); rt = setTimeout(texture, 150); });
+  document.fonts.ready.then(texture);
+  texture();
+}
+</script>
+</body>
+</html>

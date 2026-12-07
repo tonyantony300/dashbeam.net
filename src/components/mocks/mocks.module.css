@@ -1,0 +1,570 @@
+/*
+  Drawn copies of the DashBeam app, used as product shots. They keep the app's
+  own rounded, zinc look on purpose: against the square page they read like a
+  photographed product rather than part of the layout.
+*/
+
+/* ----------------------------------------------------------- desktop app */
+.app {
+  background: #fff;
+  color: #18181b;
+  border: 1px solid #e4e4e7;
+  border-radius: 12px;
+  box-shadow: var(--shadow-card-lift);
+  overflow: hidden;
+}
+.bar {
+  display: flex;
+  align-items: center;
+  gap: 0.5em;
+  padding: 0.85em 1em;
+  border-bottom: 1px solid #eeeef0;
+}
+.bar i {
+  width: 0.75em;
+  height: 0.75em;
+  border-radius: 50%;
+  background: #e4e4e7;
+}
+.barTitle {
+  margin: 0 auto;
+  font-size: 0.85em;
+  color: #71717a;
+}
+.body {
+  padding: 1.6em 2em 1.8em;
+}
+.foot {
+  display: flex;
+  justify-content: space-between;
+  padding: 0.7em 1em;
+  border-top: 1px solid #eeeef0;
+  font-size: 0.78em;
+  color: #a1a1aa;
+}
+
+/* segmented Send / Receive control */
+.seg {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  background: #f4f4f5;
+  border-radius: 0.6em;
+  padding: 0.28em;
+  font-size: 0.9em;
+}
+.seg span {
+  text-align: center;
+  padding: 0.45em;
+  border-radius: 0.45em;
+  color: #71717a;
+}
+.seg .on {
+  background: #fff;
+  color: #18181b;
+  box-shadow: 0 1px 2px rgb(0 0 0 / 0.08);
+  font-weight: 500;
+}
+
+.title {
+  margin-top: 1.4em;
+  text-align: center;
+  font-weight: 600;
+  font-size: 1.15em;
+}
+.sub {
+  margin-top: 0.3em;
+  text-align: center;
+  font-size: 0.85em;
+  color: #71717a;
+}
+
+/* a file row with progress */
+.file {
+  margin-top: 1.3em;
+  border: 1px solid #e4e4e7;
+  border-radius: 0.7em;
+  padding: 1em 1.1em;
+}
+.fileTop {
+  display: flex;
+  align-items: center;
+  gap: 0.8em;
+  min-width: 0;
+}
+.fileIcon {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 2.3em;
+  height: 2.3em;
+  border-radius: 0.5em;
+  background: #f4f4f5;
+  color: #3f3f46;
+}
+.fileIcon svg {
+  width: 1.2em;
+  height: 1.2em;
+}
+.fileName {
+  font-weight: 500;
+  line-height: 1.25;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.fileSize {
+  font-size: 0.86em;
+  color: #71717a;
+}
+.track {
+  margin-top: 1em;
+  height: 0.4em;
+  background: #f4f4f5;
+  border-radius: 9px;
+  overflow: hidden;
+}
+.fill {
+  display: block;
+  height: 100%;
+  background: #18181b;
+  border-radius: 9px;
+}
+.status {
+  margin-top: 0.75em;
+  display: flex;
+  justify-content: space-between;
+  gap: 1em;
+  font-size: 0.84em;
+  color: #71717a;
+}
+.ok {
+  color: #2f7d4a;
+}
+
+.btns {
+  display: flex;
+  justify-content: center;
+  margin-top: 1.4em;
+}
+.btns span {
+  background: #18181b;
+  color: #fff;
+  font-size: 0.82em;
+  padding: 0.65em 1.1em;
+}
+.btns span:first-child {
+  border-radius: 0.45em 0 0 0.45em;
+  border-right: 1px solid #3f3f46;
+}
+.btns span:last-child {
+  border-radius: 0 0.45em 0.45em 0;
+}
+
+/* dashed drop zone */
+.drop {
+  margin-top: 1em;
+  border: 1.5px dashed #d4d4d8;
+  border-radius: 0.6em;
+  padding: 1.8em 0.8em;
+  text-align: center;
+  color: #71717a;
+}
+.drop svg {
+  width: 1.6em;
+  height: 1.6em;
+  margin: 0 auto 0.6em;
+  color: #3f3f46;
+}
+.drop b {
+  display: block;
+  font-weight: 500;
+  color: #18181b;
+}
+
+/* ---------------------------------------------------------------- phone */
+/* No position here: module CSS is unlayered and would beat Tailwind's
+   absolute/relative utilities, so PhoneApp sets position through classes. */
+.phone {
+  aspect-ratio: 9 / 18.5;
+  background: #fff;
+  color: #18181b;
+  border: 1px solid #d4d4d8;
+  border-radius: 2.2em;
+  box-shadow: var(--shadow-card-lift);
+  padding: 2.4em 0.9em 0.9em;
+}
+.phone::before {
+  content: "";
+  position: absolute;
+  top: 1em;
+  left: 50%;
+  translate: -50% 0;
+  width: 30%;
+  height: 0.6em;
+  border-radius: 9px;
+  background: #e4e4e7;
+}
+.phone .file {
+  padding: 0.8em;
+}
+.saved {
+  margin-top: 1em;
+  text-align: center;
+  font-size: 0.9em;
+  color: #71717a;
+}
+/* A phone cut off at the bottom edge of its frame. */
+.cropped {
+  border-bottom: 0;
+  border-bottom-left-radius: 0;
+  border-bottom-right-radius: 0;
+  aspect-ratio: 9 / 15;
+}
+.full {
+  display: block;
+  margin-top: 0.5em;
+  padding: 0.55em;
+  border-radius: 0.45em;
+  background: #18181b;
+  color: #fff;
+  text-align: center;
+}
+
+/* --------------------------------------------------- tile-sized variants */
+.mini {
+  width: 100%;
+  background: #fff;
+  color: #18181b;
+  border: 1px solid #e4e4e7;
+  border-bottom: 0;
+  border-radius: 9px 9px 0 0;
+  box-shadow: var(--shadow-card-lift);
+  font-size: 10px;
+}
+.mini .bar {
+  padding: 8px 10px;
+  gap: 4px;
+}
+.mini .bar i {
+  width: 7px;
+  height: 7px;
+}
+.mini .body {
+  padding: 14px;
+}
+.addr {
+  flex: 1;
+  margin-left: 8px;
+  padding: 2px 8px;
+  border-radius: 4px;
+  background: #f4f4f5;
+  font: 9.5px/1.6 var(--ff-mono), ui-monospace, monospace;
+  color: #71717a;
+}
+
+.term {
+  width: 100%;
+  background: #0a0a0a;
+  color: #d4d4d0;
+  border-radius: 9px 9px 0 0;
+  box-shadow: var(--shadow-card-lift);
+  padding: 12px 12px 16px;
+  overflow: hidden;
+  font: 10.5px/1.75 var(--ff-mono), ui-monospace, monospace;
+}
+.term > div > div,
+.cmd > span {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.prompt {
+  color: #e08b4f;
+}
+.dim {
+  color: #8a8a90;
+}
+.cmd {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+}
+.copy {
+  font: 500 10.5px/1 var(--ff-sans), ui-sans-serif, sans-serif;
+  color: #d4d4d0;
+  border: 1px solid #3f3f46;
+  padding: 5px 7px;
+  cursor: pointer;
+}
+.copy:hover {
+  color: #fff;
+  border-color: #8a8a90;
+}
+
+/* -------------------------------------------------------- ways to send */
+.radar {
+  position: relative;
+  aspect-ratio: 1.25;
+}
+.ring {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  translate: -50% -50%;
+  aspect-ratio: 1;
+  border: 1px dashed var(--sheet-line);
+  border-radius: 50%;
+}
+.me {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  translate: -50% -50%;
+  text-align: center;
+  font-size: 13px;
+  color: var(--muted-foreground);
+}
+.me img {
+  width: 40px;
+  height: 40px;
+  margin: 0 auto 8px;
+}
+.device {
+  position: absolute;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 12px 8px 9px;
+  background: var(--card);
+  border: 1px solid var(--sheet-line);
+  font-size: 13.5px;
+  white-space: nowrap;
+}
+.device svg {
+  width: 15px;
+  height: 15px;
+  color: var(--muted-foreground);
+}
+.picked {
+  border-color: var(--foreground);
+}
+.confirm {
+  position: absolute;
+  left: 50%;
+  bottom: 0;
+  translate: -50% 0;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 14px;
+  background: var(--card);
+  border: 1px solid var(--sheet-line);
+  font-size: 13.5px;
+  color: var(--muted-foreground);
+  white-space: nowrap;
+}
+.code {
+  font: 15px/1 var(--ff-mono), ui-monospace, monospace;
+  letter-spacing: 0.1em;
+  color: var(--foreground);
+}
+
+.list {
+  background: var(--card);
+  border: 1px solid var(--sheet-line);
+}
+.listHead {
+  padding: 12px 14px;
+  border-bottom: 1px solid var(--border);
+}
+.row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 14px;
+}
+.row + .row {
+  border-top: 1px solid var(--border);
+}
+.rowIcon {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 36px;
+  height: 36px;
+  background: var(--muted);
+  color: var(--muted-foreground);
+}
+.rowIcon svg {
+  width: 17px;
+  height: 17px;
+}
+.rowName {
+  font-weight: 500;
+}
+.rowState {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  font-size: 13px;
+  color: var(--muted-foreground);
+}
+.dot {
+  width: 7px;
+  height: 7px;
+  background: #2f7d4a;
+}
+.dotOff {
+  background: var(--sheet-line);
+}
+.rowSend {
+  margin-left: auto;
+  padding: 8px 14px;
+  font-size: 13.5px;
+  font-weight: 500;
+  background: var(--primary);
+  color: var(--primary-foreground);
+}
+.rowSendQuiet {
+  background: var(--card);
+  color: var(--foreground);
+  border: 1px solid var(--sheet-line);
+}
+
+.ticket {
+  background: var(--card);
+  border: 1px solid var(--sheet-line);
+}
+.ticketTop {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 12px 12px 12px 14px;
+  border-bottom: 1px solid var(--border);
+}
+.ticketCode {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font: 12.5px/1.4 var(--ff-mono), ui-monospace, monospace;
+  color: var(--secondary-foreground);
+}
+.ticketCopy {
+  padding: 7px 12px;
+  font-size: 13px;
+  font-weight: 500;
+  border: 1px solid var(--sheet-line);
+  background: var(--card);
+  cursor: pointer;
+}
+.ticketCopy:hover {
+  border-color: var(--muted-foreground);
+}
+.qrRow {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  padding: 16px 14px;
+  font-size: 14px;
+  color: var(--muted-foreground);
+}
+.qr {
+  flex: none;
+  width: 116px;
+  height: 116px;
+  padding: 7px;
+  background: #fff;
+  border: 1px solid var(--border);
+}
+.qrRow b {
+  display: block;
+  margin-bottom: 4px;
+  font-weight: 500;
+  color: var(--foreground);
+}
+.url {
+  display: block;
+  margin-top: 8px;
+  font: 12px/1.4 var(--ff-mono), ui-monospace, monospace;
+  color: var(--copper);
+}
+
+@media (max-width: 600px) {
+  .radar {
+    aspect-ratio: 0.9;
+  }
+  .device {
+    font-size: 12px;
+    padding: 6px 9px 6px 7px;
+  }
+  .me {
+    font-size: 12px;
+  }
+  .me img {
+    width: 32px;
+    height: 32px;
+  }
+  .confirm {
+    font-size: 12.5px;
+    padding: 8px 10px;
+  }
+}
+
+/* ----------------------------------------------------------- dark mode */
+:global(.dark) .app,
+:global(.dark) .phone,
+:global(.dark) .mini {
+  background: #18181b;
+  color: #f4f4f5;
+  border-color: #2e2e33;
+}
+:global(.dark) .bar,
+:global(.dark) .foot {
+  border-color: #27272a;
+}
+:global(.dark) .bar i,
+:global(.dark) .phone::before {
+  background: #3f3f46;
+}
+:global(.dark) .seg,
+:global(.dark) .track,
+:global(.dark) .fileIcon,
+:global(.dark) .addr {
+  background: #27272a;
+}
+:global(.dark) .fileIcon {
+  color: #d4d4d8;
+}
+:global(.dark) .seg .on {
+  background: #3f3f46;
+  color: #fff;
+}
+:global(.dark) .file {
+  border-color: #3f3f46;
+}
+:global(.dark) .fill,
+:global(.dark) .btns span,
+:global(.dark) .full {
+  background: #f4f4f5;
+  color: #18181b;
+}
+:global(.dark) .btns span:first-child {
+  border-color: #d4d4d8;
+}
+:global(.dark) .drop {
+  border-color: #3f3f46;
+}
+:global(.dark) .drop svg,
+:global(.dark) .drop b {
+  color: #e4e4e7;
+}
+:global(.dark) .ok {
+  color: #5dbb7e;
+}
+:global(.dark) .term {
+  border: 1px solid #2e2e33;
+  border-bottom: 0;
+}

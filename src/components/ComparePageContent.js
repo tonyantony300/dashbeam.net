@@ -1,10 +1,11 @@
 "use client";
 
 import { useLocale, useTranslations } from "next-intl";
-import { ArrowRight } from "@phosphor-icons/react";
+import { ArrowRight } from "lucide-react";
 import { Link } from "@/i18n/navigation";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
+import FinalCta from "@/components/FinalCta";
 import PageHero from "@/components/PageHero";
 import { Section, SectionOpener } from "@/components/Section";
 import ComparisonMatrix, {
@@ -12,52 +13,71 @@ import ComparisonMatrix, {
   status,
   text,
 } from "@/components/ComparisonMatrix";
+import {
+  Accordion,
+  AccordionItem,
+  AccordionPanel,
+  AccordionTrigger,
+} from "@/components/ui/accordion";
 import { buildCompareHubTable } from "@/lib/compareHubTable";
 import {
   buildLocalsendFaqs,
   buildWormholeFaqs,
   buildPairdropFaqs,
 } from "@/constants/compareFaqs";
+import { cn } from "@/lib/utils";
 import { tx } from "@/lib/tx";
 import { rivalsForLocale } from "@/content/rivals";
 
-export function PageShell({ children }) {
+/**
+ * Header, a stack of sheets, footer. With `finalCta` the page closes on the
+ * landing page's last sheet, and the footer drops its headline so the promise
+ * isn't printed twice in a row.
+ */
+export function PageShell({ children, finalCta = false }) {
   return (
     <div className="flex min-h-screen flex-col bg-background">
       <Header />
-      <main className="flex w-full flex-1 flex-col font-sans">{children}</main>
-      <Footer />
+      <main className="flex w-full flex-1 flex-col font-sans">
+        {children}
+        {finalCta ? <FinalCta /> : null}
+      </main>
+      <Footer showHeadline={!finalCta} />
     </div>
   );
 }
 
+/**
+ * One side of the "which one should I use" verdict: a titled cell whose
+ * reasons are ruled rows. DashBeam's side is the highlighted one, with a muted
+ * header strip and copper markers; the rival's markers are ink, the same
+ * pairing the comparison table uses.
+ */
 export function WhenList({ title, items, highlighted }) {
   return (
-    <div
-      className={`rounded-card border p-6 shadow-card md:p-8 ${
-        highlighted
-          ? "border-brand-brown/40 bg-secondary/40"
-          : "border-border bg-card"
-      }`}
-    >
-      <h3
-        className={`font-sans text-lg font-semibold tracking-[-0.01em] md:text-xl ${
-          highlighted ? "text-brand-brown" : "text-foreground"
-        }`}
+    <div className="flex flex-col border border-border bg-card">
+      <div
+        className={cn(
+          "flex items-center gap-2.5 border-b border-border px-5 py-4 md:px-6",
+          highlighted && "bg-muted",
+        )}
       >
-        {title}
-      </h3>
-      <ul className="mt-5 flex flex-col gap-3">
+        <h3 className="font-sans text-lg font-medium tracking-[-0.02em] text-foreground md:text-xl">
+          {title}
+        </h3>
+      </div>
+      <ul className="px-5 md:px-6">
         {items.map((item) => (
           <li
+            className="flex gap-3.5 border-t border-border py-4 font-sans text-[15px] leading-relaxed text-muted-foreground first:border-t-0"
             key={item}
-            className="flex gap-3 font-sans text-sm leading-relaxed text-muted-foreground md:text-base"
           >
             <span
-              className={`mt-2 h-1.5 w-1.5 shrink-0 rounded-full ${
-                highlighted ? "bg-brand-brown" : "bg-foreground"
-              }`}
               aria-hidden="true"
+              className={cn(
+                "mt-[9px]",
+                highlighted ? "marker" : "size-[7px] shrink-0 bg-foreground",
+              )}
             />
             <span>{item}</span>
           </li>
@@ -67,68 +87,126 @@ export function WhenList({ title, items, highlighted }) {
   );
 }
 
+/** The two verdict cells side by side: the rival first, DashBeam second. */
+export function WhenGrid({ children }) {
+  return <div className="grid gap-2.5 md:grid-cols-2">{children}</div>;
+}
+
+/**
+ * Questions as an accordion of ruled cells, set like the landing page FAQ.
+ * Closed answers stay in the page (hidden until found), so find-in-page and
+ * crawlers still reach them. An odd last question spans both columns so the
+ * grid closes on a full row.
+ */
 export function FaqList({ items }) {
   return (
-    <div className="overflow-hidden rounded-card border border-border bg-card shadow-card">
-      {items.map((item, index) => (
-        <div
+    <Accordion className="grid items-start gap-2.5 md:grid-cols-2" multiple>
+      {items.map((item) => (
+        <AccordionItem
+          className="border border-border bg-card transition-colors last:border-b data-[panel-open]:bg-muted md:[&:last-child:nth-child(odd)]:col-span-2"
           key={item.q}
-          className={`p-6 md:p-8 ${
-            index < items.length - 1 ? "border-b border-border" : ""
-          }`}
+          value={item.q}
         >
-          <h3 className="font-sans text-base font-semibold tracking-[-0.01em] text-foreground md:text-lg">
+          <AccordionTrigger className="px-5 py-5 font-sans text-base font-medium tracking-[-0.01em] hover:bg-muted focus-visible:ring-offset-0">
             {item.q}
-          </h3>
-          <p className="mt-3 font-sans text-sm leading-relaxed text-muted-foreground md:text-base">
+          </AccordionTrigger>
+          <AccordionPanel
+            className="px-5 pb-5 font-sans text-[15px] leading-[1.7] text-muted-foreground"
+            hiddenUntilFound
+          >
             {item.a}
-          </p>
-        </div>
+          </AccordionPanel>
+        </AccordionItem>
       ))}
-    </div>
+    </Accordion>
   );
 }
 
 /**
- * The four one-on-one pages, as an index rather than a card grid.
+ * The one-on-one pages, as an index rather than a card grid.
  *
- * Rows, because the section above them is a table and these are the same
- * comparison read one rival at a time — a grid of boxes broke that continuity
- * and made four near-identical cards out of four different arguments. The
- * headline is the rival's name alone: "DashBeam vs" four times over was
- * repetition doing no work, and the band already says what the comparison is.
+ * Ruled rows, because the section above them is a table and these are the
+ * same comparison read one rival at a time. The headline is the rival's name
+ * alone: "DashBeam vs" over and over was repetition doing no work, and the
+ * sheet already says what the comparison is.
  */
 export function DeepDiveIndex({ items }) {
+  const s = useTranslations("comparePage.shared");
+  const vs = tx(s, "vs", "vs");
+
   return (
     <ul className="border-t border-border">
       {items.map((item) => (
         <li className="border-b border-border" key={item.href}>
           <Link
             aria-label={item.title}
-            className="group grid grid-cols-1 gap-y-2 py-6 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-4 focus-visible:ring-offset-background md:grid-cols-[minmax(0,17rem)_1fr_auto] md:items-baseline md:gap-x-10 md:py-7"
+            className="group grid grid-cols-1 gap-y-2 py-6 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-4 focus-visible:ring-offset-card md:grid-cols-[minmax(0,17rem)_1fr_auto] md:items-baseline md:gap-x-10 md:py-7"
             href={item.href}
           >
             {/* The name track is sized for the longest rival ("Magic
                 Wormhole") so the descriptions all start on one line. */}
-            <h3 className="font-heading text-[26px] font-medium leading-[1.05] tracking-[-0.015em] text-foreground transition-colors group-hover:text-brand-brown md:text-[30px]">
-              <span className="mr-2 font-sans text-base font-normal text-muted-foreground">
-                vs
+            <h3 className="font-heading text-[26px] font-medium leading-[1.05] tracking-[-0.03em] text-foreground md:text-[30px]">
+              <span className="mr-2 font-sans text-base font-normal tracking-normal text-muted-foreground">
+                {vs}
               </span>
               {item.name}
             </h3>
-            <p className="max-w-[60ch] font-sans text-sm leading-relaxed text-muted-foreground md:text-base">
+            <p className="max-w-[60ch] font-sans text-[15px] leading-relaxed text-muted-foreground transition-colors group-hover:text-foreground">
               {item.desc}
             </p>
             <ArrowRight
               aria-hidden="true"
-              className="hidden self-center text-muted-foreground transition-[transform,color] duration-200 group-hover:translate-x-1 group-hover:text-brand-brown md:block"
-              size={18}
-              weight="bold"
+              className="hidden size-[18px] self-center text-muted-foreground transition-[transform,color] duration-200 group-hover:text-copper motion-safe:group-hover:translate-x-1 md:block"
             />
           </Link>
         </li>
       ))}
     </ul>
+  );
+}
+
+/**
+ * The body every hand-built "DashBeam vs <rival>" page shares: opener, the
+ * side-by-side table, the two verdict cells, the questions, then the landing
+ * page's closing sheet.
+ */
+function HeadToHeadPage({ name, t, s, columns, rows, them, faqs }) {
+  return (
+    <PageShell finalCta>
+      <PageHero
+        backHref="/compare"
+        backLabel={s("backToCompare")}
+        eyebrow={name}
+        lead={t("lead")}
+        title={t("title")}
+      />
+
+      <Section>
+        <SectionOpener title={t("tableTitle")} />
+        <ComparisonMatrix columns={columns} rows={rows} />
+      </Section>
+
+      <Section>
+        <SectionOpener title={t("whenTitle")} />
+        <WhenGrid>
+          <WhenList items={them.items} title={them.title} />
+          <WhenList
+            highlighted
+            items={[
+              t("whenAltsendme1"),
+              t("whenAltsendme2"),
+              t("whenAltsendme3"),
+            ]}
+            title={t("whenAltsendmeTitle")}
+          />
+        </WhenGrid>
+      </Section>
+
+      <Section>
+        <SectionOpener title={t("faqTitle")} />
+        <FaqList items={faqs} />
+      </Section>
+    </PageShell>
   );
 }
 
@@ -174,15 +252,11 @@ export function CompareHubContent() {
   ];
 
   return (
-    <PageShell>
-      <PageHero title={t("title")} lead={t("lead")} tone="inverse" />
+    <PageShell finalCta>
+      <PageHero lead={t("lead")} title={t("title")} />
 
       <Section>
-        <SectionOpener
-          deck={tx(t, "tableDeck", "")}
-          eyebrow={tx(t, "eyebrow", "Comparison")}
-          title={t("tableTitle")}
-        />
+        <SectionOpener deck={tx(t, "tableDeck", "")} title={t("tableTitle")} />
         <ComparisonMatrix
           columns={columns}
           highlightColumnIndex={0}
@@ -275,58 +349,22 @@ export function CompareLocalSendContent() {
   const faqs = buildLocalsendFaqs(t);
 
   return (
-    <PageShell>
-      <PageHero
-        eyebrow={s("localsend")}
-        title={t("title")}
-        lead={t("lead")}
-        backHref="/compare"
-        backLabel={s("backToCompare")}
-        tone="inverse"
-      />
-
-      <Section>
-        <SectionOpener
-          eyebrow={tx(s, "eyebrowTable", "Side by side")}
-          title={t("tableTitle")}
-        />
-        <ComparisonMatrix columns={columns} rows={rows} />
-      </Section>
-
-      <Section>
-        <SectionOpener
-          eyebrow={tx(s, "eyebrowWhen", "Which one")}
-          title={t("whenTitle")}
-        />
-        <div className="grid gap-4 md:grid-cols-2">
-          <WhenList
-            items={[
-              t("whenLocalsend1"),
-              t("whenLocalsend2"),
-              t("whenLocalsend3"),
-            ]}
-            title={t("whenLocalsendTitle")}
-          />
-          <WhenList
-            highlighted
-            items={[
-              t("whenAltsendme1"),
-              t("whenAltsendme2"),
-              t("whenAltsendme3"),
-            ]}
-            title={t("whenAltsendmeTitle")}
-          />
-        </div>
-      </Section>
-
-      <Section>
-        <SectionOpener
-          eyebrow={tx(s, "eyebrowFaq", "Questions")}
-          title={t("faqTitle")}
-        />
-        <FaqList items={faqs} />
-      </Section>
-    </PageShell>
+    <HeadToHeadPage
+      columns={columns}
+      faqs={faqs}
+      name={s("localsend")}
+      rows={rows}
+      s={s}
+      t={t}
+      them={{
+        items: [
+            t("whenLocalsend1"),
+            t("whenLocalsend2"),
+            t("whenLocalsend3"),
+          ],
+        title: t("whenLocalsendTitle"),
+      }}
+    />
   );
 }
 
@@ -392,54 +430,18 @@ export function CompareBlipContent() {
   ];
 
   return (
-    <PageShell>
-      <PageHero
-        eyebrow={s("blip")}
-        title={t("title")}
-        lead={t("lead")}
-        backHref="/compare"
-        backLabel={s("backToCompare")}
-        tone="inverse"
-      />
-
-      <Section>
-        <SectionOpener
-          eyebrow={tx(s, "eyebrowTable", "Side by side")}
-          title={t("tableTitle")}
-        />
-        <ComparisonMatrix columns={columns} rows={rows} />
-      </Section>
-
-      <Section>
-        <SectionOpener
-          eyebrow={tx(s, "eyebrowWhen", "Which one")}
-          title={t("whenTitle")}
-        />
-        <div className="grid gap-4 md:grid-cols-2">
-          <WhenList
-            items={[t("whenBlip1"), t("whenBlip2")]}
-            title={t("whenBlipTitle")}
-          />
-          <WhenList
-            highlighted
-            items={[
-              t("whenAltsendme1"),
-              t("whenAltsendme2"),
-              t("whenAltsendme3"),
-            ]}
-            title={t("whenAltsendmeTitle")}
-          />
-        </div>
-      </Section>
-
-      <Section>
-        <SectionOpener
-          eyebrow={tx(s, "eyebrowFaq", "Questions")}
-          title={t("faqTitle")}
-        />
-        <FaqList items={faqs} />
-      </Section>
-    </PageShell>
+    <HeadToHeadPage
+      columns={columns}
+      faqs={faqs}
+      name={s("blip")}
+      rows={rows}
+      s={s}
+      t={t}
+      them={{
+        items: [t("whenBlip1"), t("whenBlip2")],
+        title: t("whenBlipTitle"),
+      }}
+    />
   );
 }
 
@@ -498,54 +500,22 @@ export function CompareWormholeContent() {
   const faqs = buildWormholeFaqs(t);
 
   return (
-    <PageShell>
-      <PageHero
-        eyebrow={s("wormhole")}
-        title={t("title")}
-        lead={t("lead")}
-        backHref="/compare"
-        backLabel={s("backToCompare")}
-        tone="inverse"
-      />
-
-      <Section>
-        <SectionOpener
-          eyebrow={tx(s, "eyebrowTable", "Side by side")}
-          title={t("tableTitle")}
-        />
-        <ComparisonMatrix columns={columns} rows={rows} />
-      </Section>
-
-      <Section>
-        <SectionOpener
-          eyebrow={tx(s, "eyebrowWhen", "Which one")}
-          title={t("whenTitle")}
-        />
-        <div className="grid gap-4 md:grid-cols-2">
-          <WhenList
-            items={[t("whenWormhole1"), t("whenWormhole2"), t("whenWormhole3")]}
-            title={t("whenWormholeTitle")}
-          />
-          <WhenList
-            highlighted
-            items={[
-              t("whenAltsendme1"),
-              t("whenAltsendme2"),
-              t("whenAltsendme3"),
-            ]}
-            title={t("whenAltsendmeTitle")}
-          />
-        </div>
-      </Section>
-
-      <Section>
-        <SectionOpener
-          eyebrow={tx(s, "eyebrowFaq", "Questions")}
-          title={t("faqTitle")}
-        />
-        <FaqList items={faqs} />
-      </Section>
-    </PageShell>
+    <HeadToHeadPage
+      columns={columns}
+      faqs={faqs}
+      name={s("wormhole")}
+      rows={rows}
+      s={s}
+      t={t}
+      them={{
+        items: [
+            t("whenWormhole1"),
+            t("whenWormhole2"),
+            t("whenWormhole3"),
+          ],
+        title: t("whenWormholeTitle"),
+      }}
+    />
   );
 }
 
@@ -611,53 +581,21 @@ export function ComparePairdropContent() {
   const faqs = buildPairdropFaqs(t);
 
   return (
-    <PageShell>
-      <PageHero
-        eyebrow={s("pairdrop")}
-        title={t("title")}
-        lead={t("lead")}
-        backHref="/compare"
-        backLabel={s("backToCompare")}
-        tone="inverse"
-      />
-
-      <Section>
-        <SectionOpener
-          eyebrow={tx(s, "eyebrowTable", "Side by side")}
-          title={t("tableTitle")}
-        />
-        <ComparisonMatrix columns={columns} rows={rows} />
-      </Section>
-
-      <Section>
-        <SectionOpener
-          eyebrow={tx(s, "eyebrowWhen", "Which one")}
-          title={t("whenTitle")}
-        />
-        <div className="grid gap-4 md:grid-cols-2">
-          <WhenList
-            items={[t("whenPairdrop1"), t("whenPairdrop2"), t("whenPairdrop3")]}
-            title={t("whenPairdropTitle")}
-          />
-          <WhenList
-            highlighted
-            items={[
-              t("whenAltsendme1"),
-              t("whenAltsendme2"),
-              t("whenAltsendme3"),
-            ]}
-            title={t("whenAltsendmeTitle")}
-          />
-        </div>
-      </Section>
-
-      <Section>
-        <SectionOpener
-          eyebrow={tx(s, "eyebrowFaq", "Questions")}
-          title={t("faqTitle")}
-        />
-        <FaqList items={faqs} />
-      </Section>
-    </PageShell>
+    <HeadToHeadPage
+      columns={columns}
+      faqs={faqs}
+      name={s("pairdrop")}
+      rows={rows}
+      s={s}
+      t={t}
+      them={{
+        items: [
+            t("whenPairdrop1"),
+            t("whenPairdrop2"),
+            t("whenPairdrop3"),
+          ],
+        title: t("whenPairdropTitle"),
+      }}
+    />
   );
 }

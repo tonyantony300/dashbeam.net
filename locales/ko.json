@@ -8,9 +8,12 @@
     "license": "© GNU Affero General Public License v3.0"
   },
   "proSurvey": {
-    "badge": "DashBeam Pro 출시 예정 — 무엇을 만들지 함께 정해 주세요",
-    "badgeShort": "DashBeam Pro 출시 예정 — 설문 참여하기",
-    "badgeLabel": "DashBeam Pro 출시 예정 — 무엇을 만들지 함께 정해 주세요. 설문 참여하기 (새 탭에서 열림)",
+    "popupEyebrow": "계획 중",
+    "popupTitle": "DashBeam의 미래를 함께 만들어 주세요",
+    "popupBody": "어떤 선택 기능이 있으면 DashBeam이 더 유용해질까요? 여러분의 의견을 들려주세요.",
+    "popupPromise": "DashBeam은 앞으로도 언제나 무료 오픈 소스로 남습니다. 개인정보는 절대 침해되지 않습니다. 선택형 유료 서비스는 프로젝트를 장기적으로 유지하고 개선하는 데 도움이 됩니다.",
+    "popupCta": "의견 보내기 · 1분",
+    "popupCtaLabel": "의견 보내기, 1분 설문 (새 탭에서 열림)",
     "calloutTitle": "DashBeam Pro를 함께 만들어 주세요",
     "calloutBody": "DashBeam은 앞으로도 무료 오픈 소스입니다. 서버가 필요한 선택형 유료 기능을 검토하고 있습니다. 이메일 또는 6자리 코드로 공유, 오프라인 전달, 만료되는 공유 링크, 전용 릴레이, 팀 기능 등입니다.",
     "calloutCta": "1분 설문 참여하기",
@@ -20,7 +23,8 @@
     "title": "DashBeam을 다운로드해 주셔서 감사합니다",
     "body": "DashBeam은 무료 오픈 소스이며, 사용하는 분들의 후원으로 운영됩니다. 시간을 아껴 드렸다면, 작은 후원이 개발을 이어가는 데 큰 힘이 됩니다.",
     "later": "다음에 할게요",
-    "close": "닫기"
+    "close": "닫기",
+    "eyebrow": "다운로드가 시작되었습니다"
   },
   "header": {
     "getApp": "앱 받기",
@@ -42,7 +46,77 @@
     "openInBrowser": "브라우저에서 열기",
     "sendNow": "지금 보내기",
     "newBadge": "신규",
-    "donationMessage": "여러분의 기부가 이 프로젝트를 더 좋게 만듭니다"
+    "donationMessage": "여러분의 기부가 이 프로젝트를 더 좋게 만듭니다",
+    "features": {
+      "fast": {
+        "title": "빠른 속도",
+        "description": "DashBeam은 4Gbps 연결도 가득 채울 수 있습니다."
+      },
+      "resumable": {
+        "title": "이어받기",
+        "description": "중단된 다운로드는 멈춘 지점부터 다시 이어집니다."
+      },
+      "integrity": {
+        "title": "무결성 검사",
+        "description": "보낼 때와 받을 때 모두 데이터가 올바른지 자동으로 검증합니다."
+      },
+      "free": {
+        "title": "크기 제한 없는 파일과 폴더, 무료로",
+        "description": "DashBeam은 보내는 사람과 받는 사람을 직접 연결하므로 서버에 업로드할 필요가 없습니다. 그래서 전송이 진정으로 프라이빗합니다."
+      }
+    },
+    "moreDownloadOptions": "다른 다운로드 옵션"
+  },
+  "videoExplainer": {
+    "eyebrow": "6분 만에 이해하기",
+    "title": "DashBeam이 클라우드 없이 파일을 옮기는 방법",
+    "deck": "내부에서 어떤 일이 일어나는지 보여주는 독립 제작 해설 영상입니다.",
+    "chapter1": {
+      "title": "클라우드 없음, 용량 제한 없음",
+      "description": "기기에서 기기로. 서버에는 아무것도 남지 않습니다."
+    },
+    "chapter2": {
+      "title": "같은 Wi-Fi의 기기를 찾아줍니다",
+      "description": "근처 기기가 바로 나타납니다. 코드를 복사할 필요가 없습니다."
+    },
+    "chapter3": {
+      "title": "모든 조각을 검증합니다",
+      "description": "BLAKE3가 모든 조각을 확인하므로 손상된 채로 도착하는 일이 없습니다."
+    },
+    "chapter4": {
+      "title": "인터넷을 넘어 작동합니다",
+      "description": "링크나 QR을 보내세요. 암호화된 릴레이가 방화벽을 통과합니다."
+    },
+    "chapter5": {
+      "title": "전송 중 네트워크 전환",
+      "description": "Wi-Fi에서 5G로 바뀌어도 전송은 계속됩니다."
+    },
+    "chapter6": {
+      "title": "내 기기끼리는 확인 없이",
+      "description": "한 번만 페어링하면, 그다음부터 파일이 바로 폴더에 저장됩니다."
+    },
+    "creditPrefix": "영상 제작:",
+    "watchOnYoutube": "YouTube에서 보기",
+    "play": "동영상 재생",
+    "playFrom": "재생 위치"
+  },
+  "waysToSend": {
+    "sectionLabel": "기기를 고르거나.\n링크를 보내세요.",
+    "eyebrow": "보내는 방법",
+    "deck": "파일을 보내는 세 가지 방법. 양쪽 모두 계정이 필요 없습니다.",
+    "way1": {
+      "tag": "추천",
+      "title": "근처 기기",
+      "description": "같은 Wi-Fi에 있으면 기기가 바로 나타납니다. 하나를 고르고, 처음 한 번만 코드를 확인하면 곧바로 전송이 시작됩니다."
+    },
+    "way2": {
+      "title": "페어링된 기기",
+      "description": "짧은 코드로 한 번 페어링하면 계속 연결된 상태로 유지됩니다. 같은 네트워크뿐 아니라 인터넷을 통해서도 작동합니다. 그다음부터는 클릭 한 번이면 됩니다."
+    },
+    "way3": {
+      "title": "티켓, 링크 또는 QR",
+      "description": "그 밖의 누구에게나: 일회용 링크, 코드 또는 QR. 상대는 아무것도 설치하지 않아도 되며, 브라우저에서 바로 열립니다."
+    }
   },
   "features": {
     "titleLine1": "사람들이 DashBeam를 사랑하는 이유",
@@ -96,55 +170,37 @@
         "description": "설치 용량이 작고, 오픈 소스이며, 제한이 없습니다."
       }
     },
-    "eyebrow": "Why DashBeam",
-    "title": "Built for everyday file sharing.",
-    "deck": "No accounts, no quotas, no ceiling. These are the guarantees behind every transfer."
-  },
-  "comparison": {
-    "title": "DashBeam가 더 나은 이유",
-    "altSendme": "DashBeam",
-    "cloudSharing": "클라우드 공유 (Drive, WeTransfer 등)",
-    "accountRequired": "계정 필요",
-    "fileSizeLimit": "파일 크기 제한",
-    "privacy": "개인정보 보호",
-    "speed": "속도",
-    "cost": "비용",
-    "no": "아니오",
-    "yes": "예",
-    "unlimited": "무제한",
-    "usuallyLimited": "일반적으로 제한됨",
-    "endToEndEncrypted": "암호화된 직접 전송",
-    "storedOnServer": "서버에 저장됨",
-    "directConnection": "최대 4Gbps",
-    "uploadDownload": "업로드 + 다운로드",
-    "free": "무료",
-    "oftenPaid": "종종 유료"
-  },
-  "testimonial": {
-    "title": "리뷰",
-    "rating": "4.5 / 5, Softpedia",
-    "quote": "매우 간단한 파일 전송 앱입니다. 웹에서 빠르고 간단한 파일 전송에 완벽합니다."
+    "eyebrow": "DashBeam을 쓰는 이유",
+    "title": "일상적인 파일 공유를 위해 만들었습니다.",
+    "deck": "계정도, 할당량도, 상한도 없습니다. 모든 전송에 적용되는 약속입니다."
   },
   "partners": {
     "title": "파트너",
-    "testmuAlt": "TestMu AI, formerly LambdaTest",
+    "testmuAlt": "TestMu AI (구 LambdaTest)",
     "vercelAlt": "Vercel OSS Program",
     "ctaTitle": "파트너십에 관심이 있으신가요?",
     "ctaDescription": "협력하고 오픈 소스 개발을 지원하고 싶은 조직을 항상 찾고 있습니다.",
     "ctaButton": "문의하기",
-    "eyebrow": "Partners",
-    "deck": "Tools and teams helping keep DashBeam free and open source."
+    "eyebrow": "파트너",
+    "deck": "DashBeam을 무료 오픈 소스로 유지하도록 돕는 도구와 팀입니다.",
+    "testmuRole": "크로스 플랫폼 테스트 파트너",
+    "developmentRole": "개발 파트너",
+    "anthropicProgram": "Claude for Open Source"
   },
   "community": {
     "title": "우리를 뛰어넘어 남도록.",
     "subtitle": "오픈 소스 & 커뮤니티 주도",
     "description": "DashBeam는 전 세계 기여자들에 의해 공개적으로 개발되고 있습니다. 모든 코드는 공개되어 있습니다. 모든 개선은 공유됩니다. 함께 사람들 사이에서 파일을 직접 보내는 더 빠르고 더 프라이빗한 방법을 만들고 있습니다.",
-    "githubStars": "10.3k 스타",
+    "githubStars": "10.5k 스타",
     "cardTitle": "커뮤니티에 참여하세요",
-    "othersCount": "+ 65명",
+    "othersCount": "+ 110명",
     "cardDescription": "오픈 소스는 커뮤니티에 환원하고 우리가 만드는 것이 우리를 뛰어넘어 남도록 하는 방법입니다.",
     "cardDescription2": "직접 소통하고, 기능을 제안하고, 버그를 보고하고, 업데이트를 미리 받으며, 파일 공유의 미래를 함께 만들어 주세요.",
-    "discordButton": "Discord에서 참여하기"
+    "discordButton": "Discord에서 참여하기",
+    "stats": {
+      "stars": "GitHub 스타",
+      "languages": "지원 언어"
+    }
   },
   "availableAs": {
     "titleLine1": "하나의 경험.",
@@ -154,26 +210,26 @@
     "comingSoon": "출시 예정",
     "desktop": {
       "title": "데스크톱 애플리케이션",
-      "description": "Windows, macOS, Linux용 네이티브 앱. 드래그 앤 드롭으로 즉시 파일을 공유하는 완전한 데스크톱 경험."
+      "description": "Windows, macOS, Linux용 네이티브 앱. 드래그 앤 드롭으로 즉시 파일을 공유하는 완전한 데스크톱 경험.",
+      "tag": "Windows · macOS · Linux"
     },
     "android": {
       "title": "Android 애플리케이션",
-      "description": "Android 기기에서 이동 중에도 미니멀한 인터페이스로 파일을 주고받으세요. iOS 출시 예정."
+      "description": "Android 기기에서 이동 중에도 미니멀한 인터페이스로 파일을 주고받으세요. iOS 출시 예정.",
+      "tag": "Android"
     },
     "cli": {
       "title": "명령줄 인터페이스",
-      "description": "터미널에서 티켓을 생성하고 데스크톱 앱 또는 모바일과 공유"
+      "description": "터미널에서 티켓을 생성하고 데스크톱 앱 또는 모바일과 공유",
+      "tag": "터미널"
     },
     "web": {
       "title": "웹",
-      "description": "설치 없이 파일과 폴더를 전송하세요. Desktop, Mobile 또는 CLI와 공유할 수 있습니다."
+      "description": "설치 없이 파일과 폴더를 전송하세요. Desktop, Mobile 또는 CLI와 공유할 수 있습니다.",
+      "tag": "브라우저"
     },
-    "eyebrow": "Platforms",
-    "deck": "Native apps, a terminal client, and a browser build, all speaking the same protocol."
-  },
-  "download": {
-    "title": "지금 DashBeam를 사용해보세요",
-    "subtitle": "무료, 오픈 소스, 모든 사람에게 제공"
+    "eyebrow": "플랫폼",
+    "deck": "네이티브 앱, 터미널 클라이언트, 브라우저 버전 모두 같은 프로토콜로 통신합니다."
   },
   "underTheHoodPage": {
     "metaTitle": "P2P 파일 전송의 작동 원리",
@@ -183,15 +239,15 @@
     "heroAlt": "DashBeam 히어로 그래픽",
     "conceptsTitle": "중요 개념",
     "concepts": {
-      "blobs": "Blobs",
-      "tickets": "Tickets",
+      "blobs": "Blob",
+      "tickets": "티켓",
       "peerDiscovery": "피어 검색, 홀 펀칭 & NAT 트래버설",
       "quic": "QUIC & 종단 간 암호화",
       "relays": "릴레이"
     },
     "sections": {
       "blobs": {
-        "title": "Blobs",
+        "title": "Blob",
         "intro": "콘텐츠 주소 지정 blob 저장 및 전송. iroh-blobs는 BLAKE3 검증 스트림과 콘텐츠 주소 링크를 사용하여 임의 크기의 바이트 blob에 대한 요청/응답 및 스트리밍 전송을 구현합니다.",
         "items": {
           "blob": "Blob: 불투명한 바이트 시퀀스(내장 메타데이터 없음).",
@@ -201,7 +257,7 @@
         }
       },
       "tickets": {
-        "title": "Tickets",
+        "title": "티켓",
         "body": "티켓은 iroh 엔드포인트 간에 연결 정보를 공유하는 방법입니다. 다른 엔드포인트에 연결하거나 이 경우 blob을 가져오는 데 필요한 모든 것을 포함하는 단일 토큰입니다. Ed25519 NodeIds 포함: 인증을 위한 기기의 암호화 ID. IP를 피어에 브로드캐스트하는 full P2P 시스템보다 훨씬 낫습니다. iroh에서는 명시적으로 연결하려는 피어 간 \"cozy network\"를 형성하는 데 티켓이 사용됩니다. \"full p2p\"로 전환해 연결 정보를 브로드캐스트할 수도 있지만, 티켓이 더 나은 중간 기본값입니다."
       },
       "peerDiscovery": {
@@ -228,7 +284,7 @@
       },
       "pairing": {
         "title": "페어링과 컨트롤 채널",
-        "intro": "ticket은 누구와도 쓸 수 있지만, 내 기기들끼리 매번 복사해 붙여넣는 것은 번거롭습니다. 페어링을 사용하면 두 기기가 서로를 기억하고, 전용 두 번째 채널—blob 전송 경로와 분리된, 같은 iroh 엔드포인트 위의 별도 프로토콜—로 ticket을 주고받습니다.",
+        "intro": "ticket은 누구와도 쓸 수 있지만, 내 기기들끼리 매번 복사해 붙여넣는 것은 번거롭습니다. 페어링을 사용하면 두 기기가 서로를 기억하고, 전용 두 번째 채널(blob 전송 경로와 분리된, 같은 iroh 엔드포인트 위의 별도 프로토콜)로 ticket을 주고받습니다.",
         "items": {
           "pairingCode": "페어링 코드: 호스트가 짧은 페어링 창을 열고, 자신의 엔드포인트 ID 그 자체인 코드를 QR 또는 붙여넣을 수 있는 문자열로 보여줍니다. 그 밖의 정보는 연결 외부로 오가지 않으며, 릴레이 힌트는 호스트가 자체 릴레이를 쓸 때만 함께 전달됩니다.",
           "closed": "기본적으로 닫혀 있음: 그 창이 열려 있지 않을 때 컨트롤 채널은 페어링되지 않은 기기의 연결을, 메시지를 한 건도 읽기 전에 거부합니다.",
@@ -285,12 +341,12 @@
       "android": "Android"
     },
     "links": {
-      "universalDmg": "Universal (DMG)",
+      "universalDmg": "유니버설 (DMG)",
       "x64Dmg": "Intel (DMG)",
       "aarch64Dmg": "Apple Silicon (DMG)",
-      "standardExe": "x64 (Setup)",
+      "standardExe": "x64 (설치 파일)",
       "portableZip": "x64 (포터블)",
-      "arm64Exe": "ARM64 (Setup)",
+      "arm64Exe": "ARM64 (설치 파일)",
       "arm64PortableZip": "ARM64 (포터블)",
       "msi": "MSI 설치 프로그램",
       "appImage": "AppImage (x86_64)",
@@ -301,7 +357,7 @@
       "aarch64Rpm": "RPM (ARM64)",
       "arm64Apk": "ARM64 (APK)",
       "armv7Apk": "ARMv7 (APK)",
-      "universalApk": "Universal (APK)"
+      "universalApk": "유니버설 (APK)"
     },
     "donate": {
       "title": "자유 및 오픈 소스 소프트웨어를 후원하세요",
@@ -326,7 +382,7 @@
     "howItWorks": "작동 원리",
     "reportIssue": "문제 보고",
     "downloads": "다운로드",
-    "compare": "Compare",
+    "compare": "비교",
     "compareLocalsend": "DashBeam vs LocalSend",
     "compareBlip": "DashBeam vs Blip",
     "compareWormhole": "DashBeam vs Magic Wormhole",
@@ -337,7 +393,7 @@
     "discord": "Discord",
     "sourceCode": "소스 코드",
     "githubSponsors": "GitHub Sponsors",
-    "asSeenIn": "As seen in",
+    "asSeenIn": "소개된 곳",
     "websiteBy": "웹사이트 디자인",
     "designer": "ShravanKumar PS",
     "license": "©GNU Affero General Public License v3.0",
@@ -351,65 +407,82 @@
     "message": "여기에 입력",
     "submit": "제출",
     "submitting": "전송 중...",
-    "success": "감사합니다! 메시지가 성공적으로 전송되었습니다.",
-    "error": "문제가 발생했습니다. 나중에 다시 시도해 주세요.",
-    "imageAlt": "아담의 창조, 연결을 위해 손을 뻗다",
     "metaTitle": "문의 및 지원",
-    "metaDescription": "Get in touch with the DashBeam team for support, partnership, or collaboration. Open-source peer-to-peer file transfer built on Iroh."
+    "metaDescription": "지원, 파트너십, 협업 문의는 DashBeam 팀에 연락해 주세요. Iroh 기반의 오픈 소스 P2P 파일 전송 앱입니다.",
+    "formLabel": "메시지 보내기",
+    "nameLabel": "이름",
+    "emailLabel": "이메일",
+    "messageLabel": "메시지",
+    "sentTitle": "메시지를 보냈습니다.",
+    "sentBody": "입력하신 이메일로 답장드리겠습니다.",
+    "sendAnother": "다른 메시지 작성",
+    "errorHelp": "메시지를 보내지 못했습니다. 연결 상태를 확인하고 다시 시도해 주세요. 계속 실패하면 GitHub 이슈를 열어 주세요.",
+    "otherWays": {
+      "title": "다른 연락 방법",
+      "github": {
+        "title": "GitHub 이슈",
+        "body": "버그를 보고하거나 기능을 요청하세요. 이미 누군가 올렸을 수 있으니 열린 이슈를 먼저 검색해 주세요."
+      },
+      "discord": {
+        "title": "Discord",
+        "body": "간단한 질문을 하거나 DashBeam을 사용하는 다른 분들과 이야기를 나눠 보세요."
+      }
+    }
   },
   "faq": {
     "title": "자주 묻는 질문",
-    "viewMore": "View more questions",
-    "viewFewer": "View fewer questions",
+    "viewMore": "질문 더 보기",
+    "viewFewer": "질문 접기",
     "items": {
       "faq1": {
-        "question": "What is DashBeam and how does it work?",
-        "answer": "DashBeam is an open-source peer-to-peer file transfer app for desktop, Android, web, and CLI. It lets you send files and folders anywhere in the world with no accounts and no cloud storage. It is built on the <link>Iroh networking stack</link> and uses ticket-based sharing with NAT hole punching and encrypted relay fallback."
+        "question": "DashBeam은 무엇이며 어떻게 작동하나요?",
+        "answer": "DashBeam은 데스크톱, Android, 웹, CLI에서 쓸 수 있는 오픈 소스 P2P 파일 전송 앱입니다. 계정도 클라우드 저장소도 없이 전 세계 어디로든 파일과 폴더를 보낼 수 있습니다. <link>Iroh 네트워킹 스택</link>을 기반으로 하며, NAT 홀 펀칭과 암호화된 릴레이 폴백을 갖춘 티켓 기반 공유를 사용합니다."
       },
       "faq2": {
-        "question": "Is DashBeam free to use?",
-        "answer": "Yes. DashBeam is free and open source (AGPL-3.0) with no file size limits, no upload quotas, and no accounts. If you benefit from this work, consider supporting development through Buy Me a Coffee or GitHub Sponsors."
+        "question": "DashBeam은 무료인가요?",
+        "answer": "네. DashBeam은 무료 오픈 소스(AGPL-3.0)이며, 파일 크기 제한, 업로드 할당량, 계정이 없습니다. 도움이 되셨다면 Buy Me a Coffee나 GitHub Sponsors로 개발을 후원해 주세요."
       },
       "faq3": {
-        "question": "What file types can I transfer with DashBeam?",
-        "answer": "You can transfer anything: images, videos, documents, folders, and more. Integrity checks use BLAKE3 on both ends, so files are verified during send and receive. Transfers are resumable if interrupted."
+        "question": "DashBeam으로 어떤 파일을 보낼 수 있나요?",
+        "answer": "이미지, 동영상, 문서, 폴더 등 무엇이든 보낼 수 있습니다. 양쪽에서 BLAKE3로 무결성을 검사하므로 보내고 받는 동안 파일이 검증됩니다. 전송이 중단되어도 이어서 받을 수 있습니다."
       },
       "faq4": {
-        "question": "How secure is my data when using DashBeam?",
-        "answer": "DashBeam uses end-to-end encryption with QUIC + TLS 1.3. Files go directly between devices and are not stored on a cloud server. Relays only see encrypted traffic. Tickets authenticate the intended sender before a transfer starts."
+        "question": "DashBeam을 사용할 때 데이터는 얼마나 안전한가요?",
+        "answer": "DashBeam은 QUIC + TLS 1.3 종단 간 암호화를 사용합니다. 파일은 기기 사이를 직접 오가며 클라우드 서버에 저장되지 않습니다. 릴레이는 암호화된 트래픽만 볼 수 있습니다. 티켓은 전송이 시작되기 전에 의도한 송신자를 인증합니다."
       },
       "faq5": {
-        "question": "How does DashBeam compare to FilePizza, Wormhole, and PairDrop?",
-        "answer": "Unlike browser-only WebRTC tools, DashBeam is a native app (plus Android, web, and CLI) built on Iroh/QUIC. You can send large files and full folders with pause/resume, fewer browser limits, and BLAKE3-verified streaming. See our <compareLink>full comparison</compareLink> for details."
+        "question": "DashBeam은 FilePizza, Wormhole, PairDrop과 비교해 어떤가요?",
+        "answer": "브라우저 전용 WebRTC 도구와 달리, DashBeam은 Iroh/QUIC 기반의 네이티브 앱입니다(Android, 웹, CLI도 지원). 큰 파일과 폴더 전체를 일시 정지/재개하며 보낼 수 있고, 브라우저 제약이 적으며, BLAKE3로 검증되는 스트리밍을 제공합니다. 자세한 내용은 <compareLink>전체 비교</compareLink>를 확인하세요."
       },
       "faq6": {
-        "question": "Do I need an internet connection to use DashBeam?",
-        "answer": "A network connection is required so devices can reach each other. On the same LAN/Wi-Fi, full internet is not required. Across different networks, internet is used for hole punching or encrypted relay fallback, so DashBeam works over the internet, not only on local Wi-Fi."
+        "question": "DashBeam을 쓰려면 인터넷 연결이 필요한가요?",
+        "answer": "기기끼리 서로 연결하려면 네트워크 연결이 필요합니다. 같은 LAN/Wi-Fi에서는 인터넷이 없어도 됩니다. 서로 다른 네트워크 사이에서는 홀 펀칭이나 암호화된 릴레이 폴백에 인터넷을 사용하므로, DashBeam은 로컬 Wi-Fi뿐 아니라 인터넷을 통해서도 작동합니다."
       },
       "faq7": {
-        "question": "Is DashBeam a LocalSend alternative for the internet?",
-        "answer": "Yes. LocalSend is excellent for nearby devices on the same local network. DashBeam is built for the same frictionless feel across any network, local or across the internet, using Iroh tickets, QUIC encryption, and optional relays. Compare them on our <compareLink>LocalSend comparison page</compareLink>."
+        "question": "DashBeam은 인터넷용 LocalSend 대안인가요?",
+        "answer": "네. LocalSend는 같은 로컬 네트워크의 근처 기기에 아주 좋습니다. DashBeam은 Iroh 티켓, QUIC 암호화, 선택적 릴레이를 사용해 로컬이든 인터넷이든 어떤 네트워크에서나 같은 매끄러운 경험을 제공하도록 만들어졌습니다. <compareLink>LocalSend 비교 페이지</compareLink>에서 비교해 보세요."
       },
       "faq8": {
-        "question": "Is DashBeam an open-source Blip (blip.net) alternative?",
-        "answer": "Yes. DashBeam is a free, open-source alternative to Blip (blip.net): unlimited file size, no accounts, end-to-end encrypted peer-to-peer transfers, and apps for Windows, macOS, Linux, Android, and the web. See <compareLink>DashBeam vs Blip</compareLink>."
+        "question": "DashBeam은 오픈 소스 Blip(blip.net) 대안인가요?",
+        "answer": "네. DashBeam은 Blip(blip.net)의 무료 오픈 소스 대안입니다. 파일 크기 무제한, 계정 불필요, 종단 간 암호화 P2P 전송, 그리고 Windows, macOS, Linux, Android, 웹용 앱을 제공합니다. <compareLink>DashBeam vs Blip</compareLink>을 확인하세요."
       },
       "faq9": {
         "question": "DashBeam은 AltSendme / Alt Send Me / alt-sendme와 같은 프로젝트인가요?",
         "answer": "네. DashBeam은 AltSendme(Alt Send Me, alt-sendme, Altsendme로도 알려짐)의 새 이름입니다. 동일한 오픈 소스 프로젝트, 동일한 GitHub 저장소, 동일한 P2P 파일 전송 제품입니다."
       }
     },
-    "eyebrow": "Questions",
-    "headline": "Frequently asked.",
-    "deck": "How transfers work, what they cost, and what leaves your machine.",
-    "stillStuck": "Still stuck? Contact us"
+    "eyebrow": "질문",
+    "headline": "자주 묻는 질문.",
+    "deck": "전송이 어떻게 이루어지는지, 비용은 얼마인지, 무엇이 내 기기 밖으로 나가는지.",
+    "stillStuck": "아직 해결되지 않았나요? 문의하세요",
+    "contactUs": "문의하기"
   },
   "comparePage": {
     "hub": {
       "metaTitle": "DashBeam vs LocalSend·Blip·Magic Wormhole·PairDrop 비교",
       "metaDescription": "DashBeam과 Blip, LocalSend, Magic Wormhole, PairDrop 비교. 오픈소스, 인터넷 경유 전송, 용량 무제한, CLI와 네이티브 앱을 지원합니다.",
-      "title": "How DashBeam compares",
-      "lead": "DashBeam is an open-source alternative to Blip (blip.net) and a LocalSend alternative for the internet, powered by Iroh. Native apps, CLI, no file size limits, and gigabit-class transfer speeds, without proprietary lock-in.",
+      "title": "DashBeam 비교",
+      "lead": "DashBeam은 Iroh 기반의 오픈 소스 Blip(blip.net) 대안이자, 인터넷에서 쓰는 LocalSend 대안입니다. 네이티브 앱, CLI, 파일 크기 제한 없음, 기가비트급 전송 속도를 독점 기술에 묶이지 않고 누릴 수 있습니다.",
       "tableTitle": "비교",
       "yes": "예",
       "no": "아니오",
@@ -464,177 +537,178 @@
         "catchWormhole": "CLI만; GUI는 별도, 커뮤니티 유지",
         "catchPairdrop": "WebRTC/SCTP 처리량 한계; 브라우저 메모리 제한"
       },
-      "deepDives": "Deep dives",
+      "deepDives": "자세히 비교",
       "localsendCardTitle": "DashBeam vs LocalSend",
-      "localsendCardDesc": "Looking for a LocalSend alternative that works over the internet? See the full breakdown.",
+      "localsendCardDesc": "LocalSend는 Wi-Fi 범위를 벗어나면 쓸 수 없습니다. 인터넷으로 작동하고 이어받기도 되는 LocalSend 대안입니다.",
       "blipCardTitle": "DashBeam vs Blip",
-      "blipCardDesc": "Looking for an open-source Blip (blip.net) alternative? Compare features, pricing, and privacy.",
+      "blipCardDesc": "Blip(blip.net)은 비공개 소스라 데이터 처리 방식을 검증할 수 없습니다. 크기에 상관없이 무료인 오픈 소스 대안입니다.",
       "wormholeCardTitle": "DashBeam vs Magic Wormhole",
-      "wormholeCardDesc": "Love wormhole-send but want a GUI, Android, and resumable folders? See the full breakdown.",
+      "wormholeCardDesc": "Magic Wormhole은 CLI 전용입니다. CLI는 그대로 두고 데스크톱, Android, 이어받기가 되는 폴더 전송을 더하세요.",
       "pairdropCardTitle": "DashBeam vs PairDrop",
-      "pairdropCardDesc": "Outgrow browser WebRTC limits with native apps, resumable folders, and gigabit Iroh speeds.",
-      "ctaTitle": "Try DashBeam free",
-      "ctaButton": "Download DashBeam",
-      "underTheHood": "How it works under the hood",
-      "builtOnIroh": "Built on Iroh",
-      "eyebrow": "Comparison",
-      "tableDeck": "How DashBeam lines up against the other ways to move a file.",
-      "deepDivesEyebrow": "Head to head",
-      "deepDivesDeck": "Every row above, argued out one rival at a time: where each tool wins, and where it stops."
+      "pairdropCardDesc": "PairDrop은 브라우저에서 실행되며 WebRTC가 전송량을 제한합니다. Iroh 기반의 기가비트 속도 네이티브 앱입니다.",
+      "ctaTitle": "DashBeam을 무료로 사용해 보세요",
+      "ctaButton": "DashBeam 다운로드",
+      "underTheHood": "내부 작동 원리",
+      "builtOnIroh": "Iroh 기반",
+      "eyebrow": "비교",
+      "tableDeck": "파일을 옮기는 다른 방법들과 DashBeam을 나란히 비교했습니다.",
+      "deepDivesEyebrow": "일대일 비교",
+      "deepDivesDeck": "위 표의 모든 항목을 경쟁 도구별로 하나씩 짚어 봅니다. 각 도구가 어디서 앞서고, 어디서 한계에 부딪히는지."
     },
     "localsend": {
-      "metaTitle": "LocalSend Alternative for the Internet",
-      "metaDescription": "DashBeam is a LocalSend alternative that works over the internet, not just the same Wi-Fi. Open-source P2P with Iroh speeds, Android, web and CLI.",
-      "title": "LocalSend alternative for the internet",
-      "lead": "LocalSend is excellent for nearby devices on the same network. DashBeam keeps that frictionless feel across the internet, and adds Iroh/QUIC networking that can saturate gigabit links, plus a real CLI compatible with sendme.",
+      "metaTitle": "인터넷에서 쓰는 LocalSend 대안",
+      "metaDescription": "DashBeam은 같은 Wi-Fi뿐 아니라 인터넷을 통해서도 작동하는 LocalSend 대안입니다. Iroh 속도의 오픈 소스 P2P, Android, 웹, CLI 지원.",
+      "title": "인터넷에서 쓰는 LocalSend 대안",
+      "lead": "LocalSend는 같은 네트워크의 근처 기기에 아주 좋습니다. DashBeam은 그 매끄러운 경험을 인터넷 너머로 확장하고, 기가비트 회선을 가득 채울 수 있는 Iroh/QUIC 네트워킹과 sendme 호환 CLI를 더했습니다.",
       "tableTitle": "LocalSend vs DashBeam",
-      "whenTitle": "When to use which",
-      "whenLocalsendTitle": "Choose LocalSend when",
-      "whenLocalsend1": "Both devices are on the same Wi-Fi or LAN",
-      "whenLocalsend2": "You want automatic nearby device discovery",
-      "whenLocalsend3": "You do not need internet-wide transfers",
-      "whenAltsendmeTitle": "Choose DashBeam when",
-      "whenAltsendme1": "Devices are on different networks or across the internet",
-      "whenAltsendme2": "You want ticket-based sharing and Iroh speeds that can fill a gigabit pipe",
-      "whenAltsendme3": "You need CLI/sendme interop, resumable large folders, or a web app",
-      "faqTitle": "FAQ",
-      "faq1q": "Does LocalSend work over the internet?",
-      "faq1a": "No. LocalSend is built for the same local network. It discovers nearby devices on your Wi-Fi or LAN and transfers directly between them. It does not support sending files to someone on a different network or across the internet. DashBeam fills that gap with Iroh tickets, NAT hole punching, and encrypted relays so peers can connect locally or worldwide.",
-      "faq2q": "Can LocalSend resume interrupted transfers?",
-      "faq2a": "Not yet. Resumable transfers are a long-standing LocalSend feature request but remain unshipped. If Wi-Fi drops or a transfer is interrupted, you start over from the beginning. DashBeam supports resumable transfers: large files and folders pick up where they left off, with BLAKE3 integrity verification on both ends.",
-      "faq3q": "Is DashBeam open source like LocalSend?",
-      "faq3a": "Yes. Both apps are free and open source with no accounts or upload limits. DashBeam is AGPL-3.0 and built on the Iroh networking stack; LocalSend is MIT-licensed. You can audit either codebase and run transfers without vendor lock-in.",
-      "faq4q": "How does device discovery compare?",
-      "faq4a": "LocalSend scans your local network and lists nearby devices automatically, ideal when everyone shares the same Wi-Fi. DashBeam uses shareable Iroh tickets: one peer generates a ticket, the other pastes or scans it. That works on the same LAN and across the internet, without relying on broadcast discovery.",
-      "faq5q": "Does DashBeam have a CLI?",
-      "faq5a": "Yes. DashBeam interoperates with the official Iroh sendme CLI. Tickets work across the GUI and terminal for scripting and automation. LocalSend offers desktop and mobile apps but no CLI or browser client. DashBeam also includes a web app alongside Windows, macOS, Linux, and Android.",
-      "faq6q": "Which is better for large folders?",
-      "faq6a": "For multi-gigabyte folders on an unreliable connection, resumability matters. LocalSend does not resume failed transfers, so a drop near the end means re-sending everything. DashBeam streams folders with pause and resume, can saturate gigabit links on native apps via QUIC, and verifies integrity with BLAKE3, better suited for big payloads that may not finish in one session."
+      "whenTitle": "언제 무엇을 쓸까",
+      "whenLocalsendTitle": "LocalSend가 맞는 경우",
+      "whenLocalsend1": "두 기기가 같은 Wi-Fi나 LAN에 있을 때",
+      "whenLocalsend2": "근처 기기를 자동으로 찾고 싶을 때",
+      "whenLocalsend3": "인터넷을 통한 전송이 필요 없을 때",
+      "whenAltsendmeTitle": "DashBeam이 맞는 경우",
+      "whenAltsendme1": "기기가 서로 다른 네트워크에 있거나 인터넷 너머에 있을 때",
+      "whenAltsendme2": "티켓 기반 공유와 기가비트 회선을 채우는 Iroh 속도를 원할 때",
+      "whenAltsendme3": "CLI/sendme 연동, 이어받기 가능한 대용량 폴더, 웹 앱이 필요할 때",
+      "faqTitle": "자주 묻는 질문",
+      "faq1q": "LocalSend는 인터넷을 통해서도 작동하나요?",
+      "faq1a": "아니요. LocalSend는 같은 로컬 네트워크용으로 만들어졌습니다. Wi-Fi나 LAN에서 근처 기기를 찾아 그 사이에서 직접 전송합니다. 다른 네트워크나 인터넷 너머에 있는 사람에게 파일을 보내는 기능은 지원하지 않습니다. DashBeam은 Iroh 티켓, NAT 홀 펀칭, 암호화된 릴레이로 이 빈틈을 채워, 로컬에서든 전 세계 어디서든 피어가 연결될 수 있게 합니다.",
+      "faq2q": "LocalSend는 중단된 전송을 이어서 받을 수 있나요?",
+      "faq2a": "아직은 아닙니다. 이어받기는 LocalSend에서 오래전부터 요청된 기능이지만 아직 출시되지 않았습니다. Wi-Fi가 끊기거나 전송이 중단되면 처음부터 다시 시작해야 합니다. DashBeam은 이어받기를 지원합니다. 대용량 파일과 폴더도 멈춘 지점부터 다시 이어지며, 양쪽에서 BLAKE3로 무결성을 검증합니다.",
+      "faq3q": "DashBeam도 LocalSend처럼 오픈 소스인가요?",
+      "faq3a": "네. 두 앱 모두 무료 오픈 소스이며 계정이나 업로드 제한이 없습니다. DashBeam은 AGPL-3.0이며 Iroh 네트워킹 스택을 기반으로 하고, LocalSend는 MIT 라이선스입니다. 어느 쪽이든 코드를 직접 검토할 수 있고, 특정 업체에 종속되지 않고 전송할 수 있습니다.",
+      "faq4q": "기기 검색 방식은 어떻게 다른가요?",
+      "faq4a": "LocalSend는 로컬 네트워크를 스캔해 근처 기기를 자동으로 보여주므로, 모두가 같은 Wi-Fi에 있을 때 이상적입니다. DashBeam은 공유 가능한 Iroh 티켓을 사용합니다. 한쪽이 티켓을 만들고 다른 쪽이 붙여넣거나 스캔합니다. 브로드캐스트 검색에 의존하지 않으므로 같은 LAN에서도, 인터넷 너머에서도 작동합니다.",
+      "faq5q": "DashBeam에는 CLI가 있나요?",
+      "faq5a": "네. DashBeam은 공식 Iroh sendme CLI와 연동됩니다. 티켓은 GUI와 터미널 사이에서 호환되므로 스크립트와 자동화에 활용할 수 있습니다. LocalSend는 데스크톱과 모바일 앱을 제공하지만 CLI나 브라우저 클라이언트는 없습니다. DashBeam은 Windows, macOS, Linux, Android와 함께 웹 앱도 제공합니다.",
+      "faq6q": "대용량 폴더에는 어느 쪽이 더 좋나요?",
+      "faq6a": "불안정한 연결에서 수 기가바이트 폴더를 보낼 때는 이어받기가 중요합니다. LocalSend는 실패한 전송을 이어받지 못하므로, 거의 끝날 무렵 끊기면 전부 다시 보내야 합니다. DashBeam은 일시 정지와 재개를 지원하며 폴더를 스트리밍하고, 네이티브 앱에서는 QUIC으로 기가비트 회선을 가득 채울 수 있으며, BLAKE3로 무결성을 검증합니다. 한 번에 끝나지 않을 수 있는 큰 데이터에 더 적합합니다."
     },
     "blip": {
-      "metaTitle": "Open Source Blip Alternative (blip.net) | DashBeam",
-      "metaDescription": "A free, open-source alternative to Blip (blip.net). Unlimited P2P transfers, no accounts, plus CLI and apps for Windows, macOS, Linux and Android.",
-      "title": "Open-source Blip (blip.net) alternative",
-      "lead": "Blip (blip.net) is a popular proprietary large-file transfer app. DashBeam is the open-source alternative: unlimited size, no accounts, a real CLI, end-to-end encrypted P2P on Iroh that can saturate gigabit connections, and full transparency under AGPL-3.0.",
+      "metaTitle": "오픈 소스 Blip 대안 (blip.net) | DashBeam",
+      "metaDescription": "Blip(blip.net)의 무료 오픈 소스 대안. 무제한 P2P 전송, 계정 불필요, CLI와 Windows, macOS, Linux, Android용 앱을 제공합니다.",
+      "title": "오픈 소스 Blip(blip.net) 대안",
+      "lead": "Blip(blip.net)은 인기 있는 독점 대용량 파일 전송 앱입니다. DashBeam은 그 오픈 소스 대안입니다. 크기 무제한, 계정 불필요, 제대로 된 CLI, 기가비트 연결을 가득 채울 수 있는 Iroh 기반 종단 간 암호화 P2P, 그리고 AGPL-3.0의 완전한 투명성을 제공합니다.",
       "tableTitle": "Blip vs DashBeam",
-      "whenTitle": "When to use which",
-      "whenBlipTitle": "Blip may fit if",
-      "whenBlip1": "You already rely on Blip’s proprietary workflow",
-      "whenBlip2": "You prefer a closed commercial product",
-      "whenAltsendmeTitle": "Choose DashBeam when",
-      "whenAltsendme1": "You want open source you can audit and self-host relays for",
-      "whenAltsendme2": "You need free unlimited transfers, CLI/sendme interop, and no account lock-in",
-      "whenAltsendme3": "You want Iroh networking that can push multi-gigabit on a good path",
-      "faqTitle": "FAQ",
-      "faq1q": "Is there a free open-source Blip (blip.net) alternative?",
-      "faq1a": "Yes. DashBeam is a free, open-source alternative to Blip (blip.net), with unlimited peer-to-peer transfers, CLI support, and no cloud storage of your files.",
-      "faq2q": "Does DashBeam require an account?",
-      "faq2a": "No. Drop a file, share a ticket, and transfer directly, with no signup. Use the GUI or the sendme-compatible CLI.",
-      "faq3q": "Is DashBeam end-to-end encrypted?",
-      "faq3a": "Yes. Transfers use QUIC + TLS 1.3 on Iroh. Relays only forward encrypted packets, and native transfers can saturate gigabit links."
+      "whenTitle": "언제 무엇을 쓸까",
+      "whenBlipTitle": "Blip이 맞을 수 있는 경우",
+      "whenBlip1": "이미 Blip의 독점 워크플로에 의존하고 있을 때",
+      "whenBlip2": "폐쇄형 상용 제품을 선호할 때",
+      "whenAltsendmeTitle": "DashBeam이 맞는 경우",
+      "whenAltsendme1": "직접 검토할 수 있고 릴레이도 자체 호스팅할 수 있는 오픈 소스를 원할 때",
+      "whenAltsendme2": "무료 무제한 전송, CLI/sendme 연동, 계정 종속 없는 환경이 필요할 때",
+      "whenAltsendme3": "좋은 경로에서 멀티기가비트까지 낼 수 있는 Iroh 네트워킹을 원할 때",
+      "faqTitle": "자주 묻는 질문",
+      "faq1q": "무료 오픈 소스 Blip(blip.net) 대안이 있나요?",
+      "faq1a": "네. DashBeam은 Blip(blip.net)의 무료 오픈 소스 대안으로, 무제한 P2P 전송과 CLI를 지원하며 파일을 클라우드에 저장하지 않습니다.",
+      "faq2q": "DashBeam은 계정이 필요한가요?",
+      "faq2a": "아니요. 파일을 놓고, 티켓을 공유하고, 가입 없이 바로 전송하세요. GUI나 sendme 호환 CLI를 사용할 수 있습니다.",
+      "faq3q": "DashBeam은 종단 간 암호화되나요?",
+      "faq3a": "네. 전송은 Iroh 위에서 QUIC + TLS 1.3을 사용합니다. 릴레이는 암호화된 패킷만 전달하며, 네이티브 앱에서는 기가비트 회선을 가득 채울 수 있습니다."
     },
     "wormhole": {
-      "metaTitle": "Magic Wormhole Alternative with GUI & Resumable Transfers",
-      "metaDescription": "DashBeam is a Magic Wormhole alternative with native GUI apps, Android, web, and sendme CLI, plus Iroh/QUIC gigabit speeds and resumable folders.",
-      "title": "Magic Wormhole alternative with a full GUI",
-      "lead": "Magic Wormhole pioneered secure CLI file sharing with memorable short codes. DashBeam shares the same values: open source, no accounts, end-to-end encryption, but ships official GUI apps for desktop, Android, and web, with resumable folders and Iroh/QUIC networking that can saturate gigabit links.",
+      "metaTitle": "GUI와 이어받기를 갖춘 Magic Wormhole 대안",
+      "metaDescription": "DashBeam은 네이티브 GUI 앱, Android, 웹, sendme CLI를 갖춘 Magic Wormhole 대안입니다. Iroh/QUIC 기가비트 속도와 이어받기 가능한 폴더 전송까지.",
+      "title": "완전한 GUI를 갖춘 Magic Wormhole 대안",
+      "lead": "Magic Wormhole은 기억하기 쉬운 짧은 코드로 안전한 CLI 파일 공유를 개척했습니다. DashBeam도 오픈 소스, 계정 불필요, 종단 간 암호화라는 같은 가치를 지향하면서, 데스크톱, Android, 웹용 공식 GUI 앱과 이어받기 가능한 폴더 전송, 기가비트 회선을 가득 채울 수 있는 Iroh/QUIC 네트워킹을 제공합니다.",
       "tableTitle": "Magic Wormhole vs DashBeam",
-      "whenTitle": "When to use which",
-      "whenWormholeTitle": "Choose Magic Wormhole when",
-      "whenWormhole1": "You live in the terminal and love the wormhole-send workflow",
-      "whenWormhole2": "Short human-readable codes via a mailbox relay are exactly what you need",
-      "whenWormhole3": "You send occasional one-off files and do not need a GUI or resume",
-      "whenAltsendmeTitle": "Choose DashBeam when",
-      "whenAltsendme1": "You want native GUI apps on desktop, Android, and web, not CLI only",
-      "whenAltsendme2": "You need resumable large-folder transfers that survive dropped connections",
-      "whenAltsendme3": "You want Iroh/QUIC tickets that work across the GUI and sendme CLI",
-      "faqTitle": "FAQ",
-      "faq1q": "Is DashBeam the same as Magic Wormhole?",
-      "faq1a": "No. They are different projects on different protocols. Magic Wormhole uses PAKE-secured encrypted TCP with short codes delivered through a relay mailbox. DashBeam is built on Iroh/QUIC with ticket-based sharing and the sendme CLI. Both are open source, end-to-end encrypted, and avoid cloud file storage, but tickets and wormhole codes are not interchangeable.",
-      "faq2q": "Does Magic Wormhole have an official GUI?",
-      "faq2a": "The core Magic Wormhole project is CLI-only (wormhole send). Community GUI frontends exist but are separately maintained and can lag behind the CLI. DashBeam ships official apps for Windows, macOS, Linux, Android, and a web client, all sharing tickets with the sendme CLI.",
-      "faq3q": "How do wormhole codes compare to Iroh tickets?",
-      "faq3a": "Wormhole gives you a short code through a mailbox relay: the receiver types it in. DashBeam uses Iroh tickets: longer strings you paste or scan, encoding connection details for QUIC hole punching and relay fallback. Both avoid accounts. Tickets are better suited to streaming large folders with resume on Iroh.",
-      "faq4q": "Can Magic Wormhole resume interrupted transfers?",
-      "faq4a": "No. If a wormhole transfer fails partway through, you start over. DashBeam supports resumable transfers with BLAKE3 integrity checks on both ends, important for multi-gigabyte folders on flaky Wi-Fi or long internet paths.",
-      "faq5q": "Which is faster for large files?",
-      "faq5a": "Wormhole can be fast on a direct TCP path between reachable peers. DashBeam uses QUIC over Iroh and can saturate gigabit links on native desktop and mobile apps. Iroh's hole punching establishes direct QUIC connections in most cases, with encrypted relays as fallback.",
-      "faq6q": "Are both open source and free?",
-      "faq6a": "Yes. Magic Wormhole is MIT-licensed; DashBeam is AGPL-3.0. Neither requires accounts or charges for transfers. You can audit either codebase and run transfers without vendor lock-in."
+      "whenTitle": "언제 무엇을 쓸까",
+      "whenWormholeTitle": "Magic Wormhole이 맞는 경우",
+      "whenWormhole1": "터미널에서 살다시피 하고 wormhole send 방식을 좋아할 때",
+      "whenWormhole2": "메일박스 릴레이를 통한 짧고 읽기 쉬운 코드가 딱 필요할 때",
+      "whenWormhole3": "가끔 파일 하나씩 보내고 GUI나 이어받기가 필요 없을 때",
+      "whenAltsendmeTitle": "DashBeam이 맞는 경우",
+      "whenAltsendme1": "CLI뿐 아니라 데스크톱, Android, 웹용 네이티브 GUI 앱을 원할 때",
+      "whenAltsendme2": "연결이 끊겨도 이어지는 대용량 폴더 전송이 필요할 때",
+      "whenAltsendme3": "GUI와 sendme CLI 사이에서 호환되는 Iroh/QUIC 티켓을 원할 때",
+      "faqTitle": "자주 묻는 질문",
+      "faq1q": "DashBeam은 Magic Wormhole과 같은 것인가요?",
+      "faq1a": "아니요. 서로 다른 프로토콜을 쓰는 별개의 프로젝트입니다. Magic Wormhole은 릴레이 메일박스로 전달되는 짧은 코드와 PAKE로 보호되는 암호화 TCP를 사용합니다. DashBeam은 Iroh/QUIC 기반이며 티켓 공유와 sendme CLI를 사용합니다. 둘 다 오픈 소스이고 종단 간 암호화되며 클라우드에 파일을 저장하지 않지만, 티켓과 wormhole 코드는 서로 호환되지 않습니다.",
+      "faq2q": "Magic Wormhole에 공식 GUI가 있나요?",
+      "faq2a": "Magic Wormhole 핵심 프로젝트는 CLI 전용입니다(wormhole send). 커뮤니티 GUI 프런트엔드가 있지만 별도로 유지 관리되며 CLI보다 뒤처질 수 있습니다. DashBeam은 Windows, macOS, Linux, Android용 공식 앱과 웹 클라이언트를 제공하며, 모두 sendme CLI와 티켓을 공유합니다.",
+      "faq3q": "wormhole 코드와 Iroh 티켓은 어떻게 다른가요?",
+      "faq3a": "Wormhole은 메일박스 릴레이를 통해 짧은 코드를 주고, 받는 사람이 이를 입력합니다. DashBeam은 Iroh 티켓을 사용합니다. 붙여넣거나 스캔하는 더 긴 문자열로, QUIC 홀 펀칭과 릴레이 폴백을 위한 연결 정보가 담겨 있습니다. 둘 다 계정이 필요 없습니다. 티켓은 Iroh에서 대용량 폴더를 이어받기와 함께 스트리밍하는 데 더 적합합니다.",
+      "faq4q": "Magic Wormhole은 중단된 전송을 이어서 받을 수 있나요?",
+      "faq4a": "아니요. wormhole 전송이 도중에 실패하면 처음부터 다시 시작해야 합니다. DashBeam은 양쪽에서 BLAKE3 무결성 검사를 하며 이어받기를 지원합니다. 불안정한 Wi-Fi나 긴 인터넷 경로에서 수 기가바이트 폴더를 보낼 때 중요합니다.",
+      "faq5q": "대용량 파일에는 어느 쪽이 더 빠른가요?",
+      "faq5a": "Wormhole은 서로 도달 가능한 피어 사이의 직접 TCP 경로에서 빠를 수 있습니다. DashBeam은 Iroh 위에서 QUIC을 사용하며, 네이티브 데스크톱과 모바일 앱에서 기가비트 회선을 가득 채울 수 있습니다. Iroh의 홀 펀칭은 대부분의 경우 직접 QUIC 연결을 만들고, 암호화된 릴레이를 폴백으로 사용합니다.",
+      "faq6q": "둘 다 오픈 소스이고 무료인가요?",
+      "faq6a": "네. Magic Wormhole은 MIT 라이선스이고 DashBeam은 AGPL-3.0입니다. 둘 다 계정이 필요 없고 전송 비용도 없습니다. 어느 쪽이든 코드를 직접 검토할 수 있고, 특정 업체에 종속되지 않고 전송할 수 있습니다."
     },
     "pairdrop": {
-      "metaTitle": "PairDrop Alternative with Native Apps & Resumable Folders",
-      "metaDescription": "DashBeam is a PairDrop alternative with native desktop and Android apps, resumable folders, no browser memory ceiling, and gigabit Iroh/QUIC speeds.",
-      "title": "PairDrop alternative without browser limits",
-      "lead": "PairDrop makes quick browser-based sharing effortless, especially on the same Wi-Fi. DashBeam targets the same frictionless feel as native apps on Iroh/QUIC: resumable folders, no in-browser memory ceiling, gigabit-class throughput, and tickets that work across GUI, web, and sendme CLI.",
+      "metaTitle": "네이티브 앱과 이어받기를 갖춘 PairDrop 대안",
+      "metaDescription": "DashBeam은 네이티브 데스크톱 및 Android 앱, 이어받기 가능한 폴더 전송, 브라우저 메모리 제한 없음, 기가비트 Iroh/QUIC 속도를 갖춘 PairDrop 대안입니다.",
+      "title": "브라우저 제약 없는 PairDrop 대안",
+      "lead": "PairDrop은 특히 같은 Wi-Fi에서 브라우저로 빠르게 공유하기 편합니다. DashBeam은 Iroh/QUIC 기반 네이티브 앱으로 같은 매끄러운 경험을 목표로 합니다. 이어받기 가능한 폴더 전송, 브라우저 메모리 제한 없음, 기가비트급 처리량, 그리고 GUI, 웹, sendme CLI에서 모두 쓰는 티켓을 제공합니다.",
       "tableTitle": "PairDrop vs DashBeam",
-      "whenTitle": "When to use which",
-      "whenPairdropTitle": "Choose PairDrop when",
-      "whenPairdrop1": "You want zero install: just open a browser tab and send",
-      "whenPairdrop2": "Files are small to medium and WebRTC speed limits are acceptable",
-      "whenPairdrop3": "Everyone is on the same LAN and nearby discovery is enough",
-      "whenAltsendmeTitle": "Choose DashBeam when",
-      "whenAltsendme1": "You are moving large files or full folders that may not finish in one session",
-      "whenAltsendme2": "You need resumability and throughput beyond WebRTC/SCTP browser ceilings",
-      "whenAltsendme3": "You want desktop, Android, web, and sendme CLI sharing the same tickets",
-      "faqTitle": "FAQ",
-      "faq1q": "How is DashBeam different from PairDrop?",
-      "faq1a": "PairDrop runs in the browser over WebRTC, great for quick shares, but capped by SCTP throughput and in-memory file handling. DashBeam is a native app on Iroh/QUIC with resumable folders, no browser RAM ceiling, gigabit-capable transfers on desktop and mobile, and sendme CLI interop.",
-      "faq2q": "Does PairDrop work over the internet?",
-      "faq2a": "PairDrop can connect across the internet via WebRTC ICE/STUN, but throughput and file size are limited by the browser stack. DashBeam uses Iroh tickets, QUIC hole punching, and encrypted relays, built for large internet transfers without loading the entire file into browser memory.",
-      "faq3q": "Can PairDrop send folders?",
-      "faq3a": "The browser PWA focuses on individual files; reliable folder sending often depends on the CLI fork or workarounds. DashBeam sends full folders natively in the GUI and CLI, with pause and resume if the connection drops.",
-      "faq4q": "Why are browser transfers slower than native apps?",
-      "faq4a": "WebRTC data channels use SCTP inside the browser, which rarely saturates a fast connection and buffers file data in memory. DashBeam streams directly over QUIC with native disk I/O, better for multi-gigabyte payloads on gigabit links.",
-      "faq5q": "Do I need to install DashBeam?",
-      "faq5a": "PairDrop's main advantage is no install: open a tab and go. DashBeam offers a web client, but the best experience is the native desktop or Android app: resumable transfers, unlimited practical file size, CLI automation, and much higher throughput than a browser tab.",
-      "faq6q": "Are both open source?",
-      "faq6a": "Yes. PairDrop is GPL-3.0; DashBeam is AGPL-3.0. Neither requires accounts. DashBeam adds auditable Iroh networking with self-hostable relays if you want full control over the infrastructure."
+      "whenTitle": "언제 무엇을 쓸까",
+      "whenPairdropTitle": "PairDrop이 맞는 경우",
+      "whenPairdrop1": "설치 없이 브라우저 탭만 열고 보내고 싶을 때",
+      "whenPairdrop2": "파일이 작거나 중간 크기이고 WebRTC 속도 제한이 괜찮을 때",
+      "whenPairdrop3": "모두 같은 LAN에 있고 근처 기기 검색으로 충분할 때",
+      "whenAltsendmeTitle": "DashBeam이 맞는 경우",
+      "whenAltsendme1": "한 번에 끝나지 않을 수 있는 대용량 파일이나 폴더 전체를 옮길 때",
+      "whenAltsendme2": "WebRTC/SCTP 브라우저 한계를 넘는 이어받기와 처리량이 필요할 때",
+      "whenAltsendme3": "데스크톱, Android, 웹, sendme CLI에서 같은 티켓을 쓰고 싶을 때",
+      "faqTitle": "자주 묻는 질문",
+      "faq1q": "DashBeam은 PairDrop과 어떻게 다른가요?",
+      "faq1a": "PairDrop은 브라우저에서 WebRTC로 작동해 빠른 공유에 좋지만, SCTP 처리량과 메모리 내 파일 처리에 제한을 받습니다. DashBeam은 Iroh/QUIC 기반 네이티브 앱으로, 이어받기 가능한 폴더 전송, 브라우저 RAM 제한 없음, 데스크톱과 모바일에서 기가비트급 전송, sendme CLI 연동을 제공합니다.",
+      "faq2q": "PairDrop은 인터넷을 통해서도 작동하나요?",
+      "faq2a": "PairDrop은 WebRTC ICE/STUN으로 인터넷 너머에서도 연결할 수 있지만, 처리량과 파일 크기가 브라우저 스택에 의해 제한됩니다. DashBeam은 Iroh 티켓, QUIC 홀 펀칭, 암호화된 릴레이를 사용하며, 파일 전체를 브라우저 메모리에 올리지 않고 인터넷으로 대용량을 전송하도록 만들어졌습니다.",
+      "faq3q": "PairDrop으로 폴더를 보낼 수 있나요?",
+      "faq3a": "브라우저 PWA는 개별 파일 위주이며, 안정적인 폴더 전송은 대개 CLI 포크나 우회 방법에 의존합니다. DashBeam은 GUI와 CLI에서 폴더 전체를 기본으로 보내며, 연결이 끊기면 일시 정지 후 이어서 보낼 수 있습니다.",
+      "faq4q": "브라우저 전송은 왜 네이티브 앱보다 느린가요?",
+      "faq4a": "WebRTC 데이터 채널은 브라우저 안에서 SCTP를 사용하는데, 빠른 회선을 가득 채우는 경우가 드물고 파일 데이터를 메모리에 버퍼링합니다. DashBeam은 네이티브 디스크 I/O로 QUIC 위에서 직접 스트리밍하므로, 기가비트 회선에서 수 기가바이트 데이터를 보내기에 더 적합합니다.",
+      "faq5q": "DashBeam을 설치해야 하나요?",
+      "faq5a": "PairDrop의 가장 큰 장점은 설치가 필요 없다는 점입니다. 탭을 열면 바로 쓸 수 있습니다. DashBeam도 웹 클라이언트를 제공하지만, 가장 좋은 경험은 네이티브 데스크톱이나 Android 앱입니다. 이어받기, 사실상 무제한의 파일 크기, CLI 자동화, 브라우저 탭보다 훨씬 높은 처리량을 누릴 수 있습니다.",
+      "faq6q": "둘 다 오픈 소스인가요?",
+      "faq6a": "네. PairDrop은 GPL-3.0이고 DashBeam은 AGPL-3.0입니다. 둘 다 계정이 필요 없습니다. DashBeam은 여기에 더해 검토 가능한 Iroh 네트워킹과 자체 호스팅 가능한 릴레이를 제공하므로, 인프라를 완전히 직접 통제할 수 있습니다."
     },
     "shared": {
-      "backToCompare": "All comparisons",
-      "eyebrowTable": "Side by side",
-      "eyebrowWhen": "Which one",
-      "eyebrowFaq": "Questions",
-      "downloadCta": "Download DashBeam",
-      "network": "Network reach",
-      "license": "License",
-      "cost": "Cost",
-      "encryption": "Encryption",
-      "discovery": "How peers connect",
-      "stack": "Networking stack",
-      "cli": "CLI support",
-      "speed": "Transfer speed",
+      "backToCompare": "전체 비교",
+      "eyebrowTable": "나란히 비교",
+      "eyebrowWhen": "무엇을 고를까",
+      "eyebrowFaq": "질문",
+      "downloadCta": "DashBeam 다운로드",
+      "network": "네트워크 범위",
+      "license": "라이선스",
+      "cost": "비용",
+      "encryption": "암호화",
+      "discovery": "피어 연결 방식",
+      "stack": "네트워킹 스택",
+      "cli": "CLI 지원",
+      "speed": "전송 속도",
       "altsendme": "DashBeam",
       "blip": "Blip",
       "localsend": "LocalSend",
       "wormhole": "Magic Wormhole",
       "pairdrop": "PairDrop",
       "cloud": "WeTransfer / Drive",
-      "internet": "Internet + LAN",
-      "lan": "LAN / same Wi-Fi",
-      "agpl": "AGPL-3.0 (open source)",
-      "foss": "Open source",
-      "proprietary": "Proprietary",
-      "free": "Free",
-      "freemium": "Free / paid tiers",
-      "quic": "QUIC + TLS 1.3 E2E",
-      "tickets": "Share a ticket",
-      "nearby": "Nearby discovery",
+      "internet": "인터넷 + LAN",
+      "lan": "LAN / 같은 Wi-Fi",
+      "agpl": "AGPL-3.0 (오픈 소스)",
+      "foss": "오픈 소스",
+      "proprietary": "독점",
+      "free": "무료",
+      "freemium": "무료 / 유료 요금제",
+      "quic": "QUIC + TLS 1.3 종단 간 암호화",
+      "tickets": "티켓 공유",
+      "nearby": "근처 기기 검색",
       "iroh": "Iroh",
-      "httpsLocal": "HTTPS on local network",
-      "cloudUpload": "Upload to cloud",
-      "cliYes": "Yes, sendme-compatible CLI",
-      "cliNo": "No dedicated CLI",
-      "speedGigabit": "Can saturate gigabit (Iroh/QUIC)",
-      "speedLan": "Fast on LAN",
-      "speedTypical": "Typical app speeds",
-      "speedBrowser": "Browser / WebRTC limited",
-      "speedDirect": "Fast when direct (TCP)",
-      "encryptedTcp": "Encrypted TCP (PAKE)",
-      "shortCodes": "Short code via relay",
+      "httpsLocal": "로컬 네트워크의 HTTPS",
+      "cloudUpload": "클라우드에 업로드",
+      "cliYes": "예, sendme 호환 CLI",
+      "cliNo": "전용 CLI 없음",
+      "speedGigabit": "기가비트 포화 가능 (Iroh/QUIC)",
+      "speedLan": "LAN에서 빠름",
+      "speedTypical": "일반적인 앱 속도",
+      "speedBrowser": "브라우저 / WebRTC 한계",
+      "speedDirect": "직접 연결 시 빠름 (TCP)",
+      "encryptedTcp": "암호화된 TCP (PAKE)",
+      "shortCodes": "릴레이를 통한 짧은 코드",
       "webrtcStack": "WebRTC / DTLS (SCTP)",
-      "pagePairing": "Page pairing / LAN scan"
+      "pagePairing": "페이지 페어링 / LAN 스캔",
+      "vs": "vs"
     }
   },
   "meta": {
@@ -647,6 +721,280 @@
     "title": "개인정보 처리방침",
     "lastUpdated": "최종 업데이트: {date}",
     "sourceNote": "이 페이지는 DashBeam 저장소의 공식 정책을 반영합니다.",
-    "sourceLink": "GitHub에서 PRIVACY.md 보기"
+    "sourceLink": "GitHub에서 PRIVACY.md 보기",
+    "contents": "이 페이지의 내용"
+  },
+  "rivals": {
+    "shared": {
+      "eyebrow": "vs {name}",
+      "backToCompare": "All comparisons",
+      "eyebrowTable": "Side by side",
+      "eyebrowWhen": "Which one",
+      "eyebrowFaq": "Questions",
+      "checkedNote": "{name}'s limits checked {date}. Providers change their plans, so confirm on {name}'s own site before relying on a number.",
+      "whenThemTitle": "Use {name} when",
+      "whenUsTitle": "Use DashBeam when",
+      "ctaEyebrow": "Try it",
+      "ctaTitle": "Send something straight to the other device",
+      "ctaDeck": "Open the web app in your browser, or install DashBeam on Windows, macOS, Linux or Android. No account, nothing to upload first.",
+      "ctaWeb": "Send a file now",
+      "ctaDownload": "Download the app",
+      "relatedEyebrow": "Keep comparing",
+      "relatedTitle": "More alternatives",
+      "hubEyebrow": "Beyond P2P apps",
+      "hubTitle": "DashBeam vs the cloud, messengers and email",
+      "hubDeck": "Most big files still travel through someone else's server. Here's how a direct transfer compares to the tools people reach for first.",
+      "rows": {
+        "route": "Where your file goes",
+        "sizeLimit": "Size limit",
+        "availability": "How long it's available",
+        "serverCopy": "Copy stored on a server",
+        "senderOnline": "Sender has to stay online",
+        "encryption": "Encryption",
+        "openSource": "Open source",
+        "cost": "Price",
+        "account": "Account needed to send",
+        "platforms": "Works on",
+        "distance": "Range"
+      },
+      "us": {
+        "name": "DashBeam",
+        "route": "Straight to the other device",
+        "sizeLimit": "No limit",
+        "availability": "While the transfer runs; nothing is hosted",
+        "serverCopy": "None. Relays only forward encrypted data",
+        "senderOnline": "Yes, until the transfer finishes",
+        "encryption": "End-to-end (QUIC + TLS 1.3)",
+        "openSource": "Yes (AGPL-3.0)",
+        "cost": "Free",
+        "account": "No",
+        "platforms": "Windows, macOS, Linux, Android, web browser",
+        "distance": "Same room or across the internet"
+      }
+    },
+    "wetransfer": {
+      "name": "WeTransfer",
+      "metaTitle": "WeTransfer Alternative With No Size Limit",
+      "metaDescription": "WeTransfer's free plan caps you at 3 GB or 10 transfers a month. DashBeam sends files of any size straight to the other device, free and open source.",
+      "title": "A WeTransfer alternative with no size limit",
+      "lead": "WeTransfer uploads your file to its servers so the other person can download it later. DashBeam skips the upload: the file goes straight from your device to theirs, with no cap on size and no copy left behind.",
+      "cardDesc": "No 3 GB monthly cap, no 3-day expiry, and no copy on someone else's server.",
+      "tableTitle": "DashBeam vs WeTransfer",
+      "them": {
+        "route": "Uploaded to WeTransfer, then downloaded",
+        "sizeLimit": "3 GB or 10 transfers per 30 days on Free",
+        "availability": "Free links expire after 3 days",
+        "serverCopy": "Yes, until the link expires",
+        "senderOnline": "No. Upload once, they download later",
+        "encryption": "In transit and at rest, not end-to-end",
+        "openSource": "No",
+        "cost": "Free tier; paid plans for more"
+      },
+      "whenTitle": "Which one should you use?",
+      "whenThem1": "The recipient will download it hours or days later, after you've gone offline.",
+      "whenThem2": "You want a branded download page (on paid plans).",
+      "whenThem3": "The file is small and you're well inside the free limits.",
+      "whenUs1": "The file is bigger than 3 GB, or you send more than a few a month.",
+      "whenUs2": "You'd rather the file never sat on a third-party server.",
+      "whenUs3": "You want it there now: a direct transfer runs as fast as both connections allow.",
+      "faqTitle": "WeTransfer vs DashBeam: common questions",
+      "faq1q": "Is DashBeam really free with no size limit?",
+      "faq1a": "Yes. DashBeam is open source (AGPL-3.0) and doesn't store your files, so there's no storage bill to pass on and nothing to cap. The limit is your own disk and connection.",
+      "faq2q": "Does the other person need to install anything?",
+      "faq2a": "No. They can receive in the web app at app.dashbeam.net in a modern browser. The desktop and Android apps are there if they send files often.",
+      "faq3q": "What's the catch compared to WeTransfer?",
+      "faq3a": "Both devices have to be online at the same time, because the file travels directly instead of waiting on a server. If someone needs to pick up a file next week, an upload service is the better fit.",
+      "faq4q": "Is a direct transfer private?",
+      "faq4a": "The connection is end-to-end encrypted with QUIC and TLS 1.3. When the two devices can't connect directly, a relay forwards the encrypted traffic without being able to read it, and nothing is stored along the way.",
+      "faq5q": "What are WeTransfer's free limits now?",
+      "faq5a": "WeTransfer's Free plan allows up to 10 transfers or 3 GB in any 30-day period, and links expire after 3 days. Check WeTransfer's plan page for the current numbers."
+    },
+    "google-drive": {
+      "name": "Google Drive",
+      "metaTitle": "Google Drive Alternative for Sending Large Files",
+      "metaDescription": "Sharing a big file through Google Drive means uploading it into your 15 GB of free storage and sending a link. DashBeam sends it straight to the other device.",
+      "title": "Send large files without filling up Google Drive",
+      "lead": "Google Drive is built to store and sync. To share a big file, you upload it into your 15 GB of free storage, which Gmail and Photos also use, then send a link. DashBeam just sends the file, device to device.",
+      "cardDesc": "Send big files without uploading them or using up your 15 GB of storage.",
+      "tableTitle": "DashBeam vs Google Drive for sending files",
+      "them": {
+        "route": "Uploaded to your Drive, then shared as a link",
+        "sizeLimit": "Bounded by your storage: 15 GB free, shared with Gmail and Photos",
+        "account": "Yes, a Google account",
+        "serverCopy": "Yes, until you delete it",
+        "senderOnline": "No. Once uploaded, they can download any time",
+        "encryption": "In transit and at rest, not end-to-end",
+        "openSource": "No",
+        "cost": "15 GB free; Google One plans for more"
+      },
+      "whenTitle": "Which one should you use?",
+      "whenThem1": "You want the file stored and backed up, not just delivered.",
+      "whenThem2": "Several people need to open, comment on or edit it over time.",
+      "whenThem3": "You're already working in Docs, Sheets and Gmail.",
+      "whenUs1": "It's a one-off delivery and storing it in your Drive is just overhead.",
+      "whenUs2": "The file is bigger than the free space you have left.",
+      "whenUs3": "You don't want a copy sitting in a Google account at all.",
+      "faqTitle": "Google Drive vs DashBeam: common questions",
+      "faq1q": "Does sending a file with DashBeam use any storage?",
+      "faq1a": "Only the space on the two devices. The file streams from your disk to theirs, so your Google storage quota isn't touched.",
+      "faq2q": "Can DashBeam replace Google Drive?",
+      "faq2a": "Not as storage. DashBeam moves files; it doesn't keep them. Keep Drive for backup and collaboration, and use DashBeam when you just need to get a big file to someone.",
+      "faq3q": "Does the recipient need a Google or DashBeam account?",
+      "faq3a": "Neither. DashBeam has no accounts: you share a one-time ticket and they receive with the app or at app.dashbeam.net.",
+      "faq4q": "Is it faster than uploading to Drive?",
+      "faq4a": "Usually. Through Drive the file travels twice, up to Google and back down. A direct transfer makes one trip, limited by the slower of the two connections.",
+      "faq5q": "What happens if the connection drops?",
+      "faq5a": "DashBeam transfers are resumable: reconnect and the transfer picks up where it stopped instead of starting over."
+    },
+    "dropbox": {
+      "name": "Dropbox",
+      "metaTitle": "Dropbox Alternative for Sending Big Files",
+      "metaDescription": "Dropbox Basic gives you 2 GB of storage and 2 GB transfers. DashBeam sends files of any size directly to the other device, with no account and no upload.",
+      "title": "A Dropbox alternative for sending big files",
+      "lead": "On the free Basic plan, Dropbox gives you 2 GB of storage and transfers of up to 2 GB. That runs out fast with video or project folders. DashBeam doesn't store anything, so there's nothing to run out of.",
+      "cardDesc": "Past Dropbox Basic's 2 GB storage and transfer limits, with no account.",
+      "tableTitle": "DashBeam vs Dropbox for sending files",
+      "them": {
+        "route": "Uploaded to Dropbox, then shared as a link or transfer",
+        "sizeLimit": "2 GB per transfer on Basic; more on paid plans",
+        "account": "Yes, a Dropbox account",
+        "serverCopy": "Yes, in your Dropbox",
+        "senderOnline": "No. They download from Dropbox",
+        "encryption": "In transit and at rest, not end-to-end by default",
+        "openSource": "No",
+        "cost": "2 GB free; paid plans for more"
+      },
+      "whenTitle": "Which one should you use?",
+      "whenThem1": "You want files synced across your computers and kept in the cloud.",
+      "whenThem2": "A team shares the same folders day to day.",
+      "whenThem3": "You need version history and a way to recover deleted files.",
+      "whenUs1": "You need to send something bigger than your plan allows.",
+      "whenUs2": "You don't want to pay for storage just to deliver a file once.",
+      "whenUs3": "The recipient doesn't have, or want, a Dropbox account.",
+      "faqTitle": "Dropbox vs DashBeam: common questions",
+      "faq1q": "Is there a file size limit in DashBeam?",
+      "faq1a": "No. DashBeam doesn't upload or store your files, so there's no quota. The practical limits are your disk space and how long you can keep both devices online.",
+      "faq2q": "Can I send a whole folder?",
+      "faq2a": "Yes. DashBeam sends files and entire folders, and verifies the data with BLAKE3 so what arrives is exactly what you sent.",
+      "faq3q": "Does it sync like Dropbox?",
+      "faq3a": "No. DashBeam is for transfers, not syncing. If you need a folder kept in step across devices, use a sync tool; if you need to hand over files, DashBeam is quicker.",
+      "faq4q": "Do both devices need to be online?",
+      "faq4a": "Yes. That's the trade-off for not storing your file anywhere: the sender stays online until the transfer finishes.",
+      "faq5q": "Is DashBeam safe to use for work files?",
+      "faq5a": "Transfers are end-to-end encrypted with QUIC and TLS 1.3, there are no accounts to breach, and the code is open source under AGPL-3.0, so anyone can audit it."
+    },
+    "airdrop": {
+      "name": "AirDrop",
+      "metaTitle": "AirDrop for Windows, Android and Linux",
+      "metaDescription": "AirDrop works between nearby Apple devices and a few recent Android phones. DashBeam sends files between Windows, Mac, Linux and Android, across the room or the world.",
+      "title": "AirDrop for Windows, Android and Linux",
+      "lead": "AirDrop is effortless between nearby Apple devices. Step outside that, with a Windows laptop or a friend in another city, and it can't help. DashBeam works between your devices, near or far.",
+      "cardDesc": "Send between Windows, Mac, Linux and Android, nearby or across the internet.",
+      "tableTitle": "DashBeam vs AirDrop",
+      "them": {
+        "platforms": "iPhone, iPad and Mac; some Android phones via Quick Share",
+        "distance": "Nearby only (Bluetooth and Wi-Fi)",
+        "sizeLimit": "No set limit",
+        "serverCopy": "None, device to device",
+        "encryption": "Encrypted between devices",
+        "openSource": "No",
+        "cost": "Free, built in"
+      },
+      "whenTitle": "Which one should you use?",
+      "whenThem1": "Both devices are Apple devices in the same room.",
+      "whenThem2": "You want zero setup: it's already built in.",
+      "whenThem3": "You're sending a few photos to someone standing next to you.",
+      "whenUs1": "One side is Windows, Linux or an Android phone without AirDrop support.",
+      "whenUs2": "The other person is in a different building, city or country.",
+      "whenUs3": "You're moving big folders between your own computers.",
+      "faqTitle": "AirDrop alternatives: common questions",
+      "faq1q": "Is there an AirDrop for Windows?",
+      "faq1a": "Not from Apple. DashBeam fills the gap: install it on Windows and send to a Mac, a Linux machine or an Android phone, or receive in a browser at app.dashbeam.net.",
+      "faq2q": "Can Android phones use AirDrop now?",
+      "faq2a": "Some can. Since late 2025 Google has been adding AirDrop support to Quick Share, starting with Pixel phones and expanding to other makers. It still only works with devices nearby.",
+      "faq3q": "Does DashBeam work when we're not on the same Wi-Fi?",
+      "faq3a": "Yes, and that's the main difference from AirDrop. DashBeam connects directly over the internet using NAT hole punching, and falls back to an encrypted relay when a direct path isn't possible.",
+      "faq4q": "Which devices does DashBeam run on?",
+      "faq4a": "There are native apps for Windows, macOS, Linux and Android, plus a web app at app.dashbeam.net that runs in modern browsers.",
+      "faq5q": "Is it as private as AirDrop?",
+      "faq5a": "Both send files directly between devices without storing them on a server. DashBeam encrypts end to end with QUIC and TLS 1.3, and because it's open source, how it does that is public."
+    },
+    "email-attachment-limit": {
+      "name": "Email attachments",
+      "metaTitle": "File Too Large for Gmail or Outlook? Send It Directly",
+      "metaDescription": "Gmail and Outlook.com stop at 25 MB per email and swap anything bigger for a cloud link. DashBeam sends files of any size directly, with no upload and no account.",
+      "title": "File too large to email? Send it directly",
+      "lead": "Gmail and Outlook.com cap an email at 25 MB. Anything bigger gets uploaded to Google Drive or OneDrive and sent as a link. DashBeam skips the detour and sends the file straight to the other person's device.",
+      "cardDesc": "Past the 25 MB attachment cap in Gmail and Outlook, without a cloud link.",
+      "tableTitle": "DashBeam vs email attachments",
+      "them": {
+        "route": "Attached to the email, or uploaded to Drive or OneDrive as a link",
+        "sizeLimit": "25 MB per email in Gmail and Outlook.com",
+        "serverCopy": "Yes, in both mailboxes (or the cloud drive)",
+        "senderOnline": "No. It waits in their inbox",
+        "encryption": "Usually in transit only, not end-to-end"
+      },
+      "whenTitle": "Which one should you use?",
+      "whenThem1": "The file is a few megabytes and email is where the conversation is.",
+      "whenThem2": "The recipient needs it on record in their inbox.",
+      "whenThem3": "They'll open it later, long after you've logged off.",
+      "whenUs1": "The file is over 25 MB: videos, photo sets, design files, archives.",
+      "whenUs2": "You don't want it copied into two mailboxes and a cloud drive.",
+      "whenUs3": "You need it delivered at full quality, not compressed to fit.",
+      "faqTitle": "Large email attachments: common questions",
+      "faq1q": "What's the attachment limit in Gmail and Outlook?",
+      "faq1a": "Gmail lets you send up to 25 MB per email, and Outlook.com's limit is also 25 MB for the whole message. Bigger files are offered as a Google Drive or OneDrive link instead.",
+      "faq2q": "How do I send a file that's too big for email?",
+      "faq2a": "Open app.dashbeam.net or the DashBeam app, add the file, and send the ticket it gives you by email or chat. The recipient enters the ticket and the file comes straight from your device.",
+      "faq3q": "Is there a size limit with DashBeam?",
+      "faq3a": "No. Since nothing is uploaded or stored, there's no cap on file or folder size.",
+      "faq4q": "Do I need to stay online?",
+      "faq4a": "Yes, until the transfer finishes. If you can't, a cloud link in an email is the better choice.",
+      "faq5q": "Why not just zip the file?",
+      "faq5a": "Compression rarely helps with photos, video or audio, which are already compressed. A 2 GB video usually stays close to 2 GB once zipped."
+    },
+    "telegram": {
+      "name": "Telegram",
+      "metaTitle": "Send Files Over Telegram's 2 GB Limit",
+      "metaDescription": "Telegram caps files at 2 GB, or 4 GB with Premium, and keeps them in its cloud. DashBeam sends files of any size directly between devices, encrypted end to end.",
+      "title": "Send files bigger than Telegram allows",
+      "lead": "Telegram is a handy way to pass files around, until you hit 2 GB per file (4 GB with Premium). Everything you send also lands in Telegram's cloud. DashBeam sends any size directly to the other device and keeps no copy.",
+      "cardDesc": "No 2 GB (or 4 GB Premium) ceiling, and no copy left in a cloud chat.",
+      "tableTitle": "DashBeam vs Telegram for big files",
+      "them": {
+        "route": "Uploaded to Telegram's cloud, then downloaded in the chat",
+        "sizeLimit": "2 GB per file; 4 GB with Premium",
+        "account": "Yes, an account tied to a phone number",
+        "serverCopy": "Yes, stored in Telegram's cloud",
+        "senderOnline": "No. It waits in the chat",
+        "encryption": "Client to server in normal chats; end-to-end only in secret chats",
+        "openSource": "Apps are open source; servers aren't"
+      },
+      "whenTitle": "Which one should you use?",
+      "whenThem1": "You're already chatting there and the file is under the limit.",
+      "whenThem2": "You want the file to stay in the chat history.",
+      "whenThem3": "Several people in a group need the same file.",
+      "whenUs1": "The file is over 2 GB (or 4 GB with Premium).",
+      "whenUs2": "You don't want it stored in a cloud chat indefinitely.",
+      "whenUs3": "The other person isn't on Telegram, or you'd rather not share a phone number.",
+      "faqTitle": "Telegram file limits: common questions",
+      "faq1q": "What's the maximum file size on Telegram?",
+      "faq1a": "2 GB per file on a regular account, and 4 GB with Telegram Premium.",
+      "faq2q": "Are files sent on Telegram end-to-end encrypted?",
+      "faq2a": "Only in secret chats. Files in regular chats and groups are encrypted between your device and Telegram's servers, and stored in Telegram's cloud. DashBeam encrypts every transfer end to end.",
+      "faq3q": "How do I send a 10 GB file to someone on Telegram?",
+      "faq3a": "Create a transfer in DashBeam and paste the ticket into your Telegram chat. The file goes directly from your device to theirs; Telegram only carries the ticket.",
+      "faq4q": "Does the recipient need DashBeam installed?",
+      "faq4a": "No. They can paste the ticket into app.dashbeam.net in a browser, or use the desktop or Android app.",
+      "faq5q": "Is DashBeam open source like Telegram's apps?",
+      "faq5a": "Yes. DashBeam's apps are open source under AGPL-3.0, it's built on the open-source Iroh networking stack, and relays can be self-hosted."
+    }
+  },
+  "notFound": {
+    "eyebrow": "오류 404",
+    "title": "페이지를 찾을 수 없습니다",
+    "lead": "이 페이지는 존재하지 않거나 이동되었습니다. 주소를 확인하거나 홈페이지에서 다시 시작하세요.",
+    "home": "홈페이지로 이동",
+    "downloads": "DashBeam 다운로드"
   }
 }

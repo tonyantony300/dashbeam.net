@@ -1,7 +1,11 @@
 "use client";
 
 import { useState } from "react";
-import { FigureChrome } from "@/components/under-the-hood/ArticleParts";
+import {
+  FigureCaption,
+  FigureChrome,
+  ScrollFigure,
+} from "@/components/under-the-hood/ArticleParts";
 
 function pathPoints(i) {
   const lc = 108 + 72 * i;
@@ -19,6 +23,15 @@ function pathPoints(i) {
     .join(" ");
 }
 
+const NODES = [
+  [216, 122],
+  [504, 122],
+  [144, 182],
+  [288, 182],
+  [432, 182],
+  [576, 182],
+];
+
 export default function HashTree() {
   const [leaf, setLeaf] = useState(3);
 
@@ -29,114 +42,118 @@ export default function HashTree() {
       number="1"
       title="The fingerprint tree"
     >
-      <svg
-        aria-label="Interactive hash tree. Click a leaf chunk to highlight the path to the root."
-        className="block h-auto w-full"
-        role="img"
-        viewBox="0 0 720 300"
-      >
-        <g
-          className="stroke-border"
-          fill="none"
-          stroke="currentColor"
-          strokeWidth="1"
-          style={{ color: "var(--border)" }}
+      <ScrollFigure center>
+        <svg
+          aria-label="Interactive hash tree. Click a leaf chunk to highlight the path to the root."
+          className="block h-auto w-full min-w-[480px] font-mono"
+          role="img"
+          viewBox="0 0 720 304"
         >
-          <path d="M108 240 L144 194 M180 240 L144 194 M252 240 L288 194 M324 240 L288 194 M396 240 L432 194 M468 240 L432 194 M540 240 L576 194 M612 240 L576 194" />
-          <path d="M144 170 L216 134 M288 170 L216 134 M432 170 L504 134 M576 170 L504 134" />
-          <path d="M216 110 L360 78 M504 110 L360 78" />
-        </g>
-        <polyline
-          fill="none"
-          points={pathPoints(leaf)}
-          stroke="var(--brand-brown)"
-          strokeWidth="2"
-        />
-        <g fill="none" stroke="var(--muted-foreground)">
-          <rect
-            height="28"
-            rx="3"
-            stroke="var(--brand-brown)"
-            width="64"
-            x="328"
-            y="50"
+          <g fill="none" stroke="var(--sheet-line)" strokeWidth="1">
+            <path d="M108 240 L144 194 M180 240 L144 194 M252 240 L288 194 M324 240 L288 194 M396 240 L432 194 M468 240 L432 194 M540 240 L576 194 M612 240 L576 194" />
+            <path d="M144 170 L216 134 M288 170 L216 134 M432 170 L504 134 M576 170 L504 134" />
+            <path d="M216 110 L360 78 M504 110 L360 78" />
+          </g>
+          <polyline
+            fill="none"
+            points={pathPoints(leaf)}
+            stroke="var(--copper)"
+            strokeWidth="2"
           />
-          <rect height="24" rx="3" width="40" x="196" y="110" />
-          <rect height="24" rx="3" width="40" x="484" y="110" />
-          <rect height="24" rx="3" width="40" x="124" y="170" />
-          <rect height="24" rx="3" width="40" x="268" y="170" />
-          <rect height="24" rx="3" width="40" x="412" y="170" />
-          <rect height="24" rx="3" width="40" x="556" y="170" />
-        </g>
-        <g
-          fill="var(--muted-foreground)"
-          fontSize="10"
-          style={{ fontVariantNumeric: "tabular-nums" }}
-          textAnchor="middle"
-        >
-          <text x="360" y="68">
-            ROOT · 32 B
+          <rect
+            fill="var(--card)"
+            height="30"
+            stroke="var(--foreground)"
+            width="104"
+            x="308"
+            y="48"
+          />
+          <g fill="var(--card)" stroke="var(--muted-foreground)">
+            {NODES.map(([cx, cy]) => (
+              <rect
+                height="24"
+                key={`${cx}-${cy}`}
+                width="48"
+                x={cx - 24}
+                y={cy - 12}
+              />
+            ))}
+          </g>
+          <g
+            fill="var(--muted-foreground)"
+            fontSize="12"
+            style={{ fontVariantNumeric: "tabular-nums" }}
+            textAnchor="middle"
+          >
+            <text fill="var(--foreground)" fontSize="12.5" x="360" y="67.5">
+              ROOT · 32 B
+            </text>
+            {NODES.map(([cx, cy]) => (
+              <text key={`${cx}-${cy}`} x={cx} y={cy + 4}>
+                hash
+              </text>
+            ))}
+          </g>
+          <g>
+            {Array.from({ length: 8 }, (_, i) => (
+              <rect
+                aria-label={`Chunk ${i + 1}`}
+                aria-pressed={leaf === i}
+                className="cursor-pointer outline-none focus-visible:stroke-[var(--ring)]"
+                fill={leaf === i ? "var(--copper-soft)" : "var(--muted)"}
+                height="30"
+                key={i}
+                onClick={() => setLeaf(i)}
+                onKeyDown={(e) => {
+                  if (e.key === "Enter" || e.key === " ") {
+                    e.preventDefault();
+                    setLeaf(i);
+                  }
+                }}
+                role="button"
+                stroke={leaf === i ? "var(--copper)" : "var(--sheet-line)"}
+                strokeWidth={leaf === i ? 1.5 : 1}
+                tabIndex={0}
+                width="60"
+                x={78 + 72 * i}
+                y="240"
+              />
+            ))}
+          </g>
+          <g
+            fill="var(--muted-foreground)"
+            fontSize="11"
+            pointerEvents="none"
+            textAnchor="middle"
+          >
+            {Array.from({ length: 8 }, (_, i) => (
+              <text
+                fill={leaf === i ? "var(--foreground)" : undefined}
+                key={i}
+                x={108 + 72 * i}
+                y="259"
+              >
+                {String(i + 1).padStart(2, "0")}
+              </text>
+            ))}
+          </g>
+          <text
+            fill="var(--muted-foreground)"
+            fontSize="12"
+            textAnchor="middle"
+            x="360"
+            y="296"
+          >
+            chunks of the folder, in order
           </text>
-          <text x="216" y="126">
-            hash
-          </text>
-          <text x="504" y="126">
-            hash
-          </text>
-          <text x="144" y="186">
-            hash
-          </text>
-          <text x="288" y="186">
-            hash
-          </text>
-          <text x="432" y="186">
-            hash
-          </text>
-          <text x="576" y="186">
-            hash
-          </text>
-        </g>
-        <g>
-          {Array.from({ length: 8 }, (_, i) => (
-            <rect
-              className="cursor-pointer"
-              fill="var(--muted)"
-              height="30"
-              key={i}
-              onClick={() => setLeaf(i)}
-              rx="3"
-              stroke="var(--border)"
-              width="60"
-              x={78 + 72 * i}
-              y="240"
-            />
-          ))}
-        </g>
-        <rect
-          fill="color-mix(in srgb, var(--brand-brown) 22%, transparent)"
-          height="30"
-          pointerEvents="none"
-          rx="3"
-          stroke="var(--brand-brown)"
-          width="60"
-          x={78 + 72 * leaf}
-          y="240"
-        />
-        <text
-          fill="var(--muted-foreground)"
-          fontSize="11"
-          textAnchor="middle"
-          x="360"
-          y="292"
-        >
-          chunks of the folder, in order
-        </text>
-      </svg>
-      <p className="mt-3 mb-0 text-center font-sans text-[13.5px] text-foreground">
-        Chunk {leaf + 1} changed. Only 4 hashes on the path to the root are
-        recomputed – the other 11 nodes are untouched, and the 32-byte value at
-        the top is now a different address entirely.
-      </p>
+        </svg>
+      </ScrollFigure>
+      <FigureCaption>
+        Chunk <span className="font-mono text-foreground">{leaf + 1}</span>{" "}
+        changed. Only 4 hashes on the path to the root are recomputed – the
+        other 11 nodes are untouched, and the 32-byte value at the top is now a
+        different address entirely.
+      </FigureCaption>
     </FigureChrome>
   );
 }
