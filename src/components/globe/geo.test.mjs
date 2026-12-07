@@ -143,3 +143,14 @@ test("pickRoute spreads across many pairs", () => {
   }
   assert.ok(seen.size >= 25, `only ${seen.size} distinct pairs`);
 });
+
+test("pickRoute can start every route at a given city", () => {
+  const london = WORLD.findIndex((city) => city.name === "london");
+  for (let i = 0; i < 100; i++) {
+    const route = pickRoute(WORLD, all, new Set(), Math.random, london);
+    assert.ok(route, "found a route");
+    assert.equal(route.from, london);
+    assert.notEqual(route.to, london);
+    assert.ok(degrees(route) >= 8 && degrees(route) <= 110, `${degrees(route)} degrees`);
+  }
+});

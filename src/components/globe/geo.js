@@ -70,16 +70,17 @@ const MAX_ROUTE = 110 * RAD; // longer ones wrap round the edge
 /**
  * Picks a random route between two of `cities` ({ name, vec }) that both pass
  * `isFacing`, sit between 8 and 110 degrees apart, and are not in `excluded`
- * (keys from `routeKey`). Returns { from, to, angle } with indexes into
- * `cities` and the angle in radians, or null when no route turns up.
+ * (keys from `routeKey`). With `start` (an index), every route leaves from
+ * that city. Returns { from, to, angle } with indexes into `cities` and the
+ * angle in radians, or null when no route turns up.
  */
-export function pickRoute(cities, isFacing, excluded, random = Math.random) {
+export function pickRoute(cities, isFacing, excluded, random = Math.random, start) {
   const facing = [];
   for (let i = 0; i < cities.length; i++) if (isFacing(cities[i])) facing.push(i);
   if (facing.length < 2) return null;
 
   for (let attempt = 0; attempt < 32; attempt++) {
-    const from = facing[Math.floor(random() * facing.length)];
+    const from = start ?? facing[Math.floor(random() * facing.length)];
     const to = facing[Math.floor(random() * facing.length)];
     if (from === to) continue;
     if (excluded.has(routeKey(cities[from].name, cities[to].name))) continue;
