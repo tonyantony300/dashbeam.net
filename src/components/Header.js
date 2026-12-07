@@ -50,22 +50,30 @@ export default function Header() {
       <header className="sheet sticky top-3 z-50 mt-3 flex h-16 items-center py-0 md:h-[72px]">
         <div className="flex w-full items-center justify-between gap-2">
           <div className="flex min-w-0 items-center gap-2 xl:gap-6">
-            <Link
-              className="inline-flex min-w-0 shrink items-center gap-2.5 transition-opacity hover:opacity-70"
-              href="/"
-            >
-              <Image
-                alt=""
-                className="size-6 shrink-0 md:size-[26px]"
-                height={26}
-                priority
-                src="/Altsendmelogo.png"
-                width={26}
-              />
-              <span className="block truncate font-sans text-lg font-semibold tracking-[-0.03em] md:text-[19px]">
-                {t("common.logo")}
-              </span>
-            </Link>
+            {/* The language switcher rides with the brand name. Below lg it
+                lives in the overflow menu instead. */}
+            <div className="flex min-w-0 items-center gap-3">
+              <Link
+                className="inline-flex min-w-0 shrink items-center gap-2.5 transition-opacity hover:opacity-70"
+                href="/"
+              >
+                <Image
+                  alt=""
+                  className="size-6 shrink-0 md:size-[26px]"
+                  height={26}
+                  priority
+                  src="/Altsendmelogo.png"
+                  width={26}
+                />
+                <span className="block truncate font-sans text-lg font-semibold tracking-[-0.03em] md:text-[19px]">
+                  {t("common.logo")}
+                </span>
+              </Link>
+
+              <div className="hidden shrink-0 lg:block">
+                <LanguageSwitcher />
+              </div>
+            </div>
 
             {/* Below xl these live in the overflow menu instead: with the
                 utility cluster beside them, translated labels (German, French,
@@ -84,20 +92,6 @@ export default function Header() {
           </div>
 
           <div className="flex shrink-0 items-center gap-1 sm:gap-1.5 md:gap-2">
-            {/* Social proof stays visible at every width — it is the one piece
-                of the utility cluster that earns its space on mobile. */}
-            <a
-              aria-label={t("header.starsAria", { count: GITHUB_STAR_COUNT })}
-              className="inline-flex h-10 shrink-0 items-center gap-2.5 border border-sheet-line px-3 font-sans text-xs font-medium tracking-[0.04em] text-secondary-foreground transition-colors hover:border-muted-foreground"
-              href={GITHUB_REPO_URL}
-              rel="noopener noreferrer"
-              target="_blank"
-            >
-              <GithubIcon className="shrink-0" size={15} />
-              <span aria-hidden="true" className="hidden h-3.5 w-px bg-sheet-line sm:block" />
-              <span>★ {GITHUB_STAR_COUNT}</span>
-            </a>
-
             {/* A quiet ghost control, not a filled button, so it never
                 competes with "Get the app". It opens the three platforms
                 rather than picking one for the visitor. */}
@@ -140,11 +134,22 @@ export default function Header() {
               </MenuPopup>
             </Menu>
 
-            <div className="hidden lg:block">
-              <LanguageSwitcher />
-            </div>
-
             <ThemeToggle className="hidden lg:inline-flex" compact />
+
+            {/* Social proof stays visible at every width: it is the one piece
+                of the utility cluster that earns its space on mobile. It sits
+                after the donate and theme icons, right beside "Get the app". */}
+            <a
+              aria-label={t("header.starsAria", { count: GITHUB_STAR_COUNT })}
+              className="inline-flex h-10 shrink-0 items-center gap-2.5 border border-sheet-line px-3 font-sans text-xs font-medium tracking-[0.04em] text-secondary-foreground transition-colors hover:border-muted-foreground"
+              href={GITHUB_REPO_URL}
+              rel="noopener noreferrer"
+              target="_blank"
+            >
+              <GithubIcon className="shrink-0" size={15} />
+              <span aria-hidden="true" className="hidden h-3.5 w-px bg-sheet-line sm:block" />
+              <span>★ {GITHUB_STAR_COUNT}</span>
+            </a>
 
             {/* Hidden on phones so the brand name has room; Downloads is
                 still one tap away in the overflow menu. */}
