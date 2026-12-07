@@ -4,7 +4,6 @@ import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import HeroSection from "@/components/HeroSection";
 import PartnerSection from "@/components/PartnerSection";
-import AnySizeSection from "@/components/AnySizeSection";
 import WaysToSend from "@/components/WaysToSend";
 import AvailableAs from "@/components/AvailableAs";
 import VideoExplainer from "@/components/VideoExplainer";
@@ -26,7 +25,6 @@ export default function HomePage() {
       <Header />
       <main className="flex w-full flex-1 flex-col">
         <HeroSection />
-        <AnySizeSection />
         <WaysToSend />
         <PartnerSection />
         <AvailableAs />
