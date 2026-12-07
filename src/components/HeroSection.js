@@ -79,12 +79,13 @@ export function HeroShot({ progress = 1, finished = false }) {
 export default function HeroSection() {
   const t = useTranslations();
 
-  // Sits the usual sheet gap below the header, like every other sheet, but
-  // with tight vertical spacing inside so the download buttons land above the
-  // fold on laptops and tablets. The headline uses the same scale as the
-  // section titles.
+  // Sits the usual sheet gap below the header, like every other sheet. Phones
+  // get tight vertical spacing inside so the download buttons land above the
+  // fold; from tablets up it takes the normal sheet padding, since a
+  // three-line 52-60px headline in a cramped box reads smaller than the
+  // section titles that share its size.
   return (
-    <section className="sheet scroll-mt-28 pb-0 pt-[clamp(18px,2vw,28px)]!">
+    <section className="sheet scroll-mt-28 pb-0 pt-[clamp(18px,2vw,28px)]! md:pt-[clamp(20px,3.2vw,46px)]!">
       <div className="grid items-center gap-10 pb-10 md:pb-12 xl:grid-cols-[1.3fr_1fr] xl:gap-10">
         <div className="flex flex-col items-start">
           <a
@@ -97,20 +98,20 @@ export default function HeroSection() {
             {t("common.openSourceAgpl")}
           </a>
 
-          <h1 className="mt-4 max-w-[18ch] text-balance font-heading text-[clamp(36px,10.6vw,52px)] font-medium leading-[1.04] tracking-[-0.04em] md:text-[52px] lg:text-[60px]">
+          <h1 className="mt-4 max-w-[18ch] text-balance font-heading text-[clamp(36px,10.6vw,52px)] font-medium leading-[1.04] tracking-[-0.04em] md:mt-6 md:text-[52px] md:leading-[1.06] lg:text-[60px]">
             {t("hero.title")}
           </h1>
 
-          {/* Phones keep the copy tight; from laptops up the 60px headline
+          {/* Phones keep the copy tight; from tablets up the large headline
               needs more air under it, or the block reads as one mass. */}
-          <p className="mt-4 max-w-[46ch] font-sans text-[17px] leading-normal text-muted-foreground md:text-lg lg:mt-6">
+          <p className="mt-4 max-w-[46ch] font-sans text-[17px] leading-normal text-muted-foreground md:mt-6 md:text-lg lg:mt-8">
             {t("hero.description")}
           </p>
-          <p className="mt-2.5 font-sans text-[15px] text-muted-foreground/80 lg:mt-3.5">
+          <p className="mt-2.5 font-sans text-[15px] text-muted-foreground/80 md:mt-3.5">
             {t("hero.airdropQuote")}
           </p>
 
-          <div className="mt-6 flex w-full flex-col gap-2.5 sm:w-auto sm:flex-row md:mt-7 lg:mt-9">
+          <div className="mt-6 flex w-full flex-col gap-2.5 sm:w-auto sm:flex-row md:mt-8 lg:mt-9">
             <DownloadSplitButton />
             <Button
               render={
