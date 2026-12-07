@@ -1,10 +1,10 @@
 "use client";
 
-import { useEffect, useState } from "react";
 import { useTranslations } from "next-intl";
 import { ArrowRight } from "lucide-react";
 import { WEB_APP_URL } from "@/constants/downloads";
 import GithubIcon from "@/components/GithubIcon";
+import HeroGlobe from "@/components/HeroGlobe";
 import { DownloadSplitButton } from "@/components/DownloadButtons";
 import { DesktopApp, PhoneApp } from "@/components/mocks/AppMocks";
 import { Button } from "@/components/ui/button";
@@ -52,46 +52,23 @@ function CoverageList({ hidden = false }) {
   );
 }
 
-const TRANSFER_MS = 4200;
-const TRANSFER_DELAY_MS = 600;
-
 /**
- * Plays one transfer when the hero mounts: 0 to 100% with an ease-in-out, then
- * holds on the finished state. With reduced motion it starts finished.
+ * The product shot: the desktop app sending, the phone receiving. Used by the
+ * final CTA and the compare pages (the home hero shows the globe). The mocks
+ * are sized in em, so their type scales with the shot's own width (cqw), not
+ * the viewport's: the desktop window then always fits inside the box instead
+ * of spilling into whatever sits below it.
  */
-function useTransferProgress() {
-  const [progress, setProgress] = useState(0);
-
-  useEffect(() => {
-    let frame = 0;
-    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
-      frame = requestAnimationFrame(() => setProgress(1));
-      return () => cancelAnimationFrame(frame);
-    }
-    const start = performance.now() + TRANSFER_DELAY_MS;
-    const tick = (now) => {
-      const t = Math.min(1, Math.max(0, (now - start) / TRANSFER_MS));
-      setProgress(t < 0.5 ? 2 * t * t : 1 - (-2 * t + 2) ** 2 / 2);
-      if (t < 1) frame = requestAnimationFrame(tick);
-    };
-    frame = requestAnimationFrame(tick);
-    return () => cancelAnimationFrame(frame);
-  }, []);
-
-  return progress;
-}
-
-/** The product shot: the desktop app sending, the phone receiving. */
 export function HeroShot({ progress = 1, finished = false }) {
   return (
-    <div className="relative aspect-[1.12] text-[clamp(10px,1.05vw,14px)]">
+    <div className="@container relative aspect-[1.12]">
       <DesktopApp
-        className="absolute left-0 top-[6%] w-[76%]"
+        className="absolute left-0 top-[6%] w-[76%] text-[2.6cqw]"
         mode={finished ? "receive" : "send"}
         progress={progress}
       />
       <PhoneApp
-        className="absolute bottom-0 right-0 w-[31%] text-[clamp(8px,0.8vw,11.5px)]"
+        className="absolute bottom-0 right-0 w-[31%] text-[2cqw]"
         mode={finished ? "sent" : "receive"}
         progress={progress}
       />
@@ -101,13 +78,13 @@ export function HeroShot({ progress = 1, finished = false }) {
 
 export default function HeroSection() {
   const t = useTranslations();
-  const progress = useTransferProgress();
 
-  // Sits closer to the header than other sheets, with tight vertical spacing,
-  // so the download buttons land above the fold on laptops and tablets. The
-  // headline uses the same scale as the section titles.
+  // Sits the usual sheet gap below the header, like every other sheet, but
+  // with tight vertical spacing inside so the download buttons land above the
+  // fold on laptops and tablets. The headline uses the same scale as the
+  // section titles.
   return (
-    <section className="sheet scroll-mt-28 mt-3! pb-0 pt-[clamp(18px,2vw,28px)]!">
+    <section className="sheet scroll-mt-28 pb-0 pt-[clamp(18px,2vw,28px)]!">
       <div className="grid items-center gap-10 pb-10 md:pb-12 xl:grid-cols-[1.3fr_1fr] xl:gap-10">
         <div className="flex flex-col items-start">
           <a
@@ -124,14 +101,16 @@ export default function HeroSection() {
             {t("hero.title")}
           </h1>
 
-          <p className="mt-4 max-w-[46ch] font-sans text-[17px] leading-normal text-muted-foreground md:text-lg">
+          {/* Phones keep the copy tight; from laptops up the 60px headline
+              needs more air under it, or the block reads as one mass. */}
+          <p className="mt-4 max-w-[46ch] font-sans text-[17px] leading-normal text-muted-foreground md:text-lg lg:mt-6">
             {t("hero.description")}
           </p>
-          <p className="mt-2.5 font-sans text-[15px] text-muted-foreground/80">
+          <p className="mt-2.5 font-sans text-[15px] text-muted-foreground/80 lg:mt-3.5">
             {t("hero.airdropQuote")}
           </p>
 
-          <div className="mt-6 flex w-full flex-col gap-2.5 sm:w-auto sm:flex-row md:mt-7">
+          <div className="mt-6 flex w-full flex-col gap-2.5 sm:w-auto sm:flex-row md:mt-7 lg:mt-9">
             <DownloadSplitButton />
             <Button
               render={
@@ -151,7 +130,7 @@ export default function HeroSection() {
         </div>
 
         <div className="mx-auto w-full max-w-[620px] xl:max-w-none">
-          <HeroShot progress={progress} />
+          <HeroGlobe />
         </div>
       </div>
 
