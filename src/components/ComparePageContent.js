@@ -253,16 +253,17 @@ export function CompareHubContent() {
 
   return (
     <PageShell finalCta>
-      <PageHero lead={t("lead")} title={t("title")} />
-
-      <Section>
-        <SectionOpener deck={tx(t, "tableDeck", "")} title={t("tableTitle")} />
-        <ComparisonMatrix
-          columns={columns}
-          highlightColumnIndex={0}
-          sections={sections}
-        />
-      </Section>
+      {/* The table opens the page in the hero's own sheet: a second
+          title-and-deck sheet straight after the hero read as a repeat. */}
+      <PageHero lead={t("lead")} title={t("title")}>
+        <div className="mt-10 w-full md:mt-14">
+          <ComparisonMatrix
+            columns={columns}
+            highlightColumnIndex={0}
+            sections={sections}
+          />
+        </div>
+      </PageHero>
 
       <Section>
         <SectionOpener
