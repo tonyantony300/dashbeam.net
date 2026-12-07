@@ -195,17 +195,6 @@ export default function Footer({ showHeadline = true }) {
         <Link className="transition-colors hover:text-foreground" href="/privacy">
           {t("privacy")}
         </Link>
-        <span>
-          {t("websiteBy")}{" "}
-          <a
-            className="transition-colors hover:text-foreground"
-            href="https://www.linkedin.com/in/shravankumarps/"
-            rel="noopener noreferrer"
-            target="_blank"
-          >
-            {t("designer")}
-          </a>
-        </span>
       </div>
 
       <TextureBand />
