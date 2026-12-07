@@ -257,6 +257,9 @@ export function CompareHubContent() {
           title-and-deck sheet straight after the hero read as a repeat. */}
       <PageHero lead={t("lead")} title={t("title")}>
         <div className="mt-10 w-full md:mt-14">
+          {/* Not shown, but keeps the heading outline h1 > h2 > h3 for
+              screen readers now that the visible opener is gone. */}
+          <h2 className="sr-only">{t("tableTitle")}</h2>
           <ComparisonMatrix
             columns={columns}
             highlightColumnIndex={0}
