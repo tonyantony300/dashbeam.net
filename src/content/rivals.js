@@ -36,7 +36,7 @@ export const RIVALS = [
   {
     slug: "wetransfer",
     kind: "cloud",
-    locales: ["en"],
+    locales: ["en", "ru", "th", "it", "zh"],
     checked: "2026-11-30",
     rows: [
       { key: "route" },
@@ -54,7 +54,7 @@ export const RIVALS = [
   {
     slug: "google-drive",
     kind: "cloud",
-    locales: ["en"],
+    locales: ["en", "ru", "th", "it", "zh"],
     checked: "2026-11-30",
     rows: [
       { key: "route" },
@@ -72,7 +72,7 @@ export const RIVALS = [
   {
     slug: "dropbox",
     kind: "cloud",
-    locales: ["en"],
+    locales: ["en", "ru", "th", "it", "zh"],
     checked: "2026-11-30",
     rows: [
       { key: "route" },
@@ -90,7 +90,7 @@ export const RIVALS = [
   {
     slug: "airdrop",
     kind: "transfer",
-    locales: ["en"],
+    locales: ["en", "ru", "th", "it", "zh"],
     checked: "2026-11-30",
     rows: [
       { key: "platforms", us: "yes", them: "partial" },
@@ -107,7 +107,7 @@ export const RIVALS = [
   {
     slug: "email-attachment-limit",
     kind: "limit",
-    locales: ["en"],
+    locales: ["en", "ru", "th", "it", "zh"],
     checked: "2026-11-30",
     rows: [
       { key: "route" },
@@ -122,7 +122,7 @@ export const RIVALS = [
   {
     slug: "telegram",
     kind: "messenger",
-    locales: ["en"],
+    locales: ["en", "ru", "th", "it", "zh"],
     checked: "2026-11-30",
     rows: [
       { key: "route" },
