@@ -42,6 +42,15 @@ const rivalSlugs = [
 ].map((m) => m[1]);
 for (const slug of rivalSlugs) routes.push(`compare/${slug}`);
 
+// Rival-vs-rival pages (src/content/matchups.js) are ordinary route folders, so
+// routeFileDate() dates them by their page.js / layout.js like any other page.
+const matchups = [
+  ...readFileSync(join(ROOT, "src/content/matchups.js"), "utf8").matchAll(
+    /^\s*slug: "([^"]+)",\s*\n\s*namespace: "([^"]+)",$/gm,
+  ),
+].map((m) => ({ slug: m[1], namespace: m[2] }));
+for (const { slug } of matchups) routes.push(`compare/${slug}`);
+
 /** Which slice of the locale catalogue each route renders. */
 const NAMESPACES = {
   "": ["common", "header", "hero", "waysToSend", "features", "comparison",
@@ -56,6 +65,9 @@ const NAMESPACES = {
   "compare/blip": ["comparePage.blip"],
   "compare/wormhole": ["comparePage.wormhole"],
   "compare/pairdrop": ["comparePage.pairdrop"],
+  ...Object.fromEntries(
+    matchups.map(({ slug, namespace }) => [`compare/${slug}`, [`comparePage.${namespace}`]]),
+  ),
 };
 
 const at = (obj, path) =>

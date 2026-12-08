@@ -28,6 +28,7 @@ import {
 import { cn } from "@/lib/utils";
 import { tx } from "@/lib/tx";
 import { rivalsForLocale } from "@/content/rivals";
+import { matchupsForLocale } from "@/content/matchups";
 
 /**
  * Header, a stack of sheets, footer. With `finalCta` the page closes on the
@@ -214,6 +215,7 @@ export function CompareHubContent() {
   const t = useTranslations("comparePage.hub");
   const s = useTranslations("comparePage.shared");
   const r = useTranslations("rivals");
+  const m = useTranslations("comparePage");
   const locale = useLocale();
   const { columns, sections } = buildCompareHubTable(t, s);
 
@@ -249,6 +251,14 @@ export function CompareHubContent() {
       title: t("pairdropCardTitle"),
       desc: t("pairdropCardDesc"),
     },
+    // Rival-vs-rival pages, only where they're published (their copy only
+    // exists in those locales).
+    ...matchupsForLocale(locale).map((matchup) => ({
+      href: `/compare/${matchup.slug}`,
+      name: m(`${matchup.namespace}.eyebrow`),
+      title: m(`${matchup.namespace}.title`),
+      desc: m(`${matchup.namespace}.verdict`),
+    })),
   ];
 
   return (

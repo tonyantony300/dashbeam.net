@@ -299,7 +299,7 @@
     "githubCta": "View on GitHub"
   },
   "downloadsPage": {
-    "metaTitle": "Download for Windows, macOS, Linux & Android",
+    "metaTitle": "Free Download for Windows, macOS, Linux & Android",
     "metaDescription": "Download DashBeam for Windows, macOS, Linux and Android, or use the web app at app.dashbeam.net. Free, open-source P2P transfer with no size limits.",
     "titleLine1": "Download",
     "titleLine2": "DashBeam",
@@ -477,8 +477,8 @@
   },
   "comparePage": {
     "hub": {
-      "metaTitle": "DashBeam vs LocalSend, Blip, Magic Wormhole & PairDrop",
-      "metaDescription": "How DashBeam compares to Blip, LocalSend, Magic Wormhole and PairDrop: open source, works over the internet, unlimited size, CLI and native apps.",
+      "metaTitle": "LocalSend vs Blip vs PairDrop vs Magic Wormhole, Compared",
+      "metaDescription": "Open-source file transfer apps compared: LocalSend, Blip, PairDrop and Magic Wormhole vs DashBeam. Internet transfers, size limits, apps, CLI, and which to pick.",
       "title": "How DashBeam compares",
       "lead": "DashBeam is an open-source alternative to Blip (blip.net) and a LocalSend alternative for the internet, powered by Iroh. Native apps, CLI, no file size limits, and gigabit-class transfer speeds, without proprietary lock-in.",
       "tableTitle": "The comparison",
@@ -554,8 +554,8 @@
       "deepDivesDeck": "Every row above, argued out one rival at a time: where each tool wins, and where it stops."
     },
     "localsend": {
-      "metaTitle": "LocalSend Alternative for the Internet",
-      "metaDescription": "DashBeam is a LocalSend alternative that works over the internet, not just the same Wi-Fi. Open-source P2P with Iroh speeds, Android, web and CLI.",
+      "metaTitle": "LocalSend Alternative That Works Over the Internet",
+      "metaDescription": "LocalSend needs both devices on the same network. DashBeam is an open-source LocalSend alternative that also works over the internet, with web, Android and CLI.",
       "title": "LocalSend alternative for the internet",
       "lead": "LocalSend is excellent for nearby devices on the same network. DashBeam keeps that frictionless feel across the internet, and adds Iroh/QUIC networking that can saturate gigabit links, plus a real CLI compatible with sendme.",
       "tableTitle": "LocalSend vs DashBeam",
@@ -583,8 +583,8 @@
       "faq6a": "For multi-gigabyte folders on an unreliable connection, resumability matters. LocalSend does not resume failed transfers, so a drop near the end means re-sending everything. DashBeam streams folders with pause and resume, can saturate gigabit links on native apps via QUIC, and verifies integrity with BLAKE3, better suited for big payloads that may not finish in one session."
     },
     "blip": {
-      "metaTitle": "Open Source Blip Alternative (blip.net) | DashBeam",
-      "metaDescription": "A free, open-source alternative to Blip (blip.net). Unlimited P2P transfers, no accounts, plus CLI and apps for Windows, macOS, Linux and Android.",
+      "metaTitle": "Is Blip Open Source? A Free, Open-Source Blip Alternative",
+      "metaDescription": "No, Blip (blip.net) is proprietary. DashBeam is an open-source (AGPL-3.0) alternative: unlimited P2P transfers, no account, apps for desktop and Android.",
       "title": "Open-source Blip (blip.net) alternative",
       "lead": "Blip (blip.net) is a popular proprietary large-file transfer app. DashBeam is the open-source alternative: unlimited size, no accounts, a real CLI, end-to-end encrypted P2P on Iroh that can saturate gigabit connections, and full transparency under AGPL-3.0.",
       "tableTitle": "Blip vs DashBeam",
@@ -605,8 +605,8 @@
       "faq3a": "Yes. Transfers use QUIC + TLS 1.3 on Iroh. Relays only forward encrypted packets, and native transfers can saturate gigabit links."
     },
     "wormhole": {
-      "metaTitle": "Magic Wormhole Alternative with GUI & Resumable Transfers",
-      "metaDescription": "DashBeam is a Magic Wormhole alternative with native GUI apps, Android, web, and sendme CLI, plus Iroh/QUIC gigabit speeds and resumable folders.",
+      "metaTitle": "Magic Wormhole Alternative: GUI, Android & Web App",
+      "metaDescription": "Want Magic Wormhole with a GUI, on Android or in a browser? DashBeam is an open-source alternative with native apps, a web app, sendme CLI and resumable folders.",
       "title": "Magic Wormhole alternative with a full GUI",
       "lead": "Magic Wormhole pioneered secure CLI file sharing with memorable short codes. DashBeam shares the same values: open source, no accounts, end-to-end encryption, but ships official GUI apps for desktop, Android, and web, with resumable folders and Iroh/QUIC networking that can saturate gigabit links.",
       "tableTitle": "Magic Wormhole vs DashBeam",
@@ -634,8 +634,8 @@
       "faq6a": "Yes. Magic Wormhole is MIT-licensed; DashBeam is AGPL-3.0. Neither requires accounts or charges for transfers. You can audit either codebase and run transfers without vendor lock-in."
     },
     "pairdrop": {
-      "metaTitle": "PairDrop Alternative with Native Apps & Resumable Folders",
-      "metaDescription": "DashBeam is a PairDrop alternative with native desktop and Android apps, resumable folders, no browser memory ceiling, and gigabit Iroh/QUIC speeds.",
+      "metaTitle": "PairDrop Alternative: Native Apps, Resume, No Browser Limits",
+      "metaDescription": "Looking for a PairDrop alternative? DashBeam sends files and folders of any size over the internet, with native apps, resumable transfers and a web app.",
       "title": "PairDrop alternative without browser limits",
       "lead": "PairDrop makes quick browser-based sharing effortless, especially on the same Wi-Fi. DashBeam targets the same frictionless feel as native apps on Iroh/QUIC: resumable folders, no in-browser memory ceiling, gigabit-class throughput, and tickets that work across GUI, web, and sendme CLI.",
       "tableTitle": "PairDrop vs DashBeam",
@@ -707,6 +707,81 @@
       "webrtcStack": "WebRTC / DTLS (SCTP)",
       "pagePairing": "Page pairing / LAN scan",
       "vs": "vs"
+    },
+    "blipVsLocalsend": {
+      "metaTitle": "Blip vs LocalSend: Which File Transfer App Should You Use?",
+      "metaDescription": "Blip vs LocalSend: Blip works across networks but is closed source and needs an account. LocalSend is open source but same-network only. How to choose.",
+      "eyebrow": "Blip vs LocalSend",
+      "title": "Blip vs LocalSend",
+      "lead": "Blip and LocalSend both send files straight between devices, but they solve different problems. Blip is a closed-source app that works across networks once you sign in. LocalSend is open source and needs no account, but both devices have to be on the same network. Here is how they compare, and a third option if you want both.",
+      "verdictTitle": "The short answer",
+      "verdict": "Pick LocalSend if both devices are on the same Wi-Fi and you want open source with zero setup. Pick Blip if you need to reach someone on another network and don't mind an account and a closed app. If you want LocalSend's openness with Blip's reach, that is the gap DashBeam was built for.",
+      "tableTitle": "Blip vs LocalSend, side by side",
+      "checkedNote": "Checked against each project's own site and docs in {date}. Features change; tell us on GitHub if something here is out of date.",
+      "rows": {
+        "reach": "Works across different networks",
+        "openSource": "Open source",
+        "account": "No account needed",
+        "resume": "Resumes interrupted transfers",
+        "size": "No file size limit",
+        "folders": "Sends folders",
+        "nearby": "Finds nearby devices automatically",
+        "platforms": "Platforms",
+        "catch": "The catch"
+      },
+      "blip": {
+        "reach": "Across the internet",
+        "openSource": "Proprietary",
+        "account": "Account required",
+        "platforms": "Desktop and mobile apps (no web app or CLI)",
+        "catch": "Closed source, so how it handles your data can't be audited; you need an account"
+      },
+      "localsend": {
+        "reach": "Same Wi-Fi or LAN only",
+        "openSource": "MIT license",
+        "account": "No account",
+        "resume": "Restarts from the beginning",
+        "platforms": "Desktop and mobile apps (no web app or CLI)",
+        "catch": "Both devices must be on the same network, and a dropped transfer starts over"
+      },
+      "us": {
+        "reach": "Same Wi-Fi or across the internet",
+        "openSource": "AGPL-3.0",
+        "account": "No account",
+        "platforms": "Windows, macOS, Linux, Android, web app and CLI",
+        "catch": "Both devices must be online during the transfer; the iOS app isn't out yet"
+      },
+      "whenTitle": "Which one should you use?",
+      "whenBlipTitle": "Choose Blip if",
+      "whenBlip1": "You send to people on other networks and are happy to sign in",
+      "whenBlip2": "You prefer a polished commercial app and don't need to audit the code",
+      "whenBlip3": "You want your own devices linked through one account",
+      "whenLocalsendTitle": "Choose LocalSend if",
+      "whenLocalsend1": "Both devices are on the same Wi-Fi or LAN",
+      "whenLocalsend2": "You want open source with no account and no setup",
+      "whenLocalsend3": "You want nearby devices to just appear in the app",
+      "thirdTitle": "Want both? There's a third option.",
+      "thirdDeck": "DashBeam is open source and needs no account, like LocalSend. It also works across the internet, like Blip, using direct encrypted connections with a relay as fallback. Interrupted transfers resume, and the person you send to can receive in the browser.",
+      "ctaWeb": "Try it in the browser",
+      "whenUsTitle": "Choose DashBeam if",
+      "whenUs1": "You want LocalSend's openness and no account, plus transfers across the internet",
+      "whenUs2": "You send big files or folders that must survive a dropped connection",
+      "whenUs3": "You need a web app for the receiver, or a CLI for scripts",
+      "faqTitle": "Questions people ask",
+      "faq1q": "Is Blip open source?",
+      "faq1a": "No. Blip (blip.net) is proprietary, so its code can't be inspected or audited. LocalSend (MIT) and DashBeam (AGPL-3.0) are both open source.",
+      "faq2q": "Does LocalSend work over the internet?",
+      "faq2a": "No. LocalSend finds devices on your local network and sends directly between them, so both devices need to be on the same Wi-Fi or LAN. To send to someone elsewhere you need a tool that works across networks, such as Blip or DashBeam.",
+      "faq3q": "Which is better for large files, Blip or LocalSend?",
+      "faq3a": "Neither caps file size. The difference is what happens when a connection drops: Blip resumes, while LocalSend starts the transfer again from the beginning. For multi-gigabyte files on shaky Wi-Fi that matters. DashBeam also resumes and verifies every chunk with BLAKE3.",
+      "faq4q": "Do Blip or LocalSend need an account?",
+      "faq4a": "Blip does: you sign in to send and receive. LocalSend doesn't, and neither does DashBeam.",
+      "faq5q": "Is there an open-source app that works like LocalSend but over the internet?",
+      "faq5a": "Yes. DashBeam is open source with no account, finds devices on the same Wi-Fi like LocalSend, and also sends across the internet using a one-time link, code or QR. It runs on Windows, macOS, Linux, Android and in the browser.",
+      "relatedTitle": "Keep comparing",
+      "hubName": "All comparisons",
+      "hubTitle": "LocalSend, Blip, PairDrop and Magic Wormhole in one table",
+      "hubDesc": "Every feature row across all the open-source and closed tools, side by side."
     }
   },
   "meta": {

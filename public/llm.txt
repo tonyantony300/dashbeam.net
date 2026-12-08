@@ -85,6 +85,7 @@ DashBeam is the flagship GUI for the same Iroh sendme protocol. Tickets work acr
 - vs AirDrop: https://dashbeam.net/en/compare/airdrop
 - Email attachment limit: https://dashbeam.net/en/compare/email-attachment-limit
 - vs Telegram: https://dashbeam.net/en/compare/telegram
+- Blip vs LocalSend: https://dashbeam.net/en/compare/blip-vs-localsend
 - Under the hood: https://dashbeam.net/en/under-the-hood
 
 ## Press and coverage

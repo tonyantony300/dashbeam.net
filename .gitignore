@@ -42,3 +42,6 @@ next-env.d.ts
 
 # brainstorming mockups
 .superpowers/
+
+# SEO strategy and Search Console exports: private analytics, keep off GitHub
+/docs/seo-plan/

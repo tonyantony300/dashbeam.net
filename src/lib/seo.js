@@ -1,5 +1,6 @@
 import { routing } from "@/i18n/routing";
 import { RIVALS } from "@/content/rivals";
+import { MATCHUPS } from "@/content/matchups";
 
 export const SITE_URL = "https://dashbeam.net";
 
@@ -89,6 +90,10 @@ export function siteRoutes() {
     ...RIVALS.map((rival) => ({
       path: `compare/${rival.slug}`,
       locales: rival.locales,
+    })),
+    ...MATCHUPS.map((matchup) => ({
+      path: `compare/${matchup.slug}`,
+      locales: matchup.locales,
     })),
   ];
 }
