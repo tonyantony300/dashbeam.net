@@ -25,9 +25,12 @@
  * rival's own pages. They change (WeTransfer has cut its free tier before); the
  * date is printed on the page so a stale number is visibly stale.
  *
- * Keep this module free of imports: it's read by server pages, client
- * components and scripts/update-route-dates.mjs (which parses `slug:` lines).
+ * Keep this module's imports to ./matchups.js (itself import-free): it's read
+ * by server pages, client components and scripts/update-route-dates.mjs
+ * (which parses `slug:` lines as text and never imports it).
  */
+
+import { getMatchup } from "./matchups";
 
 export const RIVALS = [
   {
@@ -153,7 +156,7 @@ export function rivalsForLocale(locale) {
  */
 export function pathForLocale(pathname, locale) {
   const match = /^\/compare\/([^/]+)\/?$/.exec(pathname ?? "");
-  const rival = match ? getRival(match[1]) : null;
-  if (rival && !rival.locales.includes(locale)) return "/compare";
+  const page = match ? (getRival(match[1]) ?? getMatchup(match[1])) : null;
+  if (page && !page.locales.includes(locale)) return "/compare";
   return pathname;
 }

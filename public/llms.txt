@@ -18,6 +18,7 @@
 - [vs AirDrop](https://dashbeam.net/en/compare/airdrop): AirDrop alternative for Windows, Android and Linux, near or far
 - [Email attachment limit](https://dashbeam.net/en/compare/email-attachment-limit): Files over Gmail/Outlook's 25 MB
 - [vs Telegram](https://dashbeam.net/en/compare/telegram): Files over Telegram's 2 GB (4 GB Premium) limit
+- [Blip vs LocalSend](https://dashbeam.net/en/compare/blip-vs-localsend): Neutral comparison of the two, and where DashBeam fits
 - [Under the hood](https://dashbeam.net/en/under-the-hood): Tickets, blobs, QUIC, relays
 - [GitHub](https://github.com/tonyantony300/dashbeam): Source code (AGPL-3.0)
 - [Iroh](https://www.iroh.computer): Networking stack
