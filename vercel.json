@@ -1,6 +1,12 @@
 {
   "redirects": [
     {
+      "source": "/",
+      "has": [{ "type": "host", "value": "(www\\.)?alt-?sendme\\.com" }],
+      "destination": "https://dashbeam.net/en",
+      "permanent": true
+    },
+    {
       "source": "/:path*",
       "has": [{ "type": "host", "value": "altsendme.com" }],
       "destination": "https://dashbeam.net/:path*",
