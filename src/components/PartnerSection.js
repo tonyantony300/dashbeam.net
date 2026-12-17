@@ -121,7 +121,7 @@ export default function PartnerSection() {
           <ThemedLogo
             alt={tx(t, "neonAlt", "Neon")}
             className="w-[min(58%,250px)]"
-            height={45}
+            height={64}
             name="neon"
             width={157}
           />
