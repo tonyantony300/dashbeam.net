@@ -185,7 +185,10 @@
     "deck": "Инструменты и команды, которые помогают DashBeam оставаться бесплатным и открытым.",
     "testmuRole": "Партнёр по кроссплатформенному тестированию",
     "developmentRole": "Партнёр по разработке",
-    "anthropicProgram": "Claude for Open Source"
+    "anthropicProgram": "Claude for Open Source",
+    "neonRole": "Партнёр по открытому ПО",
+    "neonAlt": "Neon",
+    "codexProgram": "Codex for Open Source"
   },
   "community": {
     "title": "Создано, чтобы пережить нас.",

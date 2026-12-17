@@ -185,7 +185,10 @@
     "deck": "DashBeamを無料のオープンソースとして支えてくれているツールとチームです。",
     "testmuRole": "クロスプラットフォームテストパートナー",
     "developmentRole": "開発パートナー",
-    "anthropicProgram": "Claude for Open Source"
+    "anthropicProgram": "Claude for Open Source",
+    "neonRole": "オープンソースパートナー",
+    "neonAlt": "Neon",
+    "codexProgram": "Codex for Open Source"
   },
   "community": {
     "title": "私たちを超えて残るために。",
